@@ -10,6 +10,8 @@
 \usepackage{transparent}
 \usepackage{gensymb}
 \usepackage{booktabs}%
+\usepackage{nomencl}
+\usepackage{empheq}
 
 % This is just a reminder for me to go into the FDE paper and fix the SI cross references I have
 % \usepackage{xr}
@@ -29,13 +31,17 @@
 \include{chapters/03-slm}
 \include{chapters/04-fde}
 
-\nocite{*}   % include everything in the uwthesis.bib file
+\include{chapters/99-conclusion}
+
+\nocite{*}   % include everything in the thesis.bib file
 \bibliographystyle{plain}
 \bibliography{thesis}
 
 \appendix
 \raggedbottom\sloppy
 \include{chapters/A1-appx}
+\include{chapters/A3-fde}
+\include{chapters/A4-vtp-gcode}
 
 \include{misc/vita}
 \end{document}

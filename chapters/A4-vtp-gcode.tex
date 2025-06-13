@@ -1,0 +1,119 @@
+% \makenomenclature
+
+% \renewcommand{\nomname}{List of Symbols}
+
+\chapter{How to Generate FDM GCode from \vhstar{}}
+\label{appx:vtp-gcode}
+
+% \nomenclature[]{\(V^*\)}{Non-dimensional nozzle speed}
+% \nomenclature[]{\(H^*\)}{Non-dimensional nozzle height}
+% \nomenclature[]{\(f^i\)}{Nozzle speed during of the \(i\)-th gcode command. In g-code this is usually \emph{mm/min}}
+% \nomenclature[]{\(\Delta e^i\)}{Length of material the gcode says to feed into extruder during the \(i\)th gcode command}
+% \nomenclature[]{\(\Delta \hat{e}^i\)}{Length of material that was actually fed into extruder during the \(i\)-th gcode command}
+% \nomenclature[]{\((x,y,z)\)}{Target position of nozzle in \(\mathbb{R}^3\)}
+% \nomenclature[]{\(\Delta l^i\)}{Length of material extruded out of nozzle during the \(i\)-th gcode command}
+% \nomenclature[]{\(C^i\)}{Speed of material leaving the nozzle during the \(i\)-th gcode command}
+% \nomenclature[]{\(\alpha\)}{Die swell constant of material leaving the nozzle}
+% \nomenclature[]{\(D_N\)}{Diameter at the extruder opening/nozzle}
+% \nomenclature[]{\(D_F\)}{Diameter of the filament being fed into the extruder}
+% \nomenclature[]{\(H\)}{Height of the extruder opening/nozzle}
+% \nomenclature[]{\(A_F\)}{Cross-sectional area of filament being fed into the extruder}
+% \nomenclature[]{\(A_T\)}{Cross-sectional area of thread being extruded accounting for die swell}
+% \nomenclature[]{\(L\)}{Distance traveled by the nozzle during a gcode command}
+% \nomenclature[]{\(\Delta t^i\)}{Length of time it takes to complete the \(i\)-th gcode command}
+% \nomenclature[]{\(m_G\)}{Total expected mass of an object as calculated from that object's gcode file by tallying up all extrusion values of all commands}
+% \nomenclature[]{\(\hat{m}\)}{Measured mass of an object}
+% \nomenclature[]{\(\dot{e}\)}{Linear flow rate of material \emph{into} the nozzle. Same units as $f^i$}
+% \printnomenclature
+
+\section{Introduction}
+
+\paragraph{Problem Statement:}
+We want to find a way to determine specific values of \vstar{} and \hstar{} that can be used with an FDM printer. 
+This involves converting \vstar{} and \hstar{} into gcode commands, which are the instructions digested by the FDM printer.
+
+A gcode command, like \verb|G1|, instructs the printer to move from its current position \((x_0,y_0,z_0)\) to a target location \((x,y,z)\) at a certain speed \(f\), while extruding \(\Delta e\) millimeters of material. In this document, we'll assume a relative coordinate frame for \verb|e|, so all values are increments, rather than absolute coordinates.
+In code this looks like \verb|G1 Xx Yy Zz Ff Ee| where \verb|G1| and capital letters are char/string literals read by the printer and lowercase letters are numbers to be provided to the computer.
+
+For example, \verb|G1 X10.0 Y20.0 Z30.0 F1000 E40.0| is the command that moves the printer extruder to the target position \((10.0~\text{mm}, 20.0~\text{mm}, 30.0~\text{mm})\) at a speed of 1000 mm/min and push 40 mm of filament into the extruder (assuming the GCode is setup to use millimeter units and relative \verb|E| values).  
+To find the absolute coordinates for \verb|e|, we can tally all the \(\Delta e^i\) incrementally for each extruding command in the gcode file.
+Also typically, all positions \((x,y,z)\) are in absolute coordinates and so the starting location must be considered to calculate the length of the move \(L\).
+
+For our goal, we have three unknown variables: \(\Delta e^i, f^i, \text{and } z\).
+We don't need to worry about the \((x,y)\) position because it depends on the geometry, and we don't control that with \vhstar{}. 
+To keep things simple, we'll drop the \(i\) superscript unless it is necessary.
+All quantities in the rest of the derivation should be understood to apply to a single gcode command.
+
+\section{Thread Extrusion}
+As given in~\cite{Yuk2018-br}, the equations for \vstar{} and \hstar{} are:
+\begin{align*}
+    V^* &\coloneqq f/C \\
+    H^* &\coloneqq H/(\alpha D_N)
+\end{align*}
+which leads to
+\begin{align}
+    f &= CV^* \label{eq:vtp-gcode-f_0} \\
+    H &= \alpha D_N H^*
+\end{align}
+We now have an equation for the gcode variable \(f\), but not for \(\Delta e\) or \(z\). 
+
+To convert from \vhstar{} to gcode, we'll make some assumptions: (1) that we are printing on a flat plane and (2) we have instantaneous conservation of volume through the nozzle (i.e., steady-state printing).
+First, by assuming we print on a flat plane the \(z\) coordinate is equivalent to the nozzle height \(H\) so:
+\begin{equation}
+    z = H = \alpha D_N H^*. \label{eq:z}
+\end{equation}
+This solves for one of our unknowns.
+
+Now we need equations for \(\Delta e\) and \(f\).
+We already have \(f\) expressed in terms of \(C\) from \ref{eq:vtp-gcode-f_0}, but so far do not have a method to determine \(C\).
+We can determine \(\Delta e\) by assuming conservation of volume through the nozzle where volume in and volume out are equal \(V_{in} = V_{out}\). 
+Assuming cylindrical geometries, the volume fed into the nozzle during a gcode command is \(V_{in} = (\Delta e) A_F\) and the volume extruded from the nozzle during a print move is \(V_{out} = (\Delta l) A_T\), where \(\Delta l\) is the length of the extruded thread and \(A_F\) and \(A_T\) are the filament and thread areas respectively. 
+Now for \(f\) and \(\Delta e\) we have
+\[
+f\;=\;CV^* \quad\text{and}\quad \Delta e\;=\;\Delta l \frac{A_T}{A_F}
+\]
+
+If we also assume that the molten flow of material at steady state is constant during a print move, so \(\frac{\Delta V_{in}}{\Delta t} = \frac{\Delta V_{out}}{\Delta t}\). This results in the equation:
+\[
+    \Delta e / \Delta t =  \frac{A_F}{A_T}
+\]
+where \(\Delta t\) is the time it takes to complete the printing move, and
+\(\frac{\Delta l}{\Delta t}\) is the speed that the material leaves the nozzle, which is defined as \(C\). 
+Using \(C\) and plugging it into the equation for~\autoref{eq:vtp-gcode-f_0} we get
+\begin{equation}
+    f = V^*\frac{\Delta e}{\Delta t} \frac{A_F}{A_T} \label{eq:vtp-gcode-f_1}
+\end{equation}
+
+We now have \(f\) expressed in terms of another unknown variable \(\Delta e\).
+We can resolve this by introducing a new equation \(\dot{e} = \frac{\Delta e}{\Delta t}\) and setting \(\dot{e}\) to a constant. 
+This mean that the amount of material fed into the extruder is a constant \(\dot{e}\) multiplied by the time it takes to complete the gcode move. 
+\autoref{eq:vtp-gcode-f_1} now becomes:
+\begin{equation}
+    f = V^*\dot{e} \frac{A_F}{A_T} \label{eq:vtp-gcode-f}
+\end{equation}
+
+Next, we'll solve for \(\Delta e\).
+A gcode command executes within a time increment \(\Delta t\). 
+In this time the nozzle will travel a physical distance \(L\) at a speed \(f\) while simultaneously feeding in length \(\Delta e\) filament at a speed \(\dot{e}\).
+We can express this as
+\begin{equation}
+    \Delta t = \frac{\Delta e}{\frac{\Delta e}{\Delta t}} = \frac{\Delta e}{\dot{e}}  = \frac{L}{f} \label{eq:dt}
+\end{equation}
+Rearranging and using~\autoref{eq:vtp-gcode-f} we get:
+\begin{align}
+    \Delta e &= \dot{e} \frac{L}{f} \nonumber \\
+             &= \frac{L}{V^*} \frac{A_T}{A_F} \label{eq:de} 
+\end{align}
+
+\section{Summary}
+In conclusion, we derived equation to convert \vstar{} and \hstar{} into gcode commands for an FDM printer. 
+The key steps in the derivation involved making several assumptions, such as equating the \(z\) coordinate to the nozzle height, conserving mass and volume during the extrusion process, and maintaining a constant material flow rate. 
+The resulting equations for the gcode variables \(z, f, \text{and } \Delta e\) in terms of \vstar{} and \hstar{} are: 
+\begin{empheq}[box=\fbox]{align*}
+  z          &= \alpha D_N H^*  \\
+  f^i        &= V^*\dot{e} \frac{A_F}{A_T} \\
+  \Delta e^i &= \frac{L}{V^*} \frac{A_T}{A_F}
+\end{empheq}
+
+These equations enable us to translate the desired extrusion properties into gcode commands that can be executed by the printer. 
+While the assumptions made may not be universally applicable, they provide a useful foundation for determining gcode commands based on input variables \vstar{} and \hstar{}.

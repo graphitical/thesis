@@ -1,40 +1,29 @@
-
-
 \chapter{Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element}
+\label{chpt:slm}
 
-% \begin{abstract}
-
-\section{Abstract}
-Mechanical extremal materials, a class of metamaterials that exist at the bounds of elastic theory, possess the extraordinary capability to engineer any desired elastic behavior by harnessing mechanical zero modes --- deformation modes that demand minimal or\edit{, ideally,} no elastic energy.
-However, the potential for arbitrary construction and reprogramming of metamaterials remains largely unrealized, primarily due to significant challenges in qualitatively transforming zero modes within the confines of existing metamaterial design frameworks.
-This work presents a method for explicitly defining and in situ reprogramming zero modes of two-dimensional extremal materials by employing straight-line mechanisms (SLMs) and planar symmetry, which prescribe and coordinate the zero modes, respectively.
-\edit{We validate the concept experimentally on square‑symmetric lattices and corroborate its generality for hexagonal lattices through finite‑element analysis, together spanning the full theoretical gamut of extremal behaviors.}
-The method is used to design, test, and reprogram centimeter-scale isotropic, orthotropic, and chiral extremal materials by reorienting the SLMs in place, enabling these materials to smoothly and reversibly interpolate between extremal modalities (e.g., unimode to bimode), material properties (e.g., negative to positive Poisson's ratios)\edit{, and selectively enable chirality} without changing the metamaterial's global structure.
-This methodology provides a straightforward and explicit strategy for the design and tuning of all varieties of two-dimensional extremal materials, enabling 
-dynamic mechanical metamaterial construction to completely cover the gamut of elastic properties.
+% \section{Abstract}
+% Mechanical extremal materials, a class of metamaterials that exist at the bounds of elastic theory, possess the extraordinary capability to engineer any desired elastic behavior by harnessing mechanical zero modes --- deformation modes that demand minimal or, ideally, no elastic energy.
+% However, the potential for arbitrary construction and reprogramming of metamaterials remains largely unrealized, primarily due to significant challenges in qualitatively transforming zero modes within the confines of existing metamaterial design frameworks.
+% This work presents a method for explicitly defining and in situ reprogramming zero modes of two-dimensional extremal materials by employing straight-line mechanisms (SLMs) and planar symmetry, which prescribe and coordinate the zero modes, respectively.
+% We validate the concept experimentally on square-symmetric lattices and corroborate its generality for hexagonal lattices through finite-element analysis, together spanning the full theoretical gamut of extremal behaviors.
+% The method is used to design, test, and reprogram centimeter-scale isotropic, orthotropic, and chiral extremal materials by reorienting the SLMs in place, enabling these materials to smoothly and reversibly interpolate between extremal modalities (e.g., unimode to bimode), material properties (e.g., negative to positive Poisson's ratios)\edit{, and selectively enable chirality} without changing the metamaterial's global structure.
+% This methodology provides a straightforward and explicit strategy for the design and tuning of all varieties of two-dimensional extremal materials, enabling 
+% dynamic mechanical metamaterial construction to completely cover the gamut of elastic properties.
 
 \section{Introduction}
-% State of the world...
-\emph{Mechanical extremal materials} \edit{operate at the theoretical limits of linear elasticity and}
-are characterized by the number and type of \emph{zero modes}, i.e., deformation modes that cost little or\edit{, ideally,} no elastic energy~\cite{Milton1995-rd, Lubensky2015-iz, Hu2023-md}.
+Mechanical extremal materials operate at the theoretical limits of linear elasticity and are characterized by the number and type of \emph{zero modes}, i.e., deformation modes that cost little or, ideally, no elastic energy~\cite{Milton1995-rd, Lubensky2015-iz, Hu2023-md}.
 These materials have been developed for applications that include mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear wave polarizers~\cite{Wei2021-kk}.
 Significantly, by coordinating and composing zero material modes, we can theoretically construct any feasible linear elastic material behavior~\cite{Milton1995-rd}.
-% The big BUT...
 Although recent advances have brought reprogrammability to extremal materials, allowing them to switch between a preset number and type of zero modes~\cite{Hu2023-md}, the designs are highly specialized, and their zero modes cannot be arbitrarily constructed.
-\edit{Crucially, there has not been a demonstration of a single framework to produce a variety of zero modes with different material symmetries, e.g., chiral, orthotropic, or isotropic.}
-% So obviously we need a new framework
+Crucially, there has not been a demonstration of a single framework to produce a variety of zero modes with different material symmetries, e.g., chiral, orthotropic, or isotropic.
 Without a structured design framework, previous work has resorted to application-specific designs of metamaterials using human effort or costly computational techniques~\cite{Bossart2021-ek, Sigmund2000-gg, Andreassen2014-tc, Wang2014-fk, Sigmund1995-xp, Sigmund1994-qf, Sigmund1994-jx, Cai2022-gm, Yera2020-pd, Hopkins2011-yu, McCarthy2023-ka, Shaw2019-ap}. 
-% Therefore we did...
-\edit{Thus, a framework that is able to explicitly define, tune, and coordinate the zero modes of a material is a far more comprehensive method to create extremal behavior.}
-% Since extremal materials are defined by zero modes, explicitly defining and tuning these modes is a natural way to create such materials.
-% This paper presents a reprogrammable and expressive method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant
-% \emph{straight-line mechanisms} (SLMs) and \emph{planar symmetry}.
+Thus, a framework that is able to explicitly define, tune, and coordinate the zero modes of a material is a far more comprehensive method to create extremal behavior.
 
-\edit{Here we show an expressive and reprogrammable method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant straight-line mechanisms (SLMs) and planar symmetry.}
+Here we show an expressive and reprogrammable method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant straight-line mechanisms (SLMs) and planar symmetry.
 We base our design on the SLM because it is inherently extremal.
 The SLM constrains motion to a single straight-line trajectory~\cite{Kempe1877-gm, Howell2013-yu, Howell2013-ty, Hawks2016-cf, Hubbard2004-md}, and thus operates as an explicitly definable zero mode unit cell.
-\edit{We also design our SLMs to be} innately reprogrammable through a rotationally symmetric \edit{construction}, allowing them to pivot in place and modify the zero modes of the metamaterial without altering the global structure.
-\edit{To realize the SLMs as a comprehensive metamaterial, the global construction and coordination of the zero modes is performed using planar symmetry which integrates multiple SLMs onto 2D lattices to achieve the desired extremal behaviors.}
+We also design our SLMs to be innately reprogrammable through a rotationally symmetric construction, allowing them to pivot in place and modify the zero modes of the metamaterial without altering the global structure.
+To realize the SLMs as a comprehensive metamaterial, the global construction and coordination of the zero modes is performed using planar symmetry which integrates multiple SLMs onto 2D lattices to achieve the desired extremal behaviors.
 
 % What we found
 This approach achieves centimeter-scale extremal materials of various material symmetries --- isotropic, orthotropic, and chiral. 
@@ -44,7 +33,7 @@ Thus, we \edit{are able to} uniquely realize Milton and Cherkaev's concept of \e
 We design, simulate, fabricate, and validate the SLMs and symmetry as a programmable and tunable framework to define the zero modes of extremal materials, \edit{demonstrating how SLM metamaterials can access all possible 2D mechanical extremal modes.}
 By examining both the engineering constants (Young's moduli (\(E_1,E_2\)), shear modulus (\(G_{12}\)), Poisson's ratios (\(\nu_{12},\nu_{21}\)), \edit{the normal-shear coupling ratio (\(\eta_{121},\eta_{122}\)}), and the zero modes of the extremal materials' homogenized elastic matrix \(C\), we discover that the orientation of the SLM and the employed symmetry pattern comprehensively determine the emergent properties and extremal behavior.
 
-The core contributions of this paper include: 
+The core contributions of this work are: 
 (1) the use of SLMs as continuously reprogrammable zero-mode metamaterial cells, 
 (2) the use of symmetry to coordinate zero modes and realize extremal types \edit{of varied material symmetries (isotropic, orthotropic, chiral)}, and 
 (3) a demonstration of smoothly reprogramming extremal mode and emergent properties of our extremal materials.
@@ -57,7 +46,7 @@ Leveraging these insights and contributions, we extend and realize the design sp
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{figures/slm_fig1.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/slm/fig1.pdf}
     \caption{The straight-line mechanism (SLM) enables reprogrammable material properties by modifying the zero modes of extremal materials. The SLM is shown at rest (a) and under horizontal loading (b) \edit{showing linear displacement along the straight-line trajectory when loaded horizontally.} (c) A single fabricated SLM shows an approximate 30-fold reduction in stiffness from rigid loading (pink) to compliant loading (purple). Measured data is shown as lighter lines with averages (n=5) shown as bold lines. (e) The SLM is reprogrammed by pivoting in place and is parameterized by \(\theta\), the angle of the zero mode relative to the lattice connection direction. The SLM can be embedded onto 2D lattices using square symmetry (e) or two different types of hexagonal symmetry (f and g). Each of these configurations (e-g) is shown as CAD unit cell overlaid with its abstract lattice representation and FEA homogenized data shown in the polar plots below. Via in situ reprogramming, these materials can achieve substantially different extremal modes and resulting material properties without affecting the global lattice structure, such as transforming from a negative Poisson's ratio to a positive Poisson's ratio as shown in (e) or predicted (FEA) to support all four types of 2D isotropic extremal materials (f and g). Raw values for moduli are provided in SI Tables S3 and S4.}
     \label{fig:slm-1}
 \end{figure}
@@ -68,11 +57,10 @@ Among the various SLM designs~\cite{Kempe1877-gm}, we devised a compliant double
 They are compliant exclusively along their straight-line DOF and rigid against orthogonal deformations, with an approximate 30-fold decrease in stiffness between rigid and compliant loading shown in \autoref{fig:slm-1}c. 
 SLMs are therefore inherently extremal, \edit{specifically unimodal, possessing one intrinsic zero mode.}
 \edit{As shown by~\cite{Milton1995-rd} unimodes are sufficient to form the basis for all other extremal materials, thus our SLM-based framework is well-suited for extremal material construction.}
-% They possess one intrinsic zero mode and \edit{are sufficient to} form the basis for constructing \edit{all} other extremal materials~\cite{Milton1992-wm}. 
 
-% \paragraph{Rotating the SLM Provides a Reprogrammable Zero Mode}
 A key innovation of our approach is the SLM's rotationally symmetric design, which allows in situ reorientation of the compliant direction (see~\autoref{fig:slm-1}d); this tunes the zero modes of our extremal materials.
 \edit{The} idealized SLM compliance \edit{can be expressed} as the deformation gradient \(F\) of the SLM cell base and the subsequent linear strain \(\varepsilon = \frac{1}{2}(F+F^T)-I\)
+
 \begin{equation}
     F
     =
@@ -97,59 +85,40 @@ The linear strain presented here is equivalent to the unimode strain expressed i
 Thus, our SLM fulfills the original criterion for extremal material construction from unimode and can simultaneously adapt its extremal material response --- from shear to normal deformation and back --- through simple rotational adjustments.
 These unique characteristics enable in situ tuning of the mechanical behavior without requiring global structural change or lengthy reprogramming processes.
 
-% \subsection{Composing Zero Modes Using Symmetry}
 \subsection{\edit{Zero Modes are Composable Using Planar Symmetry}}
-% Adding more SLMs will add more DOFs
 Na\"ively tiling unimodal SLMs can only result in unimodal materials with compliant strains described by~\autoref{eq:strain}. 
-\edit{Thus,} introducing more \edit{DOF-wise} independent SLMs is necessary to achieve a broader range of behaviors; however, each \edit{adjoined} SLM introduces \edit{constraints, (i.e., rigidity)}
-% rigidity (i.e., constraints) 
-along with its DOF \edit{as expressed by the zero value in~\autoref{eq:strain}}. 
-\edit{Crucially, the DOFs and constraints} must be coordinated to ensure that they do not interfere 
-% with each other
-and restrict deformation, which requires simultaneously satisfying each individual SLM's deformation gradient.
+\edit{Thus,} introducing more \edit{DOF-wise} independent SLMs is necessary to achieve a broader range of behaviors; however, each \edit{adjoined} SLM introduces \edit{constraints, (i.e., rigidity)} along with its DOF \edit{as expressed by the zero value in~\autoref{eq:strain}}. 
+\edit{Crucially, the DOFs and constraints} must be coordinated to ensure that they do not interfere and restrict deformation, which requires simultaneously satisfying each individual SLM's deformation gradient.
 See SI \S 1 for more details.
 
 We use \edit{2D} planar symmetries, called the \emph{wallpaper groups}, to introduce multiple SLMs and coordinate their zero modes.
 Wallpaper groups ensure complete tiling of the plane for metamaterial construction~\cite{Conway2016-rp}.
 They also effectively arrange each individual SLM zero mode to avoid the combinatorial complexity seen in other efforts to design zero mode materials~\cite{Bossart2021-ek}.
 This setup creates a two-dimensional material where the number and characteristics of zero modes are determined by the SLM orientation and \edit{applied} symmetry.
-\edit{Due to its uniform structure,} our reprogrammable SLM 
-% design 
-fits seamlessly into regular square and hexagonal lattices.
-% because of its uniform spacing.
-\edit{Significantly,} in contrast to other reprogrammable zero mode materials~\cite{Hu2023-md}, the overall global lattice structure is preserved regardless of the microstructure \edit{configuration (i.e., SLM orientation), demonstrated in~\autoref{fig:slm-1}e-g.}
+\edit{Due to its uniform structure,} our reprogrammable SLM fits seamlessly into regular square and hexagonal lattices.
+\edit{Significantly,} in contrast to other reprogrammable zero mode materials~\cite{Hu2023-md}, the overall global lattice structure is preserved regardless of the microstructure configuration (i.e., SLM orientation), demonstrated in~\autoref{fig:slm-1}e-g.
 This allows the lattice to act as a scaffold, where the nodes serve as connection points for the SLMs positioned along the edges.
 The loading of the structure is transferred through the lattice connections, but deformations are allowed only in line with the SLM orientations.
-This results in 
-\edit{a range of emergent behaviors based on} 
+This results in a range of emergent behaviors based on
 a single lattice, which are coordinated by the orientation of zero modes relative to the lattice lines. 
-% This setup creates a two-dimensional material where the number and characteristics of zero modes are determined by the SLM orientation and symmetry.
-
 
 \subsection{Analyzing Zero Modes}
-\edit{First, we developed an analytical model for the compliance matrix \(S=C^{-1}\) using the idealized deformation gradient and linear strains (see SI \S 2 for derivation).
-We then simulated the materials using finite element analysis (FEA) computational homogenization via ANSYS Material Designer (AMD) to extract an effective metamaterial linear elastic response across \(\theta\).
+First, we developed an analytical model for the compliance matrix \(S=C^{-1}\) using the idealized deformation gradient and linear strains. We then simulated the materials using finite element analysis (FEA) computational homogenization via ANSYS Material Designer (AMD) to extract an effective metamaterial linear elastic response across \(\theta\).
 Due to limitations of AMD, only orthogonal tilings are possible, precluding the ability to model the 632 material in the range of \(\theta\in(0\degree,90\degree)\).
 This allows us to compare theoretical models, fit data, and simulation for the full range of 2*22 and 442, but only the orthogonal modes of 632.
-}
 
-\edit{
 The square-symmetry materials (2*22 and 442) were tested in different \(\theta\) configurations using a \(2 \times 10\) array under tensile and shear loading, with optical tracking to extract the engineering constants of the array (Young's moduli \(E_1,E_2\), shear modulus \(G_{12}\), Poisson's ratios \(\nu_{ji}=\varepsilon_i/\varepsilon_j\), and normal-shear coupling \(\eta_{12k}=\gamma_{12}/\varepsilon_k\)). 
 All mechanical tests were conducted with \(<2\%\) global strain where linear elasticity is a reasonable approximation for extracting effective properties.
 The engineering constants were then used to recreate the full compliance matrix \(S=C^{-1}\) for comparison with FEA results.
-}
 
-\edit{
 In order to directly compare between the FEA and measured results, we fit both sets of data to the analytical model using linear least-square regression with non-linear constraints (see SI \S 2).
 This results in a more numerically robust and higher-order model that characterizes the entire system across \(\theta\).
 In turn, we were able to investigate how the models behave holistically rather than on a point-wise basis for each \(\theta\) value, leading to more effective comparisons between FEA modeled and fabricated/simulated tests.
 We then analyzed the zero modes of these fitted models, unconvering relationships that would otherwise be obscured by numerical and measurement noise.
-}
 
-
-\section{Results \edit{\& Discussion}}
+\section{Results \& Discussion}
 \subsection{SLM Orientation and Symmetry Provide Different Emergent Properties}
-We observe a variety of emergent and extremal properties by constructing materials using wallpaper groups 2*22, 632, and 442 expressed here in the orbifold notation~\cite{Conway2016-rp} (cmm, p6, p4 in crystallographic notation) and shown in \autoref{fig:slm-1}\edit{e-g}.
+We observe a variety of emergent and extremal properties by constructing materials using wallpaper groups 2*22, 632, and 442 expressed here in the orbifold notation~\cite{Conway2016-rp} (cmm, p6, p4 in crystallographic notation) and shown in \autoref{fig:slm-1}e-g.
 In all cases, altering the orientation of the SLM within a single lattice type maintains the global structure, but leads to the development of distinct extremal materials.
 
 \autoref{fig:slm-1}e shows \edit{the topological layout and FEA simulated data for} three variations of the 2*22 symmetry for \(\theta \in \{0\degree,45\degree,90\degree\}\), which create three distinct orthotropic extremal materials: an auxetic bimode, a zero Poisson's ratio bimode, and a positive Poisson's ratio unimode.
@@ -157,7 +126,6 @@ In each case, the behavior of the material \edit{is described by}
 \autoref{eq:strain} 
 \edit{which prescribes the directions of compliance relative to the lattice lines.}
 
-\edit{
 The angles of \autoref{fig:slm-1}e show a wide range of simulated FEA properties.
 For \(\theta=0\degree\) the zero modes of a material will lie diagonally along the lattice lines, without any shear compliance.
 With SLMs along each diagonal of the lattice, this material is a bimode, compliant with extension along each of the diagonals independently.
@@ -170,28 +138,22 @@ Complementary to the \(\theta=0\degree\) case, here only the off diagonal elemen
 This is seen with the low shear modulus along the diagonals.
 Furthermore, in contrast to \(\theta = 0\degree\), the DOFs are now aligned to produce a positive Poisson's ratio in the horizontal and vertical directions.
 Taken together, these three orientations prove that a single lattice can be dialed from stretch, to stretch-shear, and then shear‑only behavior simply by rotating the SLMs, demonstrating full, on‑demand control over its deformation modes.
-}
-\newline
-\edit{Our analytical and FEA models indicate that hexagonal 632 symmetry can realize all four isotropic extremal types --- null-, uni-, bi-, and trimode --- via two tiling variants (\autoref{fig:slm-1}f and g).
-Strikingly, the hexagonal lattices only need two orthogonal orientations (\(\theta=0\degree\) and 90\degree{}) to span this full isotropic extremal set.
-% We produce isotropic materials using two variations of hexagonal 632 symmetry, creating all four types \edit{of isotropic extremal materials} from nullmode to trimode (\autoref{fig:slm-1}e).
-In this case the Type I tiling produces both nullmode and unimode materials (90\degree{} and 0\degree{} respectively), while Type II tiling produces bimode and trimode materials (90\degree{} and 0\degree{} respectively).
-} 
-% As before, analyzing the materials based on the SLM zero modes leads to an intuitive understanding of the materials.
 
-\edit{
+Our analytical and FEA models indicate that hexagonal 632 symmetry can realize all four isotropic extremal types --- null-, uni-, bi-, and trimode --- via two tiling variants (\autoref{fig:slm-1}f and g).
+Strikingly, the hexagonal lattices only need two orthogonal orientations (\(\theta=0\degree\) and 90\degree{}) to span this full isotropic extremal set.
+In this case the Type I tiling produces both nullmode and unimode materials (90\degree{} and 0\degree{} respectively), while Type II tiling produces bimode and trimode materials (90\degree{} and 0\degree{} respectively).
+
 The Type I construction uses an equilateral triangle cell layout, which adds a \edit{geometric} constraint that all sides must be equal upon deformation (see SI \S 1).
 The combination of this constraint and zero modes oriented perpendicular to the lattice lines (\(\theta=90\degree\)) results in a material that resists extension or shear deformation, making it a nullmode material.
 While nullmode materials are often considered trivial, our SLM-based design produces a non-trivial internal rotational motion due to the coordinated DOFs of its zero modes. 
 Notably, this rotational DOF is fully described by the SLM deformation gradient (\autoref{eq:F}), but is not captured in the linear elastic theory (\autoref{eq:strain}).
-}
 
 The Type I material with SLMs oriented along the lattice lines (\(\theta=0\degree{}\)) \edit{numerically demonstrates} an isotropic unimode.
 The zero modes align with the lattice lines meaning that only expansion and contraction along the lattice dimensions are allowed.
 This produces a material that compresses and expands easily without shear, i.e., has a low bulk modulus and high shear modulus, a key feature of isotropic unimodes.
 Consequently, this also results in an \edit{FEA simulated} negative Poisson's ratio of \(\nu \approx -0.88\) which approaches the theoretical limit of \edit{$-1$ for isotropic 2D elastic materials}.
 
-\edit{Type II tiling covers the isotropic bimode-trimode materials.}
+Type II tiling covers the isotropic bimode-trimode materials.
 Similar to the nullmode material, the bimode material has DOFs perpendicular to the lattice \((\theta=90\degree{})\); however, Type II tiling does not have the additional equilateral triangle constraint from Type I.
 \edit{Because of this, the bimode material is able to shear along the lattice lines, producing the opposite effect of the Type I unimode, that is a material with a high bulk modulus and low shear modulus.}
 This bimode material is the 2D analog of the 3D pentamode material~\cite{Milton1995-rd, Kadic2012-qy}, operating as a ``metafluid'', resisting bulk compression, but compliant to shear or ``flow.''
@@ -207,7 +169,7 @@ The sum total of our isotropic materials is that we have shown a method of const
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics{figures/slm_fig2.pdf}
+    \includegraphics{figures/slm/fig2.pdf}
     \caption{\edit{Fabricated 2*22 (a) and 442 (b) square symmetry materials shown in close-up at a \(\theta=45\degree\) configuration. The illustrations below each image (c and d) show the DOF alignment for each symmetry as a function of \(\theta\) and correspond to the major x-axis grid lines in the plots below. The data shown in (e) and (f) show experimental data (dots) and corresponding analytical fits (solid/dashed lines). From top to bottom: the directional Young's and shear moduli ($E_1,E_2$ and $G_{12}$); the Poisson's and normal-shear coupling ratios ($\nu_{12},\nu_{21}$ and $\eta_{121},\eta_{122}$); and finally the individual $S$ matrix components which were used to fit the model directly. Markers show the median of five repeats, n=5; vertical bars denote interquartile range. Data was not gathered for 157.5\degree{} due to limitations of the dovetail construction. Similarly, data was not gathered for 180\degree{} due to it having an identical construction to 0\degree{} and so was considered redundant.}}
     \label{fig:slm-2}
 \end{figure}
@@ -219,10 +181,6 @@ This produces an interpolative property space parameterized by the continuous va
 This variability arises from both the lattice symmetry and the SLM orientation, each independently influencing the material's properties.
 % For example, the two materials shown in~\autoref{fig:slm-2} show how a single lattice symmetry (square) can produce distinct types of material by enforcing different orientation symmetry (mirror vs. rotational) on the SLMs \SI{}.
 \edit{Thus, by} using a single lattice we can enable or disable properties, like chirality or auxetics, through reprogramming of the SLM orientations.
-
-% The plots in~\autoref{fig:slm-2} show both simulated and measured data as solid lines and stars, respectively, highlighting how the emergent properties of the materials change with \(\theta\).  
-% For each value of \(\theta\), we derive the homogenized elasticity matrix \(C\) from both simulations and measurements, extract its eigenvalues, and normalize them to the largest value in the set \SI{}. 
-% Normalizing eigenvalues serves two purposes: it allows for quick assessment of extremal materials by emphasizing relatively small eigenvalues and enables comparison across different symmetries by focusing on extremal properties rather than direct stiffness measures.
 
 The two materials shown in~\autoref{fig:slm-2} \edit{demonstrate} how 
 % a single lattice symmetry (square) 
@@ -272,7 +230,7 @@ These simplifying assumptions enable the model to capture the dominant trends in
 \subsection{The Extremal Materials Span the Eigenvalue Gamut}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/slm_fig3.pdf}
+    \includegraphics[width=\textwidth]{figures/slm/fig3.pdf}
     \caption{(a) Normalized FEA simulated eigenvalues of the $2^*22$, $442$ and $632$ materials plotted as $\hat{\lambda}_2$ vs. $\hat{\lambda}_1$. Additionally, the transition from bimode to unimode of the fitted data models for the $2^*22$ (purple) and $442$ (pink) are presented for $\theta=[0\degree,90\degree]$. The arrowheads indicate the direction of the trajectory as $\theta$ transitions from 0\degree{} to 90\degree{}. (b and c) The normalized eigenvalues from the experimental data and FEA data analytical fits for the $2^*22$ and $442$ materials respectively. The line style indicates the measured data and FEA models (solid and dashed) and the line color indicates the normalized eigenvalue being plotted for a given model (\(\hat{\lambda}_3\) is blue, \(\hat{\lambda}_2\) is orange, \(\hat{\lambda}_1\) is green). Absolute and relative eigenvalues for all FEA points are tabulated in Table S4 (SI).}
     \label{fig:slm-3}
 \end{figure}
@@ -329,7 +287,7 @@ Regardless, the fact that all the unimode and bimode materials lie in their resp
 \section{Spatially Varying Orientations Make Programmable Composites}
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{figures/slm_fig4.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/slm/fig4.pdf}
     \caption{A single, cable-driven array can be spatially reprogrammed to provide unique actuation modes. (a) depicts an illustration of the lattice structure in the undeformed state while (b)-(e) show deformed states. Markers are physically red; in each panel we recolor subsets to match the DOF groupings shown in the lattice illustrations. SLM orientations are depicted by gray arrows. (b) has all the SLMs oriented vertically and compresses with $\nu\approx0$ under tension. (c) and (d) have one column of horizontally oriented SLMs, right and left respectively causing the lateral bends. (e) uses different SLM orientations on the top and bottom halves of the array to create the composite S-bend.}
     \label{fig:slm-4}
 \end{figure}

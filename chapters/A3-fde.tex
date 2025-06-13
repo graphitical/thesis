@@ -1,0 +1,192 @@
+\chapter{Supplemental Information for Fabrication-Directed Entanglement for Designing Chiral and Anisotropic Metamaterial Foams}
+\label{appx:fde}
+
+
+
+\section{Digital Image Correlation (DIC)}\label{sec:DIC}
+Digital Image Correlation (DIC) was used to measure displacement and strain fields during compression testing using the freely available MATLAB package Ncorr \cite{Blaber2015-gt}.
+Images were taken approximately every one second over a compression range of 0-10\%.
+The homogeneous cube samples were characterized in the full 0-10\% linear strain range, similar to modulus measurements.
+The metamaterial samples were characterized in the linear 0-2.5\% strain range due to buckling observed at higher strains.
+
+\begin{table}[htbp]
+  \centering
+  \caption{DIC Parameters}
+  \label{tab:fde-dic_params} 
+  \begin{tabular}{lc}
+    \toprule
+    Parameter                 & Value    \\
+    \midrule 
+    Radius                    & 20       \\
+    Strain Radius             & 5        \\
+    Subset Spacing            & 4        \\
+    Norm Cutoff               & 1e-6     \\
+    Iteration Cutoff          & 100      \\
+    DIC Subset Truncation     & Disabled \\
+    Strain Subset Truncation  & Disabled \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/fde/S1.pdf}
+    \caption{The approximate ROI placement used for the metamaterial (a) and homogeneous (b) samples.}
+    \label{fig:fde-DIC_ROI}
+\end{figure}
+
+A region of interest (ROI) was selected covering the inner portion of the sample face (e.g., central 4×4 unit cell region for the 6×6 metamaterial arrays; similar ratio for homogeneous cubes) to minimize boundary effects (see~\autoref{fig:fde-DIC_ROI}).
+For DIC analysis, the coordinate system was defined with the positive $y$-direction aligned with compressive loading and positive $x$-direction toward the right (see main text \autoref{fig:fde-DIC}c-d).
+To determine directional material properties such as $E_1$ vs. $E_2$ the material axes ($x_1$,$x_2$) were mapped based on sample orientation.
+
+First, the full discretized Lagrangian strain fields $\varepsilon_x(x_i,y_i,t)$, $\varepsilon_y(x_i,y_i,t)$, and $\varepsilon_{xy}(x_i,y_i,t)$ were determined for the ROI using the parameters in~\autoref{tab:fde-dic_params}. 
+At each time step $t$, homogenized strain values were calculated by averaging the respective strain fields over the Region of Interest (ROI) for all $N$ points in the ROI: 
+\[
+\begin{aligned}
+\bar{\varepsilon}_x(t) &= \frac{1}{N}\sum_{i=1}^N \varepsilon_x(x_i,y_i,t) \\
+\bar{\varepsilon}_y(t) &= \frac{1}{N}\sum_{i=1}^N \varepsilon_y(x_i,y_i,t) \\ \bar{\varepsilon}_{xy}(t) &= \frac{1}{N}\sum_{i=1}^N \varepsilon_{xy}(x_i,y_i,t).
+\end{aligned}
+\]
+
+The effective Poisson's ratio $\bar{\nu}_{yx}$ was determined by performing a linear fit on the ROI-averaged strain data, plotting $\bar{\varepsilon}_x(t)$ against $\bar{\varepsilon}_y(t)$ for the range where $\bar{\varepsilon}_y(t)$ is between 0\% and 2.5\%. The effective Poisson's ratio is the negative slope of this fit: $\bar{\nu}_{yx} = -d\bar{\varepsilon}_x / d\bar{\varepsilon}_y$.
+An example for the dense homogeneous samples is shown in~\autoref{fig:fde-strain_plot}.
+
+The normal-shear coupling coefficient $\bar{\eta}_{yxy}$ was calculated similarly for non-chiral samples. 
+A linear fit was performed on the $\bar{\varepsilon}_{xy}(t)$ vs. $\bar{\varepsilon}_y(t)$ data over the same 0-2.5\% strain range for $\bar{\varepsilon}_y(t)$. 
+The slope gives the coefficient: $\bar{\eta}_{yxy} = d\bar{\varepsilon}_{xy} / d\bar{\varepsilon}_y$. 
+Non-zero values occurred for non-chiral samples (\autoref{fig:fde-array_modes}); however, this was due to the 45\degree{} print angle of the samples rather than any significant shear effects.
+Note this definition gives half of the engineering strain $d\bar\gamma_{xy}/d\bar{\varepsilon}_y$ definition. 
+See~\autoref{fig:fde-strain_plot} for illustration of linear fitting.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fde/S2.png}
+    \caption{Example for curve fitting of time-dependent strain values.}
+    \label{fig:fde-strain_plot}
+\end{figure}
+
+For the mirrored chiral sample (main text \autoref{fig:fde-array_modes}d), a modified approach was needed because the mirroring of the array results in opposite signed shear strains, thus meaning the na\"ively averaged shear strain in the ROI would zero out.
+While the ROI is approximately centered on the array, the ROI midline may not exactly align with the sample midline.
+Thus, we located the sample midline in ROI coordinates $y_{mid}$ by averaging the rows of shear strain and finding the index of the minimum value closest to the center of the ROI: $\min |\text{mean}(\varepsilon_{xy}(x,y_{row},t))|$. 
+Then, to account for the mirror symmetry, a modified shear strain field $\varepsilon_{xy,mod}$ was created by multiplying the shear strain field values below the midline by -1: 
+\[
+\varepsilon_{xy,mod}(x,y,t) =
+\begin{cases}
+  \varepsilon_{xy}(x,y,t) & \text{if } y \ge y_{mid} \\
+  -\varepsilon_{xy}(x,y,t) & \text{if } y < y_{mid}.
+\end{cases}
+\]
+ The ROI-averaged modified shear strain, $\bar{\varepsilon}_{xy,mod}(t)$, was calculated by averaging the $\varepsilon_{xy,mod}(x,y,t)$ field over the ROI. 
+ Finally, a linear fit was performed on the $\bar{\varepsilon}_{xy,mod}(t)$ vs. $\bar{\varepsilon}_y(t)$ data (over the 0-2.5\% strain range for $\bar{\varepsilon}_y(t)$). 
+ The slope of this fit yielded the normal-shear coupling coefficient $\bar{\eta}_{yxy}$ for this sample.
+
+\section{FDE Inverse Homogenization}
+Our IH approach employs standard density-based TO informed by extremal material theory (see main text~\autoref{sec:fde-IH}). 
+The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthonormal basis for the desired principal directions (\autoref{tab:fde-V_list}), and $\Lambda=\text{diag}([a, 1, 1])$ sets the relative eigenvalue ratio with $a \ll 1$. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{The list of orthonormal $V$ matrices used in this work to construct the optimization target $T^*=V \Lambda V^T$.}
+    \label{tab:fde-V_list}
+    \begin{tabular}{lccccc}
+        \toprule
+        Lead Dir. & Bulk & Normal-Shear & Pure-Shear & Simple-Shear & Vertical \\
+        \midrule
+        $V$ &
+        $\begin{pmatrix} 
+            \isqrt{1}{2} & \isqrt{1}{2} & 0 \\ 
+            \isqrt{1}{2} & \isqrt{-1}{2} & 0 \\ 
+            0 & 0 & 1 
+        \end{pmatrix}$ &
+        $\begin{pmatrix} 
+            0 & 0 & 1 \\ 
+            \isqrt{1}{2} & \isqrt{-1}{2} & 0 \\ 
+            \isqrt{1}{2} & \isqrt{1}{2} & 0 
+        \end{pmatrix}$ &
+        $\begin{pmatrix} 
+            \isqrt{1}{2} & \isqrt{1}{2} & 0 \\ 
+            \isqrt{-1}{2} & \isqrt{1}{2} & 0 \\ 
+            0 & 0 & 1 
+        \end{pmatrix}$ &
+        $\begin{pmatrix} 
+            0 & 0 & 1 \\ 
+            0 & 1 & 0 \\ 
+            1 & 0 & 0 
+        \end{pmatrix}$ &
+        $\begin{pmatrix} 
+            0 & 1 & 0 \\ 
+            1 & 0 & 0 \\ 
+            0 & 0 & 1 
+        \end{pmatrix}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Based on the measured stiffness contrast between dense and sparse homogeneous VTP foams, the corresponding normalized stiffness values used for material interpolation within TO were $E_{max}=E(\rho=1)=1=E_{HD}/E_{HD}$ and $E_{min}=E(\rho=0)=1/30\approx E_{LD}/E_{HD}$. 
+We used the minimum stiffness and an approximate lower bound to set the target eigenvalue ratio $a = 1/30$. 
+An effective Poisson's ratio $\nu=0.4$ was assumed for both phases, representing an intermediate value between the measured $\nu_{LD}\approx0.45$ and $\nu_{HD}\approx0.35$. 
+While standard TO constraints (e.g., volume fraction) can be included ($g_n(\rho)$), they were found unnecessary to achieve distinct, well-connected designs with this FDE framework.
+
+% The target eigenstructures carry implicit material symmetries. 
+% For example, a 2D plane stress isotropic material will have the eigenvectors $V_{bulk}$ (see \autoref{tab:fde-V_list}) corresponding with the eigenvalues $\Lambda_{iso}=\text{diag}(2K, 2G, 2G)$ where $K$ is the plane stress bulk modulus~\cite{Milton1995-rd}.
+% This means that $T^*=V_{bulk} \Lambda V_{bulk}^T$ with the eigenvalue matrix of of $\Lambda=\text{diag}(a, b, b)$ will loosely constrain the topology to produce isotropy.
+% Likewise additional $V$ carry their own symmetry.
+
+
+
+\section{Post-Fabrication Calibration}\label{sec:calibration}
+This section provides detailed information regarding the post-fabrication calibration process outlined in the main text (\autoref{method:fde-calibration}). Comparisons between initial finite element simulations and experimental mechanical tests revealed discrepancies in the predicted effective properties of the fabricated metamaterials. As discussed in the main text, these differences are primarily attributed to the resolution limitations inherent in the VTP process, which results in the effective thickening of the thinnest features in the physical samples compared to the idealized designs generated by TO.
+
+To reconcile these results and improve the predictive capability of the simulations, an experimental calibration was performed. 
+This involved a parametric optimization against key factors influencing the simulation output: the TO base material properties ($E_{max}$, $E_{min}$, $\nu$) and TO projection parameters ($\beta$, $\chi$). 
+The optimization was set up to minimize a weighted sum of the squared normalized errors between simulated and measured homogenized properties. 
+The properties included in the calibration were $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. 
+Weights were applied to the squared normalized error of each property to balance their influence in the objective function: a weight of 1 was used for the errors in the Young's moduli ($E_1$, $E_2$), and a weight of 0.1 was used for the errors in the Poisson's ratios ($\nu_{12}$, $\nu_{21}$). 
+The objective function is defined as:
+$$\min_{P \in \{E_{max}, E_{min}, \nu, \beta, \chi\}} \sum_{\text{designs}} \sum_{p \in \{E_1, E_2, \nu_{12}, \nu_{21}\}} w_p \left(\frac{p_{\text{sim}}(P) - p_{\text{measured}}}{p_{\text{measured}}}\right)^2$$
+where $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{21}\}$.
+
+Normal-shear coupling is a material property characteristic of chiral structures. Given that the majority of the designs included in this calibration optimization were optimized for symmetric responses (e.g., uniaxial, bulk, or pure shear compliance/rigidity, as shown in main text \autoref{fig:fde-array_modes}a-c), their ideal, intended behavior exhibits zero normal-shear coupling due to symmetry. 
+Consequently, including $\eta$ terms, which are only significant for explicitly chiral designs (main text \autoref{fig:fde-array_modes}d), in a global calibration objective pooling data from all designs was deemed inappropriate. 
+The calibration was thus focused on optimizing parameters to improve the agreement for properties ($E_1$, $E_2$, $\nu_{12}$, $\nu_{21}$) relevant to all design symmetries considered. 
+Despite their exclusion from the optimization objective, reasonable agreement was still observed between the measured and calibrated simulated $\eta$ values across all designs, as shown in Table 1 of the main text.
+
+The optimization process identified the projection dilation factor ($\chi$) as the dominant parameter significantly influencing the agreement between simulated and measured properties, with other parameters having only a marginal effect (referred to as $\eta$ in \cite{Bendsoe1988-hx, Wang2011-gy}). 
+This finding aligns with the physical expectation that adjusting $\chi$ directly compensates for the fabrication-induced feature thickening by modifying the thickness of features within the simulation model. 
+An error-minimizing optimal value of $\chi=0.15$ was determined, a significant adjustment from the initial value of $\chi=0.5$ used in preliminary simulations.
+
+The effect of this calibration on the resulting topologies is illustrated in \autoref{tab:fde-dilation}, which compares the original outputs of the TO process ($\chi=0.5$) with the post-calibrated topologies ($\chi=0.15$). 
+The visual differences highlight how the adjustment of the dilation factor modifies the feature thickness in the simulation, aiming to better represent the fabricated structures.
+
+\autoref{fig:fde-prop_calibration_comparison} quantitatively demonstrates the impact of the calibration by comparing the measured effective properties against both the original ($\chi=0.5$) and calibrated ($\chi=0.15$) simulation results for $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. The figure shows a clear improvement in the agreement between simulated and measured values for these properties after applying the calibrated $\chi$.
+
+Consequently, all simulated properties reported in the main text (main text \autoref{tab:fde-meas_sim_data}, \autoref{fig:fde-mat_props}) were generated using the calibrated projection dilation factor of $\chi=0.15$, while other TO parameters ($E_{max}$, $E_{min}$, $\nu$, $\beta$) were kept at their initially assumed values.
+
+\begin{table}[h]
+    \centering
+    \caption{Original outputs of the IH process (first column) and the post-calibrated topologies (second column) for the examples from~\autoref{fig:fde-array_modes} and as described in the main text~\autoref{method:fde-calibration}}
+    \label{tab:fde-dilation}
+    \begin{tabular}{cc}
+        \toprule
+        Original Topology $(\chi=0.5)$ & Dilated Topology $(\chi=0.15)$ \\
+        \midrule
+        \includegraphics[width=0.3\textwidth]{figures/fde/arrays/1049_orig_array.png} &
+            \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2272_dilated_array.png} \\
+        \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2246_orig_array.png} &
+            \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2553_dilated_array.png} \\
+        \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2224_orig_array.png} &
+            \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2534_dilated_array.png} \\
+        \includegraphics[width=0.3\textwidth]{figures/fde/arrays/1310_orig_array.png} &
+            \includegraphics[width=0.3\textwidth]{figures/fde/arrays/2385_dilated_array.png}
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fde/S3.pdf}
+    \caption{Comparison of simulated, measured, and calibrated material parameters for $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. The orange and green bars are the values shown in~\autoref{tab:fde-meas_sim_data}.
+    }
+    \label{fig:fde-prop_calibration_comparison}
+\end{figure}
+
