@@ -11,17 +11,17 @@
 % dynamic mechanical metamaterial construction to completely cover the gamut of elastic properties.
 
 \section{Introduction}
-Mechanical extremal materials operate at the theoretical limits of linear elasticity and are characterized by the number and type of \emph{zero modes}, i.e., deformation modes that cost little or, ideally, no elastic energy~\cite{Milton1995-rd, Lubensky2015-iz, Hu2023-md}.
+Mechanical extremal materials operate at the theoretical limits of linear elasticity and are characterized by the number and type of \emph{zero modes}, i.e., deformation modes that cost little or, ideally, no elastic energy~\cite{Milton1995-rd, Hu2023-md, Lubensky2015-iz}.
 These materials have been developed for applications that include mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear wave polarizers~\cite{Wei2021-kk}.
 Significantly, by coordinating and composing zero material modes, we can theoretically construct any feasible linear elastic material behavior~\cite{Milton1995-rd}.
 Although recent advances have brought reprogrammability to extremal materials, allowing them to switch between a preset number and type of zero modes~\cite{Hu2023-md}, the designs are highly specialized, and their zero modes cannot be arbitrarily constructed.
 Crucially, there has not been a demonstration of a single framework to produce a variety of zero modes with different material symmetries, e.g., chiral, orthotropic, or isotropic.
-Without a structured design framework, previous work has resorted to application-specific designs of metamaterials using human effort or costly computational techniques~\cite{Bossart2021-ek, Sigmund2000-gg, Andreassen2014-tc, Wang2014-fk, Sigmund1995-xp, Sigmund1994-qf, Sigmund1994-jx, Cai2022-gm, Yera2020-pd, Hopkins2011-yu, McCarthy2023-ka, Shaw2019-ap}. 
+Without a structured design framework, previous work has resorted to application-specific designs of metamaterials using human effort or costly computational techniques~\cite{Bossart2021-ek, Sigmund2000-gg, Andreassen2014-tc, Wang2014-cd, Sigmund1995-xp, Sigmund1994-qf, Sigmund1994-jx, Cai2022-gm, Yera2020-pd, Hopkins2011-yu, McCarthy2023-ka, Shaw2019-ap}. 
 Thus, a framework that is able to explicitly define, tune, and coordinate the zero modes of a material is a far more comprehensive method to create extremal behavior.
 
 Here we show an expressive and reprogrammable method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant straight-line mechanisms (SLMs) and planar symmetry.
 We base our design on the SLM because it is inherently extremal.
-The SLM constrains motion to a single straight-line trajectory~\cite{Kempe1877-gm, Howell2013-yu, Howell2013-ty, Hawks2016-cf, Hubbard2004-md}, and thus operates as an explicitly definable zero mode unit cell.
+The SLM constrains motion to a single straight-line trajectory~\cite{Kempe1877-gm, Howell2013-yu, Howell2013-ty, Hawks2015-lg, Hubbard2004-md}, and thus operates as an explicitly definable zero mode unit cell.
 We also design our SLMs to be innately reprogrammable through a rotationally symmetric construction, allowing them to pivot in place and modify the zero modes of the metamaterial without altering the global structure.
 To realize the SLMs as a comprehensive metamaterial, the global construction and coordination of the zero modes is performed using planar symmetry which integrates multiple SLMs onto 2D lattices to achieve the desired extremal behaviors.
 
@@ -46,7 +46,7 @@ Leveraging these insights and contributions, we extend and realize the design sp
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{figures/slm/fig1.pdf}
+    \includegraphics[width=0.5\textwidth]{figures/slm/fig1.pdf}
     \caption{The straight-line mechanism (SLM) enables reprogrammable material properties by modifying the zero modes of extremal materials. The SLM is shown at rest (a) and under horizontal loading (b) \edit{showing linear displacement along the straight-line trajectory when loaded horizontally.} (c) A single fabricated SLM shows an approximate 30-fold reduction in stiffness from rigid loading (pink) to compliant loading (purple). Measured data is shown as lighter lines with averages (n=5) shown as bold lines. (e) The SLM is reprogrammed by pivoting in place and is parameterized by \(\theta\), the angle of the zero mode relative to the lattice connection direction. The SLM can be embedded onto 2D lattices using square symmetry (e) or two different types of hexagonal symmetry (f and g). Each of these configurations (e-g) is shown as CAD unit cell overlaid with its abstract lattice representation and FEA homogenized data shown in the polar plots below. Via in situ reprogramming, these materials can achieve substantially different extremal modes and resulting material properties without affecting the global lattice structure, such as transforming from a negative Poisson's ratio to a positive Poisson's ratio as shown in (e) or predicted (FEA) to support all four types of 2D isotropic extremal materials (f and g). Raw values for moduli are provided in SI Tables S3 and S4.}
     \label{fig:slm-1}
 \end{figure}

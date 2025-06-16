@@ -37,7 +37,7 @@ where \(H\) is the nozzle height above the substrate, \(D_T\) is the extruded fi
 With a standard extrusion-based 3D printer, we control the coiling by varying \vstar{} and \hstar{} via the print height $H$ and nozzle speed $F$, while keeping the nozzle thread $D_T$ and extrusion speed $U$ fixed, which enables us to produce a wide range of characteristic coiling with minimal control parameters. 
 Details for calculating GCode parameters from \vhstar{} are given in~\autoref{appx:vtp-gcode}.
 
-Previous VTP work has predominantly focused on statistically-homogeneous structures (i.e., constant \vhstar{} in a print domain) to investigate the effects of \vhstar{} on the overall stiffness of VTP foams~\cite{Lipton2016-ou, Emery2021-xm}.
+Previous VTP work has predominantly focused on statistically-homogeneous structures (i.e., constant \vhstar{} in a print domain) to investigate the effects of \vhstar{} on the overall stiffness of VTP foams~\cite{Emery2021-xm, Lipton2016-cr}
 More recently, there has been a preliminary investigation into spatially patterning stiffness using gradients~\cite{Emery2023-jx} in addition to developing a model to predict modulus and effective layer height given a \vhstar{} pair~\cite{Emery2024-bb}.
 Surprisingly, this latest work found a space of \vhstar{} pairs that are compatible in a single print process and thus can be used to spatially program stiffness with stiffness ratios on the order of \(10^2{:}1\).
 This illuminates a design space that can be exploited to create entangled, quasi-two-phase metamaterials by spatially patterning different stiffnesses; however, does not inform how the space should be patterned to implement desired mechanical responses.

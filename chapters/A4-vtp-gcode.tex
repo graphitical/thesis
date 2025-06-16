@@ -26,9 +26,9 @@
 % \nomenclature[]{\(\dot{e}\)}{Linear flow rate of material \emph{into} the nozzle. Same units as $f^i$}
 % \printnomenclature
 
-\section{Introduction}
+% \section{Introduction}
 
-\paragraph{Problem Statement:}
+\section{Problem Statement}
 We want to find a way to determine specific values of \vstar{} and \hstar{} that can be used with an FDM printer. 
 This involves converting \vstar{} and \hstar{} into gcode commands, which are the instructions digested by the FDM printer.
 
@@ -44,7 +44,7 @@ We don't need to worry about the \((x,y)\) position because it depends on the ge
 To keep things simple, we'll drop the \(i\) superscript unless it is necessary.
 All quantities in the rest of the derivation should be understood to apply to a single gcode command.
 
-\section{Thread Extrusion}
+\section{Derivation}
 As given in~\cite{Yuk2018-br}, the equations for \vstar{} and \hstar{} are:
 \begin{align*}
     V^* &\coloneqq f/C \\
