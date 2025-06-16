@@ -1,73 +1,40 @@
 \chapter{Introduction}
+For as long as humans have been creating, a perennial struggle has existed between envisioning a solution and realizing it in physical form. 
+Designs conceived in the mind must confront the realities of materials, tools, and processes---constraints that often force compromises or entire redesigns. 
+While modern digital tools have made the visualization and simulation of ideas far more sophisticated, they have not fully bridged this gap: many designs still fail to translate neatly into the physical world without extensive reworking or specialist knowledge.
 
-For as long as humankind has been creating, fabricating, and making, we have
-been operating under the constraints of our tools.
-In fact just existing in our universe requires operating under the constriants of the physics we have, which ultimately dictates the manufacturing constriants.
-Before the advent of digital computers, a comprehensive understanding of manufacturing constraints and effects was more art than science.
-There are engineers and designers of old that, at their time, likely had forgotten more about their designs and processes than we could learn today.
-That is to say, the wealth of knowldge it takes to take an idea from your head and put it into reality exists in the liminal space of our brains and becomes so synthesized to those skilled in the art of design that they no longer recognize that they are operating under the constraints.
-[Weave in the funny story about a fish asking how the water is and the other saying "What water?"]
+Before the advent of computer-aided design (CAD), engineers and draftspeople were required to simultaneously carry fabrication knowledge \emph{in mente}, organically integrating the manufacturing process as heuristics in their minds. 
+They sketched by hand, built scale mock-ups, and relied on shop-floor intuition---gauging tolerances by feel, anticipating material behavior by lived-experience---to bake manufacturability into every drawing. 
+Even as the technology improved to encompass high-fidelity modeling, the boundary between ``design'' and ``fabrication'' remained fluid: designers had to understand cutting-tool limitations, jig setups, and assembly sequences to ensure their concepts would look, feel, fit, and function as intended once built.
 
-In a sense, the engineering and design of systems was more art than science with designers required to hold significant amounts of secondary and tertiary downstream effects of their design in their head.
-Indeed, in the same way an artist must figure out how to (1) express their mind's eye and (2) understand how the medium affects the end result, so too must the engineer and designer.
-They must know how to realize their design --- often using computer-aided design (CAD) tools --- but then also must be thinking downstream about how the manufacturing method will come into play.
-This required wide, lateral thinking, and what I'm trying to say is required developing an intuition for the final product. 
-Only through trial and error or careful apprenticeship/instruction is this knowledge gathered and passed down.
+Today, however, advances in simulation, materials, and manufacturing have increasingly decoupled design from fabrication as each of them become more technically demanding and require their own subject matter expertise (SME).
+High-fidelity computational geometry and physical modeling unlock vast digital design spaces---yet the vast majority of these concepts prove impossible to realize in nature.  
+When real-world constraints aren’t incorporated by the designer from the outset, powerful tools can mislead, forcing multiple costly redesigns once manufacturability is considered.  
+At the same time, novel materials---from advanced composites to metamaterials---offer unprecedented functionality but introduce complex, non-homogeneous behaviors that are difficult to design for and furthermore complicate design-for-manufacture because they don't fit neatly into traditional manufacturing workflows.  
+Finally, cutting-edge processes (e.g., semiconductor photolithography) achieve unprecedented precision yet impose ever-tighter production tolerances, narrowing the range of viable designs compared to earlier manufacturing eras.
 
-previously, engineers and designers had to rely on hand drafts and sketches.
-THey were only able to analyze them by eye and careful inspection.
-Now however we have an increasingly digital world where they hpysical objects are first instantiated in a digital landscape and then realized in physical [is there a fancy latin phrase for "in the real" kinda like how "in vivo" means in the body?].
-As designs moved to the digital world we were able to perform more robust modeling and predict characteristics like we couldn't before; however, the design iteratino aspect still fell sqsuarely on the shoulders of teh engineer or designer.
+To address the increasingly complicated product lifecycle pipeline, this thesis makes the follow claim:
+\begin{quote}
+    \it\Thesisstmt
+\end{quote}
 
-The fabrication process, however, often requires an in-depth knowledge of the intricacies.
-Moreover, each fabrication method poses its own unique constraints and challenges.
-Thus while the overall concepts of manufacturing constraints (e.g., tolerances, etc.) are transferable, each method demands its own conceptualization and study.
-Thus I believe the barriers that keep people from realzing their mind's potnetial is two-fold: (1) the design tools are inaccessible and require too much domain specific knowledge and prevents people from even just sketching or conceptualizing their ideas digitally and (2) the requirement to  \emph{design for manufacturing} (DFM) prevents people from getting good results because maybe the people did figure out how to draw the thing in their mind, but couldn't physically realize it because they didn't know how to get the tool to make the thing to their satisfaction.
+% Because each of these domains (simulation, materials, fabrication) has become so specialized and siloed the ``in mente $\rightarrow$ in natura'' workflow is now disjointed where a product may change hands four to five times as it goes from conceptualization to manufacturing.
+% In practice, this discretized process shows up as key barriers:
+% \begin{enumerate}
+%     \item \emph{Continuity Gap}: At every transfer---from one CAD/CAE tool to the next, or from design to materials experts to process engineers---critical context (intent, assumptions, constraints) is lost, forcing rediscovery and slowing progress.
+%     \item \emph{Manufacturability Gap}: For the designer whose goal it is often to be just to hit specific performance targets, fabrication constraints remain a downstream concern, leading to trial-and-error iterations, vendor-specific hacks, or over-simplified design-for-manufacture (DFM) rules that stifle innovation.
+%     \item \emph{Parameterization Gap}: Even when a design meets all in silico performance targets, there’s no direct, automated way to convert those high-level objectives into the low-level fabrication parameters (e.g. nozzle speeds, deposition heights, material feed‐rates). Instead, you’re left with manual tuning, expert guesswork, and trial-and-error.
+% \end{enumerate}
 
-Enter computational design.
-For as much as human-centered design is an art, computational design is a firm science, requiring hard quantification/codification of what a ``good'' design is.
-Unlike the large manual drafts of old, the digital files offer a unique opportunity: to let loose the power of computation to allow the designer to operate at a higher level of conceptualization while allowing the computer to algorithmically handle the design and, importantly, manufacturing considerations.
-The idea of computational design to create structures has been well-studied using optimization techniques and the like.
-But for as long as we've been allowing the computer to make the designs we've also realized the computers are really bad a knowing how to make a design \emph{manufacturable}.
-While it it conceptually simple to apply constraints to an optimization problem, accounting for manufacturing is a deceptively difficult task.
-
-This thesis serves as a demonstration of applying a manufacturing-first mindset to the design \emph{and} construction of mechanical metamaterials.
-It serves to answer the following thesis statement:
-[What is my thesis statement?]
-I aim to demonstrate an answer to this question via three avenues:
+To substantiate this claim, this thesis introduces three interlocking research directions:
 \begin{enumerate}
-    \item Development of an abstract design framework based on extremal material theory and a proof/demonstration of its capabilities in real
-    \item A mechanical metamateiral design tool using the concepts of project 1's extremal material development but then using topology optimization and viscous thread printing (VTP) to develop a new class of entangled foam-like materials
-    \item Computational modeling of the VTP process as a predictor to provide a staright-forward design tool and methodology of creating 2D lithophane structures.
+    \item \emph{Reprogrammable Extremal Materials via Straight-Line Mechanisms:} In \autoref{chpt:slm} I illustrate how a simple design process can enable sophisticated metamaterial behavior by introducing a general framework that uses compliant straight-line mechanisms (SLMs) embedded in planar symmetries to explicitly program and reprogram zero-energy deformation modes. By rotating these SLMs in situ, centimeter-scale 2D lattices transition smoothly among all 2D theoretical extremal classes---nullmodes, unimodes, bimodes, and trimodes---while continuously varying properties such as Poisson’s ratio from negative to positive.
+    \item \emph{Fabrication-Directed Entanglement for Tunable Foams:} In \autoref{chpt:fde} I leverage the extremal material theory with combine viscous thread printing (VTP) and topology optimization (TO) to computationally explore the emergent material property space of single filament entangled materials. A single filament spatially varied between ``dense'' and ``sparse'' entanglements which produces monolithic foam metamaterials exhibiting targeted anisotropy, extreme Poisson’s ratios (0.06–0.56), and significant chirality-driven normal-shear coupling ($\eta_{212} \approx 0.72$)---behaviors inaccessible to uniform or multi-material foams.
+    \item \emph{Process-Informed Computational Modeling:} In \autoref{chpt:vtp-model} I develop a predictive model of the VTP process that links high-level mechanical objectives to low-level deposition parameters (print height, speed). This enables closed-loop design: specifying desired mechanical responses automatically generates manufacturable toolpaths, collapsing the design-to-fabrication cycle.
 \end{enumerate}
 
+Collectively, these contributions demonstrate that algorithmically integrating manufacturability into the metamaterial design process unlocks new functional regimes while reducing the effort and expertise required to realize them. 
+By treating fabrication not as a constraint to be satisfied later but as a fundamental design variable, this work lays a foundation for more accessible, efficient, and expressive mechanical material engineering.
 
-I firmly believe that anyone can be a maker and change the world.
-That is why I pursued a PhD.
-To develop tools that lower the barriers to people to let them realize teir inner designer/engineer/artist.
-To enable someone to tease out the concept buried deep in their mind and make it a physical reality.
-the monetary cost of manufacturing has come down, but the cost in terms of time and effort has not. 
-Thus, this thesis serves as a demonstration and proof that anyone (especially you if you're reading this) have the potential to generate the next world-changing device as long as they're given the right tools and opportunities.
-
-
-
-\section{Integrate the abstracts into introduction?}
-Entangled networks are fundamental in various systems, from biological structures to engineered materials. 
-Current techniques for programming entanglement often rely on intricate chemistry or result in statistically homogeneous networks, limiting the ability to create spatially patterned structures with precisely engineered functions. 
-Thus, a key challenge remains in developing approaches to program complex mechanical behaviors, such as anisotropy and chirality, within monolithic entangled structures. 
-This work introduces Fabrication-Directed Entanglement (FDE), a methodology integrating viscous thread printing (VTP) and topology optimization (TO) to program the entanglement of a single homogeneous filament.
-By spatially adjusting VTP parameters (deposition height, speed), we control local coiling density, creating quasi-two-phase (dense/sparse) regions within a monolithic entangled foam. 
-Topology optimization guides the placement of these regions to achieve target macroscopic mechanical properties. 
-Here we show foam-like mechanical metamaterials with tunable compliance, rigidity, and chirality. 
-Experimental testing and simulation confirm that FDE expands the achievable material property space compared to homogeneous VTP foams, enabling properties like tunable directional stiffness, Poisson's ratios from $\nu\approx0.06~\text{to}~0.56$, and novel significant normal-shear coupling ($\eta_{212}\approx0.72$) from a single base material. 
-This approach offers a viable new pathway for designing complex, functional entangled foam structures with tailored mechanical behaviors.
-
-
-
-Mechanical extremal materials, a class of metamaterials that exist at the bounds of elastic theory, possess the extraordinary capability to engineer any desired elastic behavior by harnessing mechanical zero modes --- deformation modes that demand minimal or, ideally, no elastic energy.
-However, the potential for arbitrary construction and reprogramming of metamaterials remains largely unrealized, primarily due to significant challenges in qualitatively transforming zero modes within the confines of existing metamaterial design frameworks.
-This work presents a method for explicitly defining and in situ reprogramming zero modes of two-dimensional extremal materials by employing straight-line mechanisms (SLMs) and planar symmetry, which prescribe and coordinate the zero modes, respectively.
-We validate the concept experimentally on square-symmetric lattices and corroborate its generality for hexagonal lattices through finite-element analysis, together spanning the full theoretical gamut of extremal behaviors.
-The method is used to design, test, and reprogram centimeter-scale isotropic, orthotropic, and chiral extremal materials by reorienting the SLMs in place, enabling these materials to smoothly and reversibly interpolate between extremal modalities (e.g., unimode to bimode), material properties (e.g., negative to positive Poisson's ratios)\edit{, and selectively enable chirality} without changing the metamaterial's global structure.
-This methodology provides a straightforward and explicit strategy for the design and tuning of all varieties of two-dimensional extremal materials, enabling 
-dynamic mechanical metamaterial construction to completely cover the gamut of elastic properties.
+% Finally, this thesis is guided by the conviction that the power to make---from concept to artifact---should be within everyone’s reach. 
+% Lowering the cognitive barriers between imagination and reality is not just a technical challenge but a pathway to unleashing broader creativity and innovation across disciplines.

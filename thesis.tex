@@ -1,7 +1,12 @@
 \documentclass[11pt,twoside]{uwthesis}
 
-\usepackage{gensymb}
 \usepackage{hyperref}
+\def\chapterautorefname{Chapter}
+\def\sectionautorefname{Section}
+\def\subsectionautorefname{Section}
+\def\subsubsectionautorefname{Section}
+
+\usepackage{gensymb}
 \usepackage{graphicx}%
 \usepackage{tipa}
 \usepackage{amsmath,amssymb,amsfonts}%
@@ -19,6 +24,11 @@
 % This is just a reminder for me to go into the FDE paper and fix the SI cross references I have
 % \usepackage{xr}
 % \externaldocument[S-]{my-supplemental}
+\newcommand\thesisstmt{%
+elevating and re-integrating process models as native constructs at the design stage is a compelling approach to mechanical metamaterial design that should now be considered across many domains.
+}
+
+\newcommand\Thesisstmt{\expandafter\MakeUppercase \thesisstmt}
 
 \input{macros}
 
@@ -33,6 +43,7 @@
 \include{chapters/02-background}
 \include{chapters/03-slm}
 \include{chapters/04-fde}
+\include{chapters/05-vtp-model}
 
 \include{chapters/99-conclusion}
 
