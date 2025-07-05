@@ -2,7 +2,6 @@
 \label{appx:fde}
 
 
-
 \section{Digital Image Correlation (DIC)}
 \label{sec:fde-DIC}
 Digital Image Correlation (DIC) was used to measure displacement and strain fields during compression testing using the freely available MATLAB package Ncorr \cite{Blaber2015-gt}.
@@ -60,7 +59,7 @@ Non-zero values occurred for non-chiral samples (\autoref{fig:fde-array_modes});
 Note this definition gives half of the engineering strain $d\bar\gamma_{xy}/d\bar{\varepsilon}_y$ definition. 
 See~\autoref{fig:fde-strain_plot} for illustration of linear fitting.
 
-\begin{figure}
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/fde/S2.png}
     \caption{Example for curve fitting of time-dependent strain values.}
@@ -69,7 +68,7 @@ See~\autoref{fig:fde-strain_plot} for illustration of linear fitting.
 
 For the mirrored chiral sample (main text \autoref{fig:fde-array_modes}d), a modified approach was needed because the mirroring of the array results in opposite signed shear strains, thus meaning the na\"ively averaged shear strain in the ROI would zero out.
 While the ROI is approximately centered on the array, the ROI midline may not exactly align with the sample midline.
-Thus, we located the sample midline in ROI coordinates $y_{mid}$ by averaging the rows of shear strain and finding the index of the minimum value closest to the center of the ROI: $\min |\text{mean}(\varepsilon_{xy}(x,y_{row},t))|$. 
+Thus, I located the sample midline in ROI coordinates $y_{mid}$ by averaging the rows of shear strain and finding the index of the minimum value closest to the center of the ROI: $\min |\text{mean}(\varepsilon_{xy}(x,y_{row},t))|$. 
 Then, to account for the mirror symmetry, a modified shear strain field $\varepsilon_{xy,mod}$ was created by multiplying the shear strain field values below the midline by -1: 
 \[
 \varepsilon_{xy,mod}(x,y,t) =
@@ -83,7 +82,7 @@ Then, to account for the mirror symmetry, a modified shear strain field $\vareps
  The slope of this fit yielded the normal-shear coupling coefficient $\bar{\eta}_{yxy}$ for this sample.
 
 \section{FDE Inverse Homogenization}
-Our IH approach employs standard density-based TO informed by extremal material theory (see main text~\autoref{sec:fde-IH}). 
+The IH approach employs standard density-based TO informed by extremal material theory (see main text~\autoref{sec:fde-IH}). 
 The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthonormal basis for the desired principal directions (\autoref{tab:fde-V_list}), and $\Lambda=\text{diag}([a, 1, 1])$ sets the relative eigenvalue ratio with $a \ll 1$. 
 
 \begin{table}[htbp]
@@ -125,7 +124,7 @@ The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthon
 \end{table}
 
 Based on the measured stiffness contrast between dense and sparse homogeneous VTP foams, the corresponding normalized stiffness values used for material interpolation within TO were $E_{max}=E(\rho=1)=1=E_{HD}/E_{HD}$ and $E_{min}=E(\rho=0)=1/30\approx E_{LD}/E_{HD}$. 
-We used the minimum stiffness and an approximate lower bound to set the target eigenvalue ratio $a = 1/30$. 
+I used the minimum stiffness and an approximate lower bound to set the target eigenvalue ratio $a = 1/30$. 
 An effective Poisson's ratio $\nu=0.4$ was assumed for both phases, representing an intermediate value between the measured $\nu_{LD}\approx0.45$ and $\nu_{HD}\approx0.35$. 
 While standard TO constraints (e.g., volume fraction) can be included ($g_n(\rho)$), they were found unnecessary to achieve distinct, well-connected designs with this FDE framework.
 
@@ -183,7 +182,7 @@ Consequently, all simulated properties reported in the main text (main text \aut
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/fde/S3.pdf}
     \caption{Comparison of simulated, measured, and calibrated material parameters for $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. The orange and green bars are the values shown in~\autoref{tab:fde-meas_sim_data}.

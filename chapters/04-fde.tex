@@ -14,12 +14,9 @@
 
 \section{Introduction}
 \label{sec:fde-intro}
-Physically entangled networks underpin a variety of essential functions across length-scales, from protein folding and polymer assemblies to larger biological and engineering systems \cite{Salicari2023-bs, Dhand2024-rl, Lu2008-ei, Day2024-tu}. 
-At the microscale, the self-interaction is typically encoded directly by the sequence of its chemical composition~\cite{Sulkowska2020-qk, Dabrowski-Tumanski2017-yl, Christian2016-ch}
-In contrast, methods that produce macroscopic entangled materials such as entangled metallic wire materials~\cite{Zhang2013-wy, Tan2009-ce, Tan2012-mu, Liu2010-hf, Gadot2015-el, Rodney2015-jq} and non-woven or electrospun fiber mats \cite{Kuts2024-pn, Kumbar2008-tn, Xue2019-pd, Li2004-nu} lack the fine-grained spatial controls needed to prescribe local entanglement patterns, limiting the ability to tailor macroscopic mechanical response.
-Thus, current techniques either rely on intricate, microscale chemistry or yield statistically homogeneous macroscopic networks---leaving an important gap in our ability to create spatially patterned structures that achieve precisely engineered functions.
 
-Here we introduce fabrication-directed entanglement (FDE), a new approach leveraging computational design (Topology Optimization, TO~\cite{Bendsoe1988-hx}) and additive manufacturing (Viscous Thread Printing, VTP~\cite{Lipton2016-cr, Yuk2018-br}) to create spatially patterned entanglement within macroscopic structures, targeting prescribed elastic behaviors.
+
+Here I introduce fabrication-directed entanglement (FDE), a new approach leveraging computational design (Topology Optimization, TO~\cite{Bendsoe1988-hx}) and additive manufacturing (Viscous Thread Printing, VTP~\cite{Lipton2016-cr, Yuk2018-br}) to create spatially patterned entanglement within macroscopic structures, targeting prescribed elastic behaviors.
 FDE uniquely enables the programming of complex mechanical responses like targeted anisotropy and chirality \emph{within} a continuous, single-material entangled foam structure---a capability previously unrealized in this material class.
 While the underlying VTP process involves certain trade-offs, notably resolution limits ($\sim1~\text{mm}$) and moderate achievable stiffness contrast ($\sim30{:}1$) compared to some other additive multi-material manufacturing techniques, this integrated approach allows TO to strategically guide VTP coiling density, placing regions of dense or sparse entanglement to achieve the targeted macroscopic response.
 
@@ -28,9 +25,9 @@ This programmability is key: it allows tailoring the macroscopic mechanical resp
 Furthermore, the resulting monolithic foam structure provides a direct physical analogue to TO's continuum assumption, potentially mitigating connectivity challenges sometimes faced in discrete solid-void realizations. 
 The practical outcome is therefore a broadened design space for monolithic entangled foams, directly evidenced later in this work by achieving targeted directional stiffness and significant programmed normal-shear coupling (\autoref{sec:fde-anisotropy}, \ref{sec:fde-normal-shear})---complex behaviors arising from the FDE-patterned network structure.
 
-In this work, we systematically explore how higher-order, spatially controlled entanglement patterns affect the mechanical response of 2D foam materials. 
-We show that FDE-based structures surpass simple mixtures of homogeneous materials in terms of accessible property space, establishing FDE as a method for programming mechanical properties through controlled deposition. 
-Specifically, we:
+In this work, I systematically explore how higher-order, spatially controlled entanglement patterns affect the mechanical response of 2D foam materials. 
+I show that FDE-based structures surpass simple mixtures of homogeneous materials in terms of accessible property space, establishing FDE as a method for programming mechanical properties through controlled deposition. 
+Specifically, I:
 \begin{enumerate}
     \item Introduce and implement the FDE method, using computational guidance (via TO) to inform VTP deposition.
     \item Experimentally validate the FDE workflow by fabricating TO designs and demonstrating targeted mechanical behaviors like anisotropy and chirality.
@@ -46,12 +43,12 @@ Specifically, we:
 \end{figure}
 
 \section{Fabricated-Directed Entanglement}
-Our FDE methodology, illustrated in~\autoref{fig:fde-intro}, integrates VTP and IH to impose higher-order patterns onto the inherently stochastic VTP coiling process. 
-By spatially varying VTP parameters according to an IH-derived design, we create quasi-two-phase entangled structures with programmed local density and tailored macroscopic properties. 
+The FDE methodology, illustrated in~\autoref{fig:fde-intro}, integrates VTP and IH to impose higher-order patterns onto the inherently stochastic VTP coiling process. 
+By spatially varying VTP parameters according to an IH-derived design, I create quasi-two-phase entangled structures with programmed local density and tailored macroscopic properties. 
 
 \subsection{Viscous Thread Printing (VTP) Enables Control of Local Entanglement}
-As highlighted previously, we can control characteristic entanglement (dense vs. sparse) via VTP parameters \hstar{} and \vstar{}, controlled by nozzle height $H$ and speed $F$ when filament diameter $D_T$ and extrusion speed $U$ are fixed, thereby tuning local stiffness independently of the global toolpath.
-We selected to compatible \vhstar{} pairs (\autoref{method:fde-mat_and_fab}) yielding dense and spare ``phases'' with an approximate measured stiffness ratio of $\sim30{:}1$. 
+As highlighted previously, I can control characteristic entanglement (dense vs. sparse) via VTP parameters \hstar{} and \vstar{}, controlled by nozzle height $H$ and speed $F$ when filament diameter $D_T$ and extrusion speed $U$ are fixed, thereby tuning local stiffness independently of the global toolpath.
+I selected two compatible \vhstar{} pairs (\autoref{method:fde-mat_and_fab}) yielding dense and spare ``phases'' with an approximate measured stiffness ratio of $\sim30{:}1$. 
 Additionally, the selection of the print parameters resulted in a minimum feature width $\sim1.2$ mm.
 
 By spatially varying these parameters during the build, dense or sparse regions can be patterned on demand; however, the inherent coiling dynamics of VTP involve a trade-off.
@@ -61,27 +58,27 @@ Despite these limitations, with a single, homogeneous thread, this process yield
 
 \subsection{Inverse Homogenization Enables Higher-Order Patterning of Local Entanglement}
 \label{sec:fde-IH}
-To strategically pattern the dense and sparse entangled regions created by VTP, we employ an IH framework following conventional density-based TO implementations in mechanical metamaterials \cite{Bendsoe2013-fo} with two key differences: 1) we interpret TO low and high density regions as sparse and dense entanglements and 2) we optimize for a desired eigenstructure (i.e., principal directions and stiffnesses) instead of specific material properties.
+To strategically pattern the dense and sparse entangled regions created by VTP, I employ an IH framework following conventional density-based TO implementations in mechanical metamaterials \cite{Bendsoe2013-fo} with two key differences: 1) I interpret TO low and high density regions as sparse and dense entanglements and 2) I optimize for a desired eigenstructure (i.e., principal directions and stiffnesses) instead of specific material properties.
 
 First, the optimized density field $\rho$ directly informs the VTP process, where $\rho=0$ corresponds to the sparse, compliant \vhstar{} pair, and $\rho=1$ corresponds to the dense, rigid \vhstar{} pair (\autoref{fig:fde-intro}b). 
-Whereas conventional TO often uses a solid-void material set for the density field, with stiffness contrasts such as $10^9{:}1$, our FDE approach operates with a quasi-two-phase entanglement system with stiffness $\sim30{:}1$.
+Whereas conventional TO often uses a solid-void material set for the density field, with stiffness contrasts such as $10^9{:}1$, the FDE approach operates with a quasi-two-phase entanglement system with stiffness $\sim30{:}1$.
 While this stiffness ratio is substantially lower than conventional TO work, restricting the available property space, it is nevertheless comparable to those found in traditional composites~\cite{Jones2018-yl}, indicating that an engineered response is achievable.
 Furthermore, since FDE translates the density map into variations along a single, continuous filament path via VTP, the resulting structure is inherently continuous and well-connected---directly realizing the domain continuity in the TO FEM formulation---and is thus free from the disconnected features or ill-defined interfaces that can plague conventional TO.
 
-Second, to target complex material behaviors we develop a generalized framework based on principal deformation modes (eigenstructure) ($V,~\Lambda$), where $T^*=V\Lambda V^T$.
+Second, to target complex material behaviors I develop a generalized framework based on principal deformation modes (eigenstructure) ($V,~\Lambda$), where $T^*=V\Lambda V^T$.
 This approach, inspired by extremal materials theory~\cite{Milton1995-rd}, allows designers to directly specify desired principal directions ($V$) and their relative stiffnesses ($\Lambda$) rather than deriving them from bulk properties. 
 This direct specification greatly facilitates the exploration of diverse anisotropic and coupled behaviors; for instance, the chiral designs herein emerged unexpectedly when targeting specific normal-shear coupled strains using this method. 
 
 Here $V\in\mathbb{R}^{3\times3}$ where $V^TV=I$ contains the desired principal directions (a design input) while the matrix $\Lambda=\text{diag}(a, 1, 1)$ for $a \ll 1$ defines the target eigenvalues. 
 Throughout this work, the eigenvector strains of $V$ are expressed using as $v_i=[\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}]^T$ and the specific library of $V$ matrices used in this work is provided in the SI (\autoref{tab:fde-V_list}). 
-Thus by design, $T^*$ possesses one relatively small eigenvalue corresponding to the first column vector of $V$, which we term the ``leading direction,'' $\mathbf{v}_{lead}$, with remaining columns corresponding to larger eigenvalues and span the orthonormal ``supporting directions.'' 
+Thus by design, $T^*$ possesses one relatively small eigenvalue corresponding to the first column vector of $V$, which I term the ``leading direction,'' $\mathbf{v}_{lead}$, with remaining columns corresponding to larger eigenvalues and span the orthonormal ``supporting directions.'' 
 Importantly, the eigenstructure also implicitly encodes material symmetry, biasing the optimizer for certain topological symmetries, but not explicitly enforcing them.
  
 The core optimization then seeks to match the eigenstructure of the homogenized material properties $M$ ($M=C$ for unimodes and $M=S=C^{-1}$ for bimodes) to this target $T^*$. 
 The homogenized stiffness matrix $C$ is used directly for unimodes, as targeting the single compliant direction of $v_{lead}$ fits the definition of a unimode material and simultaneously drives rigidity in the supporting directions. 
-For bimodes requiring two compliant directions, we instead use the homogenized compliance matrix $S$. 
+For bimodes requiring two compliant directions, I instead use the homogenized compliance matrix $S$. 
 This sets $v_{lead}$ to be a direction of rigidity, not compliance, and therefore drives the two supporting directions to now be directions of compliance.
-Specifically, we solve:
+Specifically, I solve:
 \[
 \begin{aligned} \min_{\rho} \quad & \lVert \hat{M} - T^* \rVert_F^2 \ \\
 \text{s.t.} \quad & K(\rho)u = f \\
@@ -108,7 +105,7 @@ While the moderate stiffness contrast achievable with VTP precludes reaching tru
     \label{fig:fde-array_modes}
 \end{figure}
 
-We empirically demonstrate our FDE method by fabricating and measuring the properties of four optimized samples, shown in~\autoref{fig:fde-array_modes}. 
+I empirically demonstrate the FDE method by fabricating and measuring the properties of four optimized samples, shown in~\autoref{fig:fde-array_modes}. 
 These designs represent different numbers of compliant or rigid modes and leading directions \(\mathbf{v}_{lead}\).
 All samples were fabricated and tested under uniaxial compression (see Methods).
 Given their relatively thin geometry (aspect ratio approx. 5.4:1 based on the $150\times150\times28~\text{mm}^3$ dimensions), the samples predictably exhibited global buckling under load at approximately $5\%$ strain.
@@ -117,7 +114,7 @@ This strain range provided a clear linear elastic regime across all samples, sui
 It should be noted, however, while this approach allows for characterizing the material's intrinsic linear response, the early buckling onset suggests that the operational strain range of these specific large-aspect-ratio structures is likely limited in unconfined compression for applications requiring larger strains; achieving stability at higher strains could require geometric modifications or the application of external constraints.
 
 \autoref{tab:fde-meas_sim_data} validates the FDE process by comparing the measured effective properties against simulation results that were calibrated post-fabrication  by adjusting the TO projection dilation factor $\chi$ to account for fabrication minimum feature size (see Methods~\autoref{method:fde-calibration} for full details).
-This calibration accounts for the scale-dependent effect of our VTP resolution limits ($\sim1.2~\text{mm}$ coil diameter), which cause effective thickening of fine features in the fabricated samples compared to the idealized topology.
+This calibration accounts for the scale-dependent effect of the VTP resolution limits ($\sim1.2~\text{mm}$ coil diameter), which cause effective thickening of fine features in the fabricated samples compared to the idealized topology.
 Overall, the table shows reasonable agreement between the measured and simulated properties across the different designs.
 % Notably, normal-shear coupling terms $\eta$ unexpectedly appear in the measured mirror-symmetric samples.
 % This is most likely due to the samples being printed at 45\degree relative to the test coordinate system; however, each layer is alternating by 90\degree and so one the whole the shearing from each layer tends to cancel out.
@@ -185,7 +182,7 @@ The foam, compressed vertically ($x_2$), exhibits a clear shear deformation coup
 Note, the tested sample was mirrored horizontally to mitigate boundary effects, thus the shear strains seen in \autoref{fig:fde-DIC}e have opposite signs from top to bottom. 
 The measured relatively low Poisson's ratio ($\nu_{21}\approx0.14$) confirms that the observed horizontal displacement is dominated by the programmed normal-shear coupling, not the Poisson effect.
 
-To our knowledge, this represents the first demonstration of programmed chirality---arising directly from encoding handed topologies via FDE---within monolithic foam materials built from a single continuous filament. 
+To my knowledge, this represents the first demonstration of programmed chirality---arising directly from encoding handed topologies via FDE---within monolithic foam materials built from a single continuous filament. 
 Distinct from periodic lattice-based chiral metamaterials~\cite{Alderson2010-nc} or foams exhibiting merely statistical chirality, achieving these significant normal-shear coupling terms ($\eta_{212}\approx0.72$,~\autoref{tab:fde-meas_sim_data}) purely through patterned mesostructure highlights a unique capability of FDE. 
 This ability to program chirality expands the functional possibilities for entangled materials, moving beyond previously realized isotropic or simple anisotropic responses and suggesting potential uses in transducers or systems requiring engineered extension under shear/torsional load or vice versa.
 
@@ -201,7 +198,7 @@ Quantitative agreement is weaker for other secondary properties, notably the Poi
 Discrepancies also appear in lower normal-shear coupling terms.
 For instance, the simulated $\eta_{112}$ (0.14) differs notably from the measured value (0.03), potentially influence by implementing the horizontal mirroring applied during fabrication to manage test boundary conditions.
 Furthermore, small non-zero shear coupling terms (e.g., $\eta_{112}\approx0.01-0.04$) were measured for the nominally symmetric designs where simulations predict zero. 
-We hypothesize these minor terms arise from toolpath orientation effects relative to the testing axes, which are perhaps incompletely canceled by the layer-by-layer stacking strategy. 
+I hypothesize these minor terms arise from toolpath orientation effects relative to the testing axes, which are perhaps incompletely canceled by the layer-by-layer stacking strategy. 
 Overall, remaining discrepancies likely reflect the combined influence of inherent VTP variability, simplifications in the linear elastic material model, and geometry inaccuracies tied to the post-calibration step.
 
 Therefore, this assessment suggests that when interpreting the simulated property space in \autoref{fig:fde-mat_props}, the results for Young's moduli ($E_1,~E_2$) and major normal-shear coupling effects (e.g., significant $\eta_{212}$) provide a good indication of achievable quantitative trends via FDE.
@@ -216,14 +213,14 @@ Conversely, predictions involving Poisson's ratios ($\nu_{ij})$ and minor coupli
     \label{fig:fde-mat_props}
 \end{figure}
 
-\autoref{fig:fde-mat_props} presents the expanded material property space predicted by our calibrated simulations, which incorporate corrections for fabrication resolution limits as detailed in the Methods (\autoref{method:fde-calibration}) and Supplemental Information (\autoref{sec:fde-calibration}).
+\autoref{fig:fde-mat_props} presents the expanded material property space predicted by my calibrated simulations, which incorporate corrections for fabrication resolution limits as detailed in the Methods (\autoref{method:fde-calibration}) and Supplemental Information (\autoref{sec:fde-calibration}).
 A key insight is that the FDE-patterned foams occupy regions unattainable by this naive blending, highlighting the expanded design freedom.
 The results (n=247 simulations) are summarized in \autoref{fig:fde-mat_props}, plotting various effective property combinations. 
 Each symbol type corresponds to a prescribed mode (circle is unimode, square is bimode), while colors indicate the targeted strain direction for compliance or rigidity. 
 The four fabricated designs (\autoref{fig:fde-array_modes}) and additional designs are marked with black borders (\autoref{fig:fde-mat_props}a).
 The black hexagons representing the homogeneous sparse and dense foams, and the dashed line connecting them represents a simple linear interpolation (mixing rule). 
 A limitation of analyzing traditional material properties in plots \autoref{fig:fde-mat_props}b-d is their implicit dependence on a coordinate system, potentially obfuscating material similarities. 
-We address this in \autoref{fig:fde-mat_props}e by analyzing normalized eigenvalues---a coordinate- and stiffness-invariant metric---to investigate those relationships.
+I address this in \autoref{fig:fde-mat_props}e by analyzing normalized eigenvalues---a coordinate- and stiffness-invariant metric---to investigate those relationships.
 
 \autoref{fig:fde-mat_props}b compares principal moduli $E_1$ and $E_2$ to illustrate directional stiffness with points along the diagonal ($E_1=E_2$) representing isotropic/square-symmetric responses. 
 While many FDE designs cluster near this diagonal, several families exhibit distinct anisotropy consistent with design targets. 
@@ -251,7 +248,7 @@ Overall, the ability to achieve both targeted positive and negative coupling, al
 
 
 \autoref{fig:fde-mat_props}e provides a scale- and coordinate-invariant perspective using normalized eigenvalues, illuminating the fundamental range of intrinsic material behaviors that can be accessed by FDE.
-If \(\lambda_1 \le \lambda_2 \le \lambda_3\) are the eigenvalues of a design’s elasticity matrix \(C\), we project the materials behavior onto the pair \(\bigl(\hat{\lambda}_1, \hat{\lambda}_2\bigr)\), where \(\hat{\lambda}_i = \lambda_i/\lambda_3 \quad (i=1,2,3)
+If \(\lambda_1 \le \lambda_2 \le \lambda_3\) are the eigenvalues of a design’s elasticity matrix \(C\), I project the materials behavior onto the pair \(\bigl(\hat{\lambda}_1, \hat{\lambda}_2\bigr)\), where \(\hat{\lambda}_i = \lambda_i/\lambda_3 \quad (i=1,2,3)
 \).
 In this space, both homogeneous base materials collapse to a single point (0.43, 0.43), as they share the same Poisson's ratio. 
 The FDE designs, however, scatter across a wide area, visually demonstrating the expansion of the intrinsic property space enabled by patterned entanglement.
@@ -268,7 +265,7 @@ These optimized structures, achieving diverse and complex behaviors (\autoref{fi
 
 \section{Conclusion}
 This work introduces and validates Fabrication-Directed Entanglement (FDE), a methodology integrating topology optimization (TO) with viscous thread printing (VTP), to unlock spatially programmed mechanical properties in monolithic foam materials.
-By computationally guiding VTP deposition to create quasi-two-phase (dense/sparse) regions, we successfully implemented and experimentally validated an FDE workflow. 
+By computationally guiding VTP deposition to create quasi-two-phase (dense/sparse) regions, I successfully implemented and experimentally validated an FDE workflow. 
 Fabricated prototypes realized targeted anisotropic responses, tuned Poisson's ratios, and, critically, demonstrated chiral foam structures exhibiting significant programmed normal-shear coupling.
 Simulation results further illustrated that FDE broadens the accessible property space for VTP-based materials compared to uniform structures.
 By targeting specific eigenstructures inspired by extremal materials theory, the optimization framework finds tailored mesostructures that serve to explore the boundaries of this achievable space, making effective use of the VTP system's $\sim30{:}1$ contrast.
@@ -295,10 +292,10 @@ Finally, fully characterizing these hierarchical materials necessitates investig
 \label{sec:fde-methods}
 \subsection{Materials \& Fabrication}
 \label{method:fde-mat_and_fab}
-We fabricated the samples using NinjaTek NinjaFlex\textregistered{} thermoplastic polyurethane (TPU) (density 1.19 g/cc, tensile modulus 12 MPa, 85 Shore A) as the base material stored in and printed from a filament dryer. 
+I fabricated the samples using NinjaTek NinjaFlex\textregistered{} thermoplastic polyurethane (TPU) (density 1.19 g/cc, tensile modulus 12 MPa, 85 Shore A) as the base material stored in and printed from a filament dryer. 
 The extrusion temperature was 240\degree C, bed temperature 70\degree C, on a Prusa Mk4 fused filament fabrication (FFF) printer with a 0.4 mm nozzle.
 The samples were printed with the plane of the pattern being the \(XY\)-plane of the printer; however, with the toolpath traversing 45\degree to the sample principal axes.
-We used the Gaussian process regression model from \cite{Emery2024-bb} to select two \vhstar{} pairs for low-density (LD, \((0.4, 14.81)\)) and high-density (HD, \((0.15, 6.93)\)) regions with line spacing \((dL)\) 1.2 mm and layer height \((dz)\) 1.27 mm.
+I used the Gaussian process regression model from \cite{Emery2024-bb} to select two \vhstar{} pairs for low-density (LD, \((0.4, 14.81)\)) and high-density (HD, \((0.15, 6.93)\)) regions with line spacing \((dL)\) 1.2 mm and layer height \((dz)\) 1.27 mm.
 
 Two types of samples were fabricated: dense and sparse homogeneous cubes ($\sim40~\text{mm}$ side length) using the specified LD/HD parameters, and $6\times 6$ metamaterial unit cell arrays yielding samples size $\sim150\times150\times28~\text{mm}^3$.
 The cubic samples took approximately 15 hours to print and the metamaterial samples took approximately 40 hours to print.
@@ -326,19 +323,11 @@ Finite element simulations using periodic boundary conditions were implemented i
 Periodic homogenization was applied to extract the effective elasticity matrix $C$~\cite{Andreassen2014-en, Sigmund1994-qf}. 
 Optimization was performed using NLopt~\cite{JohnsonUnknown-pt} using the Method of Moving Asymptotes (MMA)~\cite{Svanberg1987-dd}.
 
-% \todo{Move to SI?}
-% Our IH approach employs standard density-based TO informed by extremal material theory (see~\autoref{sec:fde-IH}). 
-% The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthonormal basis for the desired principal directions (matrices provided in S.I.), and $\Lambda=\text{diag}([a, 1, 1])$ sets the relative eigenvalue ratio with $a \ll 1$. 
-% Based on the measured stiffness contrast between dense and sparse homogeneous VTP foams, the corresponding normalized stiffness values used for material interpolation within TO were $E_{max}=E(\rho=1)=1=E_{HD}/E_{HD}$ and $E_{min}=E(\rho=0)=1/30\approx E_{LD}/E_{HD}$. 
-% We used the minimum stiffness and an approximate lower bound to set the target eigenvalue ratio $a = 1/30$. 
-% An effective Poisson's ratio $\nu=0.4$ was assumed for both phases, representing an intermediate value between the measured $\nu_{LD}\approx0.45$ and $\nu_{HD}\approx0.35$. 
-% While standard TO constraints (e.g., volume fraction) can be included ($g_n(\rho)$), they were found unnecessary to achieve distinct, well-connected designs with this FDE framework.
-
 \subsection{Calibration of Simulation Parameters}
 \label{method:fde-calibration}
 Initial comparisons between simulated and experimentally measured effective properties revealed discrepancies. 
 These were primarily attributed to the resolution limits inherent in the VTP process, which effectively thickens fine features in the fabricated samples compared to the idealized topology optimization outputs. 
-To improve the agreement and ensure simulations accurately reflected the mechanical behavior of the fabricated structures, we performed an experimental calibration.
+To improve the agreement and ensure simulations accurately reflected the mechanical behavior of the fabricated structures, I performed an experimental calibration.
 
 This calibration involved optimizing key simulation parameters to minimize the difference between simulated and measured mechanical properties (specifically $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$). 
 Through this process, the topology optimization projection dilation factor ($\chi$) was identified as the dominant parameter influencing the agreement, as it directly compensates for the fabrication-induced feature thickening. 

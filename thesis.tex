@@ -19,11 +19,9 @@
 \usepackage{nomencl}
 \usepackage{empheq}
 \usepackage{rotating}
+\usepackage{xspace}
+\usepackage{todonotes}
 
-
-% This is just a reminder for me to go into the FDE paper and fix the SI cross references I have
-% \usepackage{xr}
-% \externaldocument[S-]{my-supplemental}
 \newcommand\thesisstmt{%
 elevating and re-integrating process models as native constructs at the design stage is a compelling approach to mechanical metamaterial design that should now be considered across many domains.
 }
@@ -34,11 +32,13 @@ elevating and re-integrating process models as native constructs at the design s
 
 \begin{document}
 
+\todo{Replace title}
 
 \prelimpages
 \include{misc/prelim}
 
 \textpages
+\listoftodos
 \include{chapters/01-intro}
 \include{chapters/02-background}
 \include{chapters/03-slm}
