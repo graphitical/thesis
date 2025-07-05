@@ -1,4 +1,4 @@
-\chapter{Supplemental Information for Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element}
+\chapter{Appendix for Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element}
 \label{appx:slm}
 
 \section{Straight Line Mechanism Deformation Gradients and Strains}
@@ -37,7 +37,7 @@ Therefore, even if the symmetry pattern is solely rotationally symmetric, such a
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/slm/S-tiling.pdf}
-    \caption{The generalized form of constructing SLM lattices. a) The two lattice vectors form matrix \(\mathbf{L}\) and the deformation gradient, parameterized by \(a\) and \(b\) is found as rotational offsets from the lattice vectors. Under symmetry the SLM rotation angle \(\theta\) is assumed to be the same for every SLM.  b) The two square symmetries use \(\phi=\frac{\pi}{2}\) for their lattice construction, but vary in how the symmetry is applied to realize the other SLM orientations. They are identical for \(\theta = {0, \frac{\pi}{2}}\) where they converged into *442 symmetry. c) 632 symmetry uses two different lattice vector sets, \(\phi = {\frac{\pi}{3}, \frac{2\pi}{3}}\), for Type I and Type II cells respectively. Unlike the square symmetry case there is an additional SLM to account for in the deformation gradient.}
+    \caption[SLM lattice structure and construction]{The generalized form of constructing SLM lattices. a) The two lattice vectors form matrix \(\mathbf{L}\) and the deformation gradient, parameterized by \(a\) and \(b\) is found as rotational offsets from the lattice vectors. Under symmetry the SLM rotation angle \(\theta\) is assumed to be the same for every SLM.  b) The two square symmetries use \(\phi=\frac{\pi}{2}\) for their lattice construction, but vary in how the symmetry is applied to realize the other SLM orientations. They are identical for \(\theta = {0, \frac{\pi}{2}}\) where they converged into *442 symmetry. c) 632 symmetry uses two different lattice vector sets, \(\phi = {\frac{\pi}{3}, \frac{2\pi}{3}}\), for Type I and Type II cells respectively. Unlike the square symmetry case there is an additional SLM to account for in the deformation gradient.}
     \label{fig:tiling}
 \end{figure}
 
@@ -189,7 +189,7 @@ This is seen in \autoref{fig:big_one}, where nullmode materials have no eigenstr
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/slm/S-big_one.pdf}
-    \caption{The three symmetry groups examined in this study are presented at specific angles in~\autoref{tab:symmetry_constraints}. Deformation vectors are indicated by colored arrows, with a legend above explaining the correspondence of each vector to the variables a, b, or c. Deformation gradients are calculated by fulfilling all independent SLMs within the cell concurrently. Compliant strains are determined as linear strains and are displayed in vector form. These strains can also be expressed as linearly independent eigenstrains, which are the unique strains compliant with a material constructed with the specified DOF.}
+    \caption[Idealized SLM compliant deformation gradients, strains, and eigenstrains]{The three symmetry groups examined in this study are presented at specific angles in~\autoref{tab:symmetry_constraints}. Deformation vectors are indicated by colored arrows, with a legend above explaining the correspondence of each vector to the variables a, b, or c. Deformation gradients are calculated by fulfilling all independent SLMs within the cell concurrently. Compliant strains are determined as linear strains and are displayed in vector form. These strains can also be expressed as linearly independent eigenstrains, which are the unique strains compliant with a material constructed with the specified DOF.}
     \label{fig:big_one}
 \end{figure}
 
@@ -289,7 +289,7 @@ This then validates the models derived in \autoref{eq:S222} and \autoref{eq:S442
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/slm/S-FEA_model_comparison.pdf}
-    \caption{A twin figure to the main text Figure 2, here showing FEA simulated and FEA fit model data. CAD models used for FEA for 2*22 (a) and 442 (b) square symmetry materials shown at a \(\theta=45\degree\) configuration. The illustrations below each image (c and d) show the DOF alignment for each symmetry as a function of \(\theta\) and correspond to the major x-axis grid lines in the plots below. The data shown in (e) and (f) show experimental data (dots) and corresponding analytical fits (solid/dashed lines). From top to bottom: the directional Young's and shear moduli ($E_1,E_2$ and $G_{12}$); the Poisson's and normal-shear coupling ratios ($\nu_{12},\nu_{21}$ and $\eta_{121},\eta_{122}$); and finally the individual $S$ matrix components which were used to fit the model directly. Compared to the main text Figure 2, interquartile ranges are not shown due to each data point having only one simulation run.}
+    \caption[Analytical SLM model validation with FEA data. Twin of~\autoref{fig:slm-2}.]{A twin figure to the main text Figure 2, here showing FEA simulated and FEA fit model data. CAD models used for FEA for 2*22 (a) and 442 (b) square symmetry materials shown at a \(\theta=45\degree\) configuration. The illustrations below each image (c and d) show the DOF alignment for each symmetry as a function of \(\theta\) and correspond to the major x-axis grid lines in the plots below. The data shown in (e) and (f) show experimental data (dots) and corresponding analytical fits (solid/dashed lines). From top to bottom: the directional Young's and shear moduli ($E_1,E_2$ and $G_{12}$); the Poisson's and normal-shear coupling ratios ($\nu_{12},\nu_{21}$ and $\eta_{121},\eta_{122}$); and finally the individual $S$ matrix components which were used to fit the model directly. Compared to the main text Figure 2, interquartile ranges are not shown due to each data point having only one simulation run.}
     \label{fig:fig2twin}
 \end{figure}
 
@@ -309,14 +309,14 @@ The left boundary, marking anisotropic limits, exhibits no equal eigenvalues exc
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/slm/S-test-array.pdf}
-    \caption{The \(4 \times 18\) array under tensile loading (a) and shear loading (b). Red markers are used for optical tracking to extract local strain information in the array.}
+    \caption[SLM array test configurations]{The \(4 \times 18\) array under tensile loading (a) and shear loading (b). Red markers are used for optical tracking to extract local strain information in the array.}
     \label{fig:array}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/slm/S-cad-array.pdf}
-    \caption{CAD of the SLM reprogrammable array unit cell. SLMs are arranged on a square lattice (a) and attached by running a dovetail through a snap-fit enclosure (b) so that the SLM is captured at least on one side. There is a hidden, internal ratchet spring system to help align and secure the SLMs during testing. (c) shows a close-up section view of the dovetail, illustrating how the SLM is allowed to pass through the enclosure, while maintaining contact.}
+    \caption[SLM CAD stackup of dovetail/ratchet mechanism]{CAD of the SLM reprogrammable array unit cell. SLMs are arranged on a square lattice (a) and attached by running a dovetail through a snap-fit enclosure (b) so that the SLM is captured at least on one side. There is a hidden, internal ratchet spring system to help align and secure the SLMs during testing. (c) shows a close-up section view of the dovetail, illustrating how the SLM is allowed to pass through the enclosure, while maintaining contact.}
     \label{fig:cad-array}
 \end{figure}
 
@@ -391,10 +391,35 @@ Material values for the materials seen in Figure 1 from the main document are sh
 \end{tabular}
 \end{sidewaystable}
 
-\section{Media Legends}
 
-\subsection{Movie M1:} In-plane, orientation dependent material properties of the 2*22 array. As the angle of the Straight Line Mechanisms (SLM) vary relative to the C4 symmetry of the lattice, the materials relative Young's Modulus and shear modulus evolve. The material transitions from positive Poisson Ratio, to zero and ultimately a negative Poisson's ratio material.
+\section{Experimental Section}
+\subsection{Fabrication} 
+All SLM samples were fabricated using a Carbon 3D M1 printer with UMA-90 material using standard print settings.
+The SLMs were printed in plane with the print bed and with a Carbon 3D film release coating applied to the print bed. 
+Post-processing followed the manufacturer's recommendations.
 
-\subsection{Movie M2:} In-plane, orientation dependent material properties of the 442 array. As the angle of the Straight Line Mechanisms (SLM) vary relative to the C4 symmetry of the lattice, the materials relative Young's Modulus and shear modulus evolve by clocking and changing magnitude.
+\subsection{Simulation} 
+Computational homogenization was performed using ANSYS Material Designer.
+Representative volume elements (RVEs) were created in CAD software and simulated with periodic boundary conditions in 3D to extract the full \(6 \times 6\) 3D elasticity matrix.
+This matrix was then reduced to the \(3 \times 3\) elasticity matrix for 2D plane stress materials. 
+In this work, all analysis of simulated data was done on the reduced 2D matrix. 
 
-\subsection{Movie M3:} In-Situ array reprogramming. I demonstrate the process of changing the arrays properties without reconstruction of the array. 
+RVEs for 2*22 and 442 materials were generated to simulate data for \(\theta \in [0\degree, 180\degree)\) in 5\degree{} steps, using symmetry to minimize the required number of simulations.
+632 models were simulated with only \(\theta=0\degree\) and 90\degree{} due to ANSYS Material Designer's limitations of (1) rectilinear periodic boundary conditions and (2) the entire simulated body needing to be one continuous object.
+
+\subsection{Test and Characterization} 
+A \(2 \times 10\) square-lattice array was fabricated to validate and characterize the 2*22 and 442 materials. 
+The design incorporates snap-fit connectors and a rotational dovetail, facilitating reconfigurable and easy assembly. 
+This modular construction allows for the easy replacement of parts because the SLMs are not rigidly connected, instead relying on friction and other forces to maintain contact. 
+A ratcheting scheme aligns and secures the SLMs during testing.
+See SI \S 4 and Figures S3 and S4 for more details.
+
+The array was tested on a universal testing machine (UTM) (Instron 5965) in a quasi-static manner.
+For each rotation angle five tests were performed; I report the median value, with error bars spanning the interquartile range (25th-75th percentiles).
+Two symmetry patterns (2*22 and 442) were tested, in two different loading conditions (tensile and shear), with approximately five tests per \(\theta\) value for \(\theta \in {0, 22.5^\circ, 45^\circ, 67.6^\circ, 90^\circ, 112.5^\circ, 135^\circ}\).
+Measured data could not be captured for \(\theta=157.5\degree\) due to the dovetail mechanisms construction and data at \(\theta=180\degree\) is identical to 0\degree{} by construction, thus this data is not included in the measured data.
+
+The force vs. displacement curves and videos of the array deforming array were recorded for testing at various \(\theta\) configurations.
+The global force was used for modulus characterization (\(E_1,E_2,G_{12}\)), while the middle third of the optical trackers were used to capture deformation behavior and characterize strain coupling ratios (\(\nu_{12},\nu_{21},\eta_{121},\eta_{122}\)).
+The middle third of the trackers were used to avoid clamped boundary effects at the top and bottom end of the array.
+

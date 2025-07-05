@@ -1,8 +1,31 @@
-\chapter{Supplemental Information for Fabrication-Directed Entanglement for Designing Chiral and Anisotropic Metamaterial Foams}
+\chapter{Appendix for Fabrication-Directed Entanglement for Designing Chiral and Anisotropic Metamaterial Foams}
 \label{appx:fde}
 
+\section{Materials \& Fabrication}
+\label{method:fde-mat_and_fab}
+I fabricated the samples using NinjaTek NinjaFlex\textregistered{} thermoplastic polyurethane (TPU) (density 1.19 g/cc, tensile modulus 12 MPa, 85 Shore A) as the base material stored in and printed from a filament dryer. 
+The extrusion temperature was 240\degree C, bed temperature 70\degree C, on a Prusa Mk4 fused filament fabrication (FFF) printer with a 0.4 mm nozzle.
+The samples were printed with the plane of the pattern being the \(XY\)-plane of the printer; however, with the toolpath traversing 45\degree to the sample principal axes.
+I used the Gaussian process regression model from \cite{Emery2024-bb} to select two \vhstar{} pairs for low-density (LD, \((0.4, 14.81)\)) and high-density (HD, \((0.15, 6.93)\)) regions with line spacing \((dL)\) 1.2 mm and layer height \((dz)\) 1.27 mm.
 
-\section{Digital Image Correlation (DIC)}
+Two types of samples were fabricated: dense and sparse homogeneous cubes ($\sim40~\text{mm}$ side length) using the specified LD/HD parameters, and $6\times 6$ metamaterial unit cell arrays yielding samples size $\sim150\times150\times28\;\text{mm}^3$.
+The cubic samples took approximately 15 hours to print and the metamaterial samples took approximately 40 hours to print.
+Preparing the metamaterial designs involved projecting the density fields from IH into binary layouts using a filter and threshold approach with TO projection parameters $\beta=64$ (projection strength) and $\chi=0.5$ (dilation factor) based on previous work~\cite{Wang2011-gy, Andreassen2014-tc}.
+These resulting binary bitmaps were then converted into CAD files for slicing and fabrication.
+Both types of samples were then processed with a custom slicer to generate the VTP specific G-Code~\cite{Nakura2024-yp}.
+
+\section{Physical Characterization of FDE Materials}
+\label{sec:fde-phys_char}
+
+\subsection{Modulus Measurement via Compression}
+Both homogeneous and metamaterial samples were tested under uniaxial compression using an Instron 6844 universal testing machine, capturing force-displacement data and simultaneous time-lapse images (1 frame/sec) for subsequent DIC analysis (see~\autoref{sec:fde-DIC}).
+Effective stress and engineering strain were calculated using initial sample dimensions. 
+Homogeneous cubic samples exhibited linear stress-strain behavior up to 10\% strain and were tested accordingly to determine their Young's modulus ($E_{HD}\approx3.4\;\text{MPa},\;E_{LD}\approx0.11\;\text{MPa}$) via linear fits over this range. 
+Metamaterial samples were also tested up to 10\% strain, but buckling became apparent above approximately 5\% strain.
+To avoid confounding effects from this instability, the effective properties for metamaterials (summarized in~\autoref{tab:fde-meas_sim_data}) were extracted solely from the initial 0-2.5\% strain region.
+Stress-strain curves confirm this region remained appropriately linear for material property estimation.
+
+\subsection{Poisson's and Normal-Shear Coupling Ratios via Digital Image Correlation}
 \label{sec:fde-DIC}
 Digital Image Correlation (DIC) was used to measure displacement and strain fields during compression testing using the freely available MATLAB package Ncorr \cite{Blaber2015-gt}.
 Images were taken approximately every one second over a compression range of 0-10\%.
@@ -32,7 +55,7 @@ The metamaterial samples were characterized in the linear 0-2.5\% strain range d
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/fde/S1.pdf}
-    \caption{The approximate ROI placement used for the metamaterial (a) and homogeneous (b) samples.}
+    \caption[Digital image correlation region of interest label for FDE materials]{The approximate ROI placement used for the metamaterial (a) and homogeneous (b) samples.}
     \label{fig:fde-DIC_ROI}
 \end{figure}
 
@@ -81,7 +104,11 @@ Then, to account for the mirror symmetry, a modified shear strain field $\vareps
  Finally, a linear fit was performed on the $\bar{\varepsilon}_{xy,mod}(t)$ vs. $\bar{\varepsilon}_y(t)$ data (over the 0-2.5\% strain range for $\bar{\varepsilon}_y(t)$). 
  The slope of this fit yielded the normal-shear coupling coefficient $\bar{\eta}_{yxy}$ for this sample.
 
-\section{FDE Inverse Homogenization}
+\section{Computational Methods}
+Finite element simulations using periodic boundary conditions were implemented in FEniCS~\cite{Alnaes2015-vr} on a 2D cross-diagonal triangular mesh (unit cell domain side length = 1). 
+Periodic homogenization was applied to extract the effective elasticity matrix $C$~\cite{Andreassen2014-en, Sigmund1994-qf}. 
+Optimization was performed using NLopt~\cite{JohnsonUnknown-pt} using the Method of Moving Asymptotes (MMA)~\cite{Svanberg1987-dd}.
+
 The IH approach employs standard density-based TO informed by extremal material theory (see main text~\autoref{sec:fde-IH}). 
 The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthonormal basis for the desired principal directions (\autoref{tab:fde-V_list}), and $\Lambda=\text{diag}([a, 1, 1])$ sets the relative eigenvalue ratio with $a \ll 1$. 
 
@@ -128,15 +155,15 @@ I used the minimum stiffness and an approximate lower bound to set the target ei
 An effective Poisson's ratio $\nu=0.4$ was assumed for both phases, representing an intermediate value between the measured $\nu_{LD}\approx0.45$ and $\nu_{HD}\approx0.35$. 
 While standard TO constraints (e.g., volume fraction) can be included ($g_n(\rho)$), they were found unnecessary to achieve distinct, well-connected designs with this FDE framework.
 
-% The target eigenstructures carry implicit material symmetries. 
-% For example, a 2D plane stress isotropic material will have the eigenvectors $V_{bulk}$ (see \autoref{tab:fde-V_list}) corresponding with the eigenvalues $\Lambda_{iso}=\text{diag}(2K, 2G, 2G)$ where $K$ is the plane stress bulk modulus~\cite{Milton1995-rd}.
-% This means that $T^*=V_{bulk} \Lambda V_{bulk}^T$ with the eigenvalue matrix of of $\Lambda=\text{diag}(a, b, b)$ will loosely constrain the topology to produce isotropy.
-% Likewise additional $V$ carry their own symmetry.
-
-
+The target eigenstructures carry implicit material symmetries. 
+For example, a 2D plane stress isotropic material will have the eigenvectors $V_{bulk}$ (see \autoref{tab:fde-V_list}) corresponding with the eigenvalues $\Lambda_{iso}=\text{diag}(2K, 2G, 2G)$ where $K$ is the plane stress bulk modulus~\cite{Milton1995-rd}.
+This means that $T^*=V_{bulk} \Lambda V_{bulk}^T$ with the eigenvalue matrix of of $\Lambda=\text{diag}(a, b, b)$ will loosely constrain the topology to produce isotropy.
+Likewise additional $V$ carry their own symmetry.
 
 \section{Post-Fabrication Calibration}\label{sec:fde-calibration}
-This section provides detailed information regarding the post-fabrication calibration process outlined in the main text (\autoref{method:fde-calibration}). Comparisons between initial finite element simulations and experimental mechanical tests revealed discrepancies in the predicted effective properties of the fabricated metamaterials. As discussed in the main text, these differences are primarily attributed to the resolution limitations inherent in the VTP process, which results in the effective thickening of the thinnest features in the physical samples compared to the idealized designs generated by TO.
+This section provides detailed information regarding the post-fabrication calibration process). 
+Comparisons between initial finite element simulations and experimental mechanical tests revealed discrepancies in the predicted effective properties of the fabricated metamaterials. 
+As discussed in the main text, these differences are primarily attributed to the resolution limitations inherent in the VTP process, which results in the effective thickening of the thinnest features in the physical samples compared to the idealized designs generated by TO.
 
 To reconcile these results and improve the predictive capability of the simulations, an experimental calibration was performed. 
 This involved a parametric optimization against key factors influencing the simulation output: the TO base material properties ($E_{max}$, $E_{min}$, $\nu$) and TO projection parameters ($\beta$, $\chi$). 
@@ -165,7 +192,7 @@ Consequently, all simulated properties reported in the main text (main text \aut
 
 \begin{table}[htbp]
     \centering
-    \caption{Original outputs of the IH process (first column) and the post-calibrated topologies (second column) for the examples from~\autoref{fig:fde-array_modes} and as described in the main text~\autoref{method:fde-calibration}}
+    \caption[FDE topologies for pre- and post-adjusted for manufacturing]{Original outputs of the IH process (first column) and the post-calibrated topologies (second column) for the examples from~\autoref{fig:fde-array_modes}.}
     \label{tab:fde-dilation}
     \begin{tabular}{cc}
         \toprule
@@ -185,7 +212,7 @@ Consequently, all simulated properties reported in the main text (main text \aut
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/fde/S3.pdf}
-    \caption{Comparison of simulated, measured, and calibrated material parameters for $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. The orange and green bars are the values shown in~\autoref{tab:fde-meas_sim_data}.
+    \caption[Bar chart comparison of FDE topology material properties pre- and post-adjusted for manufacturing]{Comparison of simulated, measured, and calibrated material parameters for $E_1$, $E_2$, $\nu_{12}$, and $\nu_{21}$. The orange and green bars are the values shown in~\autoref{tab:fde-meas_sim_data}.
     }
     \label{fig:fde-prop_calibration_comparison}
 \end{figure}

@@ -3,87 +3,72 @@
 
 \section{Metamaterials}
 Metamaterials are artificially structured materials whose macroscopic properties arise primarily from their engineered microarchitecture rather than the intrinsic properties of their constituent materials~\cite{Greaves2011-je, Bertoldi2017-yx, Soukoulis2011-ww, Cummer2016-cj, Suresh-Kumar2021-nr, Kadic2019-pl}.  
-By designing the size, shape, and arrangement of unit elements at length scales below the relevant physical wavelength or structural domain, metamaterials can exhibit responses---such as negative refractive index, negative Poisson’s ratio, or extreme stiffness contrasts---not observed in conventional materials.
+By designing the size, shape, and arrangement of unit elements at length scales below the relevant characteristic length of the physics targeted, metamaterials can exhibit responses---such as negative refractive index, negative Poisson’s ratio, or extreme stiffness contrasts---not observed in conventional materials.
 
 \subsection{Mechanical Metamaterials}
 Mechanical metamaterials apply this architectural paradigm to tailor quasi-static and dynamic mechanical behavior.  
-Through careful unit-cell design and topology control, one can achieve features such as auxetic behavior (negative Poisson’s ratio)~\cite{Bertoldi2017-yx, Grima2000-ln}, tunable stiffness~\cite{Zhai2018-xl, Yang2019-fc, Yang2022-zd}, and bandgap engineering for vibration isolation~\cite{Kadic2019-pl, Norris2009-np, Chen2025-pj}.
+Through careful unit-cell design and topology control, one can achieve features such as auxetic behavior (negative Poisson’s ratio)~\cite{Bertoldi2017-yx, Grima2000-ln}, tunable stiffness~\cite{Zhai2018-xl, Yang2019-fc, Yang2022-zd}, bandgap engineering for vibration isolation~\cite{Kadic2019-pl, Norris2009-np, Chen2025-pj}, and handed-shearing auxetic behaviors~\cite{Lipton2018-um}.
 These systems leverage mechanisms including bistable elements, re-entrant geometries, and hierarchical lattices to realize responses beyond the capabilities of homogeneous solids.
 
 %-----------------------------------------------------------------------
-\section{Extremal Mechanical Metamaterials}
+\section{Extremal Mechanical Metamaterials}  
+Within the broader landscape of mechanical metamaterials lies a subclass termed \emph{extremal materials} whose effective responses coincide with the theoretical bounds of linear elasticity, as dictated by the eigenvalues and eigenvectors of the homogenized elasticity tensor \( C \)~\cite{Milton1995-rd}.  
+These bounds emerge from discrete, low–energy \emph{``zero'' modes} --- deformation patterns that cost vanishing elastic energy --- whose activation, coordination, or reconfiguration can, in principle, approximate any admissible linear-elastic behavior~\cite{Milton1995-rd}.  
+Extremal materials are conventionally classified by the number of compliant directions (near-zero eigenvalues) where a \emph{nullmode} is perfectly rigid, a \emph{unimode} has one compliant direction, a \emph{bimode} has two compliant directions and so on up to \emph{hexamodes} in 3D.
+Because, in 2D, the elasticity matrix is \(3 \times 3\) the highest mode is a trimode.
+Furthermore, because null- and trimodes represent the rigid and fully compliant limits, most practical attention centers on uni- and bimode topologies.  
 
-\subsection{Zero-mode Theory and Elastic Limits}
-Within the domain of mechanical metamaterials exists a special subclass---``extremal materials''---whose macroscopic behavior coincides with the theoretical bounds of linear elasticity, dictated by the eigenvalues and eigenvectors of the homogenized elasticity tensor $C$ \cite{Milton1995-rd, Sigmund1994-qf, Andreassen2014-tc}.  
-These materials are conventionally classified by their count of compliant directions (i.e., near-zero eigenvalues): a single compliant direction yields a \emph{unimode}, two yield a \emph{bimode}, three a \emph{trimode} in 2D, and correspondingly six a \emph{hexamode} in 3D.  
-In two dimensions, a nullmode is perfectly rigid, while a trimode is fully compliant, motivating the focus on unimode and bimode architectures in this work.  
-Extremal materials derive their functionality from discrete \emph{zero modes}---deformation patterns that require negligible elastic energy to activate---and by coordinating or reconfiguring these modes, one can in principle approximate any admissible linear-elastic response~\cite{Milton1995-rd, Lubensky2015-iz}.  
-Pioneering implementations have demonstrated mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear-wave polarizers~\cite{Wei2021-kk}.  
-More recent efforts have introduced switchable lattices capable of toggling between predefined zero-mode sets~\cite{Hu2023-md}, but these bespoke constructions remain limited to specialized designs, lacking a unified framework for arbitrarily specifying mode combinations or enforcing varied symmetry classes (e.g., chiral, orthotropic, isotropic)~\cite{Bossart2021-ek}.
+Early demonstrations relied on bespoke unit-cell geometries derived from analytical insight or targeted optimization.  
+Pentamode lattices, for example, achieve extreme bulk-to-shear modulus ratios by enforcing binary phase distributions with high stiffness contrast~\cite{Kadic2012-qy}.  
+Conversely, isotropic unimode designs minimize Poisson’s ratio under symmetry constraints~\cite{Andreassen2014-tc}.  
+While these strategies produced seminal proofs of concept --- including mechanical cloaking~\cite{Buckmann2014-tl,Nassar2019-wy,Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec,Chen2017-mq}, and out-of-plane shear-wave polarizers~\cite{Wei2021-kk} --- each new target response demanded fresh, case-specific effort, and fabrication realities such as minimum-feature-size limits often curtailed performance~\cite{Kadic2012-qy,Kadic2013-cc}.  
 
-\subsection{Canonical Extremal Designs}
-Early extremal designs relied on case-specific unit-cell geometries derived through analytical insight or targeted optimization~\cite{Sigmund2000-gg, Andreassen2014-tc}.  For example, pentamode lattices maximize the ratio of bulk to shear moduli by enforcing binary phase distributions and high stiffness contrast~\cite{Andreassen2014-tc}.  Similarly, isotropic unimode structures minimize Poisson’s ratio via topology optimization under symmetry constraints~\cite{Kadic2012-qy}.  While effective, these approaches require significant manual intervention or costly computational iterations for each new target behavior.
+Inverse homogenization (IH), a density-based topology-optimization (TO) technique, has since emerged as a powerful computational framework for discovering extremal microstructures and discussed in more detail in~\autoref{sec:bgnd-ih}.  
+IH can directly match a prescribed tensor \( C \) or optimize scalar proxies such as Poisson’s ratio or bulk-to-shear ratios, while optionally enforcing symmetry classes (isotropic, orthotropic, chiral, etc.)~\cite{Sigmund1994-qf,Andreassen2014-tc}.  
+Nevertheless, density-based methods suffer from gray-scale artifacts, checkerboard instabilities, and tenuous connections, necessitating filters, penalization, and constraints to recover binary, manufacturable lattices~\cite{Andreassen2014-tc,Bendsoe2013-fo,Hammond2021-ir}.  
+These challenges motivate a broader trend toward algorithmically integrating fabrication constraints into the design loop from the outset, thereby producing structures that are not only extremal in theory but also robust in practice.  
 
-\subsection{Structured Lattices in the Literature}
-Inverse Homogenization (IH) has emerged as a powerful computational strategy to generate lattice microstructures that approach extremal bounds.  Studies employ IH to directly tune either the full tensor $C$—minimizing deviations from a prescribed target tensor—or to optimize scalar proxies such as Poisson’s ratio or bulk-to-shear modulus ratios~\cite{Andreassen2014-tc, Kadic2012-qy}.  These density-based methods frequently suffer from gray-scale artifacts, checkerboard instabilities, and tenuous connections, prompting the use of filtering, penalization, and projection techniques to enhance manufacturability~\cite{Andreassen2014-tc, Bendsoe2013-fo, Hammond2021-ir}.
-
-
-
-
-%-----------------------------------------------------------------------
-\section{Extremal Mechanical Metamaterials}
-\label{sec:bgnd-extremal-metamate}
-
-\subsection{Zero-mode Theory and Elastic Limits}
-Within the domain of mechanical metamaterials exists a special subclass of ``extremal materials'' whose macroscopic behavior coincides with the theoretical bounds of linear elasticity, dictated by the eigenvalues and eigenvectors of the homogenized elasticity tensor $C$~\cite{Milton1995-rd, Sigmund1994-qf, Andreassen2014-tc}.  
-These materials are conventionally classified by their count of compliant directions (i.e., near-zero eigenvalues): a single compliant direction yields a \emph{unimode}, two yield a \emph{bimode}, three a \emph{trimode} in 2D, and correspondingly up to \emph{hexamode} in 3D.  
-Extremal materials derive their functionality from discrete \emph{zero modes}---deformation patterns that require negligible elastic energy to activate---and by coordinating or reconfiguring these modes, one can in principle approximate any admissible linear-elastic response~\cite{Milton1995-rd, Lubensky2015-iz}.  
-Pioneering implementations have demonstrated mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear-wave polarizers~\cite{Wei2021-kk}.  
-More recent efforts have introduced switchable lattices capable of toggling between predefined zero-mode sets~\cite{Hu2023-md}, but these bespoke constructions remain limited to specialized designs, lacking a unified framework for arbitrarily specifying mode combinations or enforcing varied symmetry classes (e.g., chiral, orthotropic, isotropic)~\cite{Bossart2021-ek}.
-
-\subsection{Canonical Extremal Designs}
-Early demonstrations of extremal metamaterials were primarily concerned with the feasibility of actually producing metamaterials with actual zero-modes, addressing fabrication constraints such as how a minimum feature size may affect performance~\cite{Kadic2012-qy, Kadic2013-cc}
-have realized applications such as mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear-wave polarizers~\cite{Wei2021-kk}.  
-These proofs of concept illustrate how coordinating zero modes can approximate any feasible linear-elastic response~\cite{Milton1995-rd}, but they rely on bespoke unit-cell geometries or costly, case-specific optimizations~\cite{Sigmund2000-gg, Bossart2021-ek}.
-
-\subsection{Structured Lattices in the Literature}
-A growing body of work uses inverse homogenization (IH)---a type of topology optimization (TO) and discussed below in~\autoref{sec:bgnd-ih}---to design lattice microstructures that approach extremal limits.  
-For example, minimizing Poisson's ratio yields isotropic unimodes~\cite{Andreassen2014-tc,Kadic2012-qy}, while maximizing bulk-to-shear modulus ratios yields pentamode lattices~\cite{Andreassen2014-tc}.  \
-Prior studies have also targeted specific symmetries—orthotropic or isotropic—by constraining the full $C$ matrix~\cite{Sigmund1994-qf}.  
-However, IH-based lattice designs often suffer from gray-scale artifacts, checkerboard connectivity issues, and binary-phase manufacturability challenges common to TO, motivating the search for integrated fabrication–design methods.
-Due to this there is substantial interest in increasing manufacturing robustness of TO/IH~\cite{Hammond2021-ir, Andreassen2014-tc, Bendsoe2013-fo, Wang2011-gy}.
-These methods represent a general trend of algorithmically incorporating manufacturing into the design process from the outset, resulting in more robust designs and structures.
+Recent work has pushed beyond static architectures to realize switchable lattices that toggle between predefined zero-mode sets, hinting at reprogrammable or adaptive functionality~\cite{Hu2023-md}.  
+Yet the field still lacks a unified framework capable of specifying arbitrary zero-mode combinations while simultaneously guaranteeing manufacturability across varied symmetry classes~\cite{Bossart2021-ek}.  
+Addressing this gap remains critical for translating extremal mechanical metamaterials from bespoke curiosities into broadly deployable engineering materials.  
 
 %-----------------------------------------------------------------------
 \section{Viscous Thread Printing (VTP)}
 \label{sec:bgnd-vtp}
 
 \subsection{Rheology and Material Prerequisites}
-Viscous Thread Printing (VTP) exploits the viscous thread instability (VTI), a phenomenon seen when drizzling honey onto toast, where a falling filament spontaneously coils and loops rather than depositing linearly.
-A significant amount of work has gone into understanding the dynamics of the falling viscous thread including experimental, analytical modeling, geometric analysis, and computational modeling~\cite{Yuk2018-br, Ribe2006-vz, Ribe2022-dq, Brun2012-ii, Brun2015-qm, Morris2008-nk, Maleki2004-hx, Bergou2010-wy}; however, the preponderance of this work has all been focused on one-dimensional coils (along a single line with minimal interaction between coils) and viscous fluids with relatively low surface tension that are able to interpenetrate, precluding the use of 3D printed solid materials whose viscosity is thermally driven as the underlying material of the system.
-VTP adapts extends this chaotic behavior to semi-viscous or molten polymer filaments extruded from a 3D printer to create truly three-dimensional structures where the coiling is significantly perturbed by the underlying coils that have already been deposited.
-The expansion into the third dimension enables a single continuous strand to self-interact into entangled foam architectures with programmable stiffness~\cite{Emery2021-xm, Emery2024-bb}.
+Viscous Thread Printing (VTP) exploits the viscous-thread instability (VTI)—the coiling seen when honey drizzles onto toast—where a falling filament spontaneously loops instead of depositing linearly.  
+Extensive work has characterized VTI via experiments, theory, and simulation~\cite{Yuk2018-br, Ribe2006-vz, Ribe2022-dq, Brun2012-ii, Brun2015-qm, Morris2008-nk, Maleki2004-hx, Bergou2010-wy}, yet almost all studies treat one-dimensional coils in low-surface-tension fluids that interpenetrate.  
+Such assumptions exclude thermally driven polymer melts extruded during 3D printing, where successive coils sit on, rather than merge with, previous layers.  
+VTP overcomes this limitation by extruding semi-viscous or molten polymer filaments whose paths are continuously perturbed by already-deposited strands, generating fully three-dimensional, open-cell architectures from any standard material that avoids self-penetration~\cite{Lipton2010-nd, Yuk2018-br, Emery2021-xm, Lipton2016-cr, Emery2024-bb}.  
+Unlike other printed foams that depend on bespoke chemistries or post-processing~\cite{Nofar2022-eq, Bharath2020-cn, Visser2019-kj, Muth2017-jp}, VTP produces entangled structures rapidly through a single continuous strand whose stochastic morphology emerges from self-interaction.  
+Because the network’s properties arise from filament entanglement rather than polymer formulation, VTP provides a printer-controlled platform for studying and exploiting entanglement at the mesoscale.  
+
+Physically entangled networks underpin functions across scales, from protein folding to engineering foams~\cite{Salicari2023-bs, Dhand2024-rl, Lu2008-ei, Day2024-tu}.  
+While microscale entanglement can be programmed chemically~\cite{Sulkowska2020-qk, Dabrowski-Tumanski2017-yl}, macroscopic analogues—metallic-wire foams and non-woven fiber mats—lack spatial precision, limiting mechanical tunability~\cite{Zhang2013-wy, Tan2009-ce, Kuts2024-pn}.  
+By enabling voxel-scale placement of an entangled filament, VTP bridges this gap, allowing mechanical performance to be tuned through path design rather than material chemistry alone.
 
 \subsection{Printer Hardware and Process Parameters}
 The coiling behavior is parameterized via two dimensionless groups~\cite{Yuk2018-br}: the height ratio
 \begin{equation}
-H^* = \frac{H}{D_T},
+\hstar = \frac{H}{D_T},
 \label{eq:bgnd-hstar}
 \end{equation}
 and the speed ratio
 \begin{equation}
-V^* = \frac{F}{U},
+\vstar = \frac{F}{U},
 \label{eq:bgnd-vstar}
 \end{equation}
 where $H$ is the nozzle height above the substrate, $D_T$ is the extruded filament diameter (including die swell effects), $F$ is the nozzle translation speed, and $U$ is the speed of the filament leaving the nozzle.
 By varying $H$ and $F$ (and thus $H^*$ and $V^*$), VTP can produce coils ranging from tight, high-density loops to loose, open structures, controlling local stiffness with minimal parameters.
+A detailed derivation of translating \vhstar{} into \gcode is given in \autoref{appx:vtp-gcode}.
 
 \subsection{Examples of VTP in Published Work}
 Early VTP studies established the relationship between homogeneous \vhstar{} and bulk stiffness~\cite{Lipton2016-cr, Emery2021-xm}.  
 Subsequent work introduced spatial gradients in \vhstar{} to locally tailor stiffness and developed models to predict effective modulus and layer height as functions of \vhstar{}~\cite{Emery2023-jx, Emery2024-bb}.  
 These advances expose a broad, compatible design space for multi-phase VTP foams---achieving stiffness contrasts on the order of $10^2{:}1$---yet leave open the question of how best to pattern this space to realize prescribed mechanical responses.  
 Manual, forward-design approaches (e.g., soft-robotics actuators with circular, trapezoidal, or triangular stiffness regions~\cite{Miske2025-zd}) have shown promise, but their heuristic geometries offer no guarantee of optimality.  
-Moreover, these strategies underutilize VTP’s inherent ability to continuously vary coil parameters, instead relying on a limited set of canonical shapes rather than leveraging the full spectrum of spatial variability that VTP can encode.
+Moreover, these strategies underutilize VTP’s inherent ability to continuously vary coil parameters, instead relying on a limited set of canonical shapes with discrete boundaries rather than leveraging the full spectrum of spatial variability that VTP can encode.
 
 %-----------------------------------------------------------------------
 \section{Inverse Homogenization (IH)}
@@ -98,10 +83,9 @@ The typical formulation minimizes an objective
 &\rho(\mathbf{x})\in[0,1] \\
 & g_i(\rho) \le 0
 \end{align}
-where $\mathbf{x}$ is the spatial coordinate, $\rho$ is the material density field, $C(\rho)$ the homogenized matrix, $f$ is some scalar function on $C(\rho)$, e.g., deviations from a target tensor $C^\text{target}$ or scalar properties such as Poisson's ratio $\nu$, and $g_i$ represent some number of additional constraints $0\leq i < N$ such as an explicit isotropy constraint~\cite{Sigmund1994-qf, Andreassen2014-en, Bendsoe1988-hx}.
-
+where $\mathbf{x}$ is the spatial coordinate, $\rho$ is the material density field, $C(\rho)$ the homogenized matrix, $f$ is some scalar function on $C(\rho)$, e.g., deviations from a target tensor $C^\text{target}$ or scalar properties such as Poisson's ratio $\nu$, and $g_i$ represent some number of additional constraints $0\leq i < N$ such as an explicit isotropy constraint or minimum bulk modulus~\cite{Sigmund1994-qf, Andreassen2014-en, Bendsoe1988-hx}.
 Key challenges include avoiding gray regions and checkerboard patterns, typically mitigated via density penalization, filtering, and projection schemes~\cite{Andreassen2014-tc, Wang2011-gy}.  
-High phase contrast designs approach theoretical bounds but exacerbate manufacturability issues—thin walls and disconnected features—necessitating further regularization~\cite{Hammond2021-ir, Bendsoe2013-fo}.
+High phase contrast designs approach theoretical bounds but exacerbate manufacturability issues---thin walls and disconnected features—necessitating further regularization~\cite{Hammond2021-ir, Bendsoe2013-fo}.
 
 To create extremal materials, researchers often optimize scalar proxies---such as Poisson’s ratio or the bulk-to-shear modulus ratio---while imposing additional constraints to guide the microstructure toward the boundaries of feasible extremal behavior~\cite{Andreassen2014-tc, Chen2018-hc}.  
 However, since extremal materials arise directly from the eigenstructure of the elasticity tensor $C$, it is conceptually more natural to design by targeting its eigenvalues and eigenvectors rather than derived scalar summaries.  
@@ -110,108 +94,7 @@ One notable example~\cite{Cai2022-gm} formulates objectives based on eigenvalues
 In contrast, by directly optimizing over a suitably transformed tensor (e.g., the compliance tensor $S=C^{-1}$), one can encode material symmetries and stiffness bounds intrinsically within the objective, reducing dependence on ad hoc constraints.  
 Although the full tensor optimization involves higher dimensionality---six independent components in 2D and twenty-one in 3D---this approach often converges more rapidly and yields robust, manufacturable microstructures without the gray-area and connectivity issues common to proxy-based methods and remains relatively unexplored compared to methods using intrinsic material properties.
 
-\subsection{Numerical Discretizations and Regularizations}
-Density-based IH implementations typically introduce a material density field $\rho(\mathbf{x})\in[0,1]$ and apply penalization and filtering to avoid ``gray regions'' and checkerboarding~\cite{Wang2011-gy}.  
-High stiffness-contrast (e.g., $10^3{:}1$ to $10^9{:}1$) binary designs simplify meeting extremal bounds but exacerbate manufacturability issues by producing fragile connections requiring additional regularization or projection methods to enforce robust, printable geometries~\cite{Hammond2021-ir, Bendsoe2013-fo}.
 
 %-----------------------------------------------------------------------
-\section{Related Integrative Approaches}
-\label{sec:bgnd-integrative}
-
-\subsection{Entangled-network Metamaterials}
-Physically entangled networks underpin functions across length scales, from protein folding and polymer assemblies to macroscopic engineering foams~\cite{Salicari2023-bs, Dhand2024-rl, Lu2008-ei, Day2024-tu}.  
-Microscale entanglement is programmed via chemical sequence~\cite{Sulkowska2020-qk, Dabrowski-Tumanski2017-yl}, whereas macroscopic entangled materials—metallic-wire foams and non-woven fiber mats—lack fine-grained spatial control, limiting mechanical tunability~\cite{Zhang2013-wy, Tan2009-ce, Kuts2024-pn}.
-
-\subsection{Optimized Lattice Materials via Additive Manufacturing and IH}
-Several studies have integrated AM and IH to generate lattice metamaterials, targeting properties such as negative Poisson’s ratio and high bulk-to-shear ratios~\cite{Andreassen2014-tc, Sigmund1994-qf}.  
-These approaches demonstrate the potential of combining optimization and fabrication but often rely on dense, binary outputs requiring extensive post-processing or support strategies.
-
-\subsection{Gaps in Existing Integrative Strategies}
-Existing integrative methods either produce specialized extremal geometries without a general design framework or generate broad microstructural designs that face manufacturability hurdles.  
-No prior work offers a unified approach to arbitrarily define zero-mode combinations (Section~\ref{sec:bgnd-extremal-metamate}), program entanglement patterns with spatial resolution (Section~\ref{sec:bgnd-vtp}), and realize arbitrary target elasticity tensors via continuous fabrication processes (Section~\ref{sec:bgnd-ih}).
-
-%-----------------------------------------------------------------------
-\section{Summary and Roadmap}
-Chapter~\ref{chpt:bgnd} has provided the theoretical foundations (extremal-mode theory), fabrication techniques (VTP), and computational frameworks (IH) underpinning this thesis.  In Chapter~\ref{chpt:slm}, we introduce the Structured Lattice Metamaterials (SLM) framework that leverages Sections~\ref{sec:bgnd-extremal-metamate} and~\ref{sec:bgnd-ih} to generate high-performance lattice architectures.  Chapter~\ref{chpt:fde} presents the Fabrication-Directed Entanglement (FDE) method, integrating VTP (Section~\ref{sec:bgnd-vtp}) with IH (Section~\ref{sec:bgnd-ih}) to spatially pattern entangled foam materials, closing the gaps outlined in Section~\ref{sec:bgnd-integrative}.
-
-
-% \chapter{Background}
-% \label{chpt:bgnd}
-
-% \section{Mechanical Metamaterials}
-% \label{sec:bgnd-metamate}
-
-% For those of you well-versed in metamaterials you might take pause at my broad use of the phrase ``metamaterials''.
-% In its most broad definition, metamaterials are 
-
-% \subsection{Extremal Metamaterials}
-% \label{subsec:bgnd-extremal-metamate}
-% Within the scope of mechanical metamaterials there is a special class termed ``extremal materials,'' whose behavior reaches the theoretical bounds of linear elasticity and is ultimately governed by the eigenvalues and eigenvectors of $C$ \cite{Milton1995-rd, Sigmund1994-qf, Andreassen2014-tc}. 
-% These materials are classified by their number of compliant directions (i.e., small eigenvalues): materials with exactly one compliant direction are termed ``unimodes,'' those with two are termed ``bimodes,'' and so on up to ``trimodes'' for 2D and ``hexamodes'' for 3D linear elastic materials. 
-% Particularly relevant to this work, in 2D linear elastic materials a nullmode is trivially rigid and a trimode is trivially compliant, hence this work focuses on unimode and bimode designs.
-
-
-% Mechanical extremal materials operate at the theoretical limits of linear elasticity and are characterized by the number and type of \emph{zero modes}, i.e., deformation modes that cost little or, ideally, no elastic energy~\cite{Milton1995-rd, Hu2023-md, Lubensky2015-iz}.
-% These materials have been developed for applications that include mechanical cloaking~\cite{Buckmann2014-tl, Nassar2019-wy, Xu2020-mc}, acoustic cloaking~\cite{Layman2013-ec, Chen2017-mq}, and out-of-plane shear wave polarizers~\cite{Wei2021-kk}.
-% Significantly, by coordinating and composing zero material modes, we can theoretically construct any feasible linear elastic material behavior~\cite{Milton1995-rd}.
-% Although recent advances have brought reprogrammability to extremal materials, allowing them to switch between a preset number and type of zero modes~\cite{Hu2023-md}, the designs are highly specialized, and their zero modes cannot be arbitrarily constructed.
-% Crucially, there has not been a demonstration of a single framework to produce a variety of zero modes with different material symmetries, e.g., chiral, orthotropic, or isotropic.
-% Without a structured design framework, previous work has resorted to application-specific designs of metamaterials using human effort or costly computational techniques~\cite{Bossart2021-ek, Sigmund2000-gg, Andreassen2014-tc, Wang2014-cd, Sigmund1995-xp, Sigmund1994-qf, Sigmund1994-jx, Cai2022-gm, Yera2020-pd, Hopkins2011-yu, McCarthy2023-ka, Shaw2019-ap}. 
-% Thus, a framework that is able to explicitly define, tune, and coordinate the zero modes of a material is a far more comprehensive method to create extremal behavior.
-
-
-
-% \section{Viscous Thread Printing}
-% \label{sec:bgnd-vtp}
-% VTP is a three-dimensional extension of the viscous thread instability (VTI) phenomenon \cneed{}. 
-% VTI is often likened to drizzling honey onto toast; when honey is drizzled from a short height it spontaneously coils and loops on the toast rather than settling in a neat line. 
-% VTP applies this same phenomenon to molten, semi-viscous filaments from a 3D printer, but under precise control of nozzle motion and extrusion parameters. 
-% By systematically controlling the coiling, a single continuous strand can self-interact to form entangled, foam architectures with programmable rigidity and compliance \cite{Emery2021-xm, Emery2024-bb}.
-
-% We parameterize the coiling via two dimensionless parameters---height \hstar{} and speed \vstar{}---which broadly determine coiling radius and period, respectively \cite{Yuk2018-br, Brun2015-qm}. 
-% By adjusting these parameters, the filament can be made to form dense, tightly wound loops or looser, more open coils---thereby controlling stiffness.
-% In practice, these parameters are defined as
-% \begin{equation}
-% H^* \;=\; \frac{H}{D_T}
-% \label{eq:fde-hstar}
-% \end{equation}
-% and
-% \begin{equation}
-% V^* \;=\; \frac{F}{U},
-% \label{eq:fde-vstar}
-% \end{equation}
-% where \(H\) is the nozzle height above the substrate, \(D_T\) is the extruded filament diameter, \(F\) is the nozzle translation speed, and \(U\) is the filament extrusion speed at the nozzle exit (seen later in \autoref{fig:fde-intro}a).
-% With a standard extrusion-based 3D printer, we control the coiling by varying \vstar{} and \hstar{} via the print height $H$ and nozzle speed $F$, while keeping the nozzle thread $D_T$ and extrusion speed $U$ fixed, which enables us to produce a wide range of characteristic coiling with minimal control parameters. 
-% Details for calculating GCode parameters from \vhstar{} are given in~\autoref{appx:vtp-gcode}.
-
-% Previous VTP work has predominantly focused on statistically-homogeneous structures (i.e., constant \vhstar{} in a print domain) to investigate the effects of \vhstar{} on the overall stiffness of VTP foams~\cite{Emery2021-xm, Lipton2016-cr}
-% More recently, there has been a preliminary investigation into spatially patterning stiffness using gradients~\cite{Emery2023-jx} in addition to developing a model to predict modulus and effective layer height given a \vhstar{} pair~\cite{Emery2024-bb}.
-% Surprisingly, this latest work found a space of \vhstar{} pairs that are compatible in a single print process and thus can be used to spatially program stiffness with stiffness ratios on the order of \(10^2{:}1\).
-% This illuminates a design space that can be exploited to create entangled, quasi-two-phase metamaterials by spatially patterning different stiffnesses; however, does not inform how the space should be patterned to implement desired mechanical responses.
-
-% \subsection{Inverse Homogenization}
-% IH is a computational technique specifically developed for designing material microstructures. 
-% It applies TO principles, combined with periodic homogenization, to find the optimal layout within a unit cell that yields desired effective macroscopic properties~\cite{Sigmund1994-qf, Andreassen2014-en, Andreassen2014-tc, Bendsoe1988-hx}.
-% This powerful technique is widely used in metamaterial design across various domains, including mechanical, acoustic, electromagnetic, and optical applications~\cite{El-Kahlout2011-kw, Diaz2010-oi, Lu2013-lr, Jensen2011-ra}.
-
-% The core principle involves optimizing an objective function based on the homogenized material properties, typically represented by the constitutive equation of the underlying physics. 
-% For instance, in mechanical metamaterials, IH is typically used to optimize functions based on the microstructure’s symmetric homogenized elasticity matrix $C$, given by the linear elastic relationship $\sigma=C\varepsilon$.
-% This approach has proeen very effective for discovery of extremal materials.
-
-% Prior studies often achieved such designs by targeting specific bulk material properties to reach theoretical bounds---for example, minimizing Poisson's ratio (yielding isotropic unimodes) or maximizing the bulk-to-shear modulus ratio (yielding isotropic pentamodes)~\cite{Andreassen2014-tc, Kadic2012-qy}. 
-% Focusing only on scalar properties, however, under-specifies the desired mechanics and often requires additional constraints (e.g., symmetry, minimum stiffness) to yield meaningful designs. 
-% While the full elasticity matrix $C$ has been considered in prior work, its use has often focused on achieving specific orthotropic or isotropic symmetries~\cite{Sigmund1994-qf, Andreassen2014-tc}, rather than targeting directed anisotropy or complex coupling effects.
-% Thus, designing microstructures that specifically target arbitrary $C$ matrices remains unexplored at this time.
-
-% Additionally, prior work in IH for mechanical metamaterials often assumes high stiffness contrast between constituent material phases, with ratios spanning \(10^3{:}1\) to \(10^9{:}1\) commonly used to achieve extremal properties~\cite{Bendsoe2013-fo}. 
-% The contrast pushes optimization towards binary (solid-void) designs, as these avoid the significant fabrication complexities associated with intermediate stiffness values or multiple distinct phases using traditional methods. 
-% However, while simplifying the phase requirements, this focus on high-contrast, binary designs introduces manufacturability challenges common to density-based optimization outputs \cite{Andreassen2014-tc, Wang2011-gy, Hammond2021-ir}. 
-% Optimized layouts can exhibit artifacts like indistinct boundaries (``gray areas''), checkerboard patterns, or tenuous connections, requiring regularization or constraints to ensure robust microstructures. 
-% Thus, it remains an open question how a simpler, continuous fabrication method might overcome these combined limitations.
-
-
-
-% Physically entangled networks underpin a variety of essential functions across length-scales, from protein folding and polymer assemblies to larger biological and engineering systems \cite{Salicari2023-bs, Dhand2024-rl, Lu2008-ei, Day2024-tu}. 
-% At the microscale, the self-interaction is typically encoded directly by the sequence of its chemical composition~\cite{Sulkowska2020-qk, Dabrowski-Tumanski2017-yl, Christian2016-ch}
-% In contrast, methods that produce macroscopic entangled materials such as entangled metallic wire materials~\cite{Zhang2013-wy, Tan2009-ce, Tan2012-mu, Liu2010-hf, Gadot2015-el, Rodney2015-jq} and non-woven or electrospun fiber mats \cite{Kuts2024-pn, Kumbar2008-tn, Xue2019-pd, Li2004-nu} lack the fine-grained spatial controls needed to prescribe local entanglement patterns, limiting the ability to tailor macroscopic mechanical response.
-% Thus, current techniques either rely on intricate, microscale chemistry or yield statistically homogeneous macroscopic networks---leaving an important gap in our ability to create spatially patterned structures that achieve precisely engineered functions.
+\section{Discrete Elastic Rods and Threads}
+\todo{Need this section}
