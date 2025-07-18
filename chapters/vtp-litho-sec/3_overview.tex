@@ -1,0 +1,32 @@
+\section{System Overview}\label{sec:overview}
+
+In this work, we present an automatic pipeline that takes an image as input and produces a gcode file that can be used to print a two-layer foam lithophane corresponding to the input image.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/litho/workflow_v1.pdf}
+    % \Description{The lithophane workflow.}
+    \caption[The lithophane workflow]{Our image-to-lithophane pipeline. A look-up table (LUT), precomputed using a simulation and rendering methodology described in Section~\ref{subsec:sim}, is used to map each pixel of the input image to \vhstar parameters that should be used for each lithophane layer (encoded here with \vstar as the red channel and \hstar as the green channel of an RGB image). These images are then sampled along toolpaths to produce corresponding \gcode. A VTP printer can then produce the desired lithophane.}
+    \label{fig:workflow}
+\end{figure}
+
+The steps of our pipeline are illustrated in~\autoref{fig:workflow}. 
+The user provides a grayscale input image. For each pixel of the image, we query a precomputed sparse look-up table (see Section~\ref{subsec:optimization}) that maps from grayscale values to \vhstar parameters that should be used when printing each of the two lithophane layers. For grayscale values not in the table, we linearly interpolate the \vhstar values of the two nearest entries. For ease of visualization, we encode \vhstar as the red and green channels of an RGB image (the layer's \emph{parameter image}) in Figure~\ref{fig:workflow}. We then generate gcode for each of the two layers, using an empirically-determined optimal toolpath spacing $\Delta s$ for each layer (see Section~\ref{subsec:optimization}). We sample the parameter image \vhstar values to determine the print parameters that should be used for fabricating the lithophane designs (see Section~\ref{subsec:toolpath}).
+
+\subsection{The User Interface}\label{subsec:ui}
+
+We provide a user interface (\autoref{fig:UI}) that gives guidance and feedback when generating the lithophane \gcode from a desired input image.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/litho/user_interface.pdf}
+    \caption[The lithophane tool UI]{The GUI for the lithophane tool. Shown on the left is the input image with toolbar selection to view the input, quantized, and individual layer images. On the right is a rendering of the \gcode toolpath colored by z height (a proxy for \hstar) for visual confirmation of size and correct image sampling. An expanded inset is shown of the toolpath for further clarity.}
+    \label{fig:UI}
+\end{figure}
+
+The UI is laid out as a two-window view.
+On the left is an image interface, where the user can import a target image and apply some basic preprocessing such as conversion to grayscale, median or Gaussian blurs, and color quantization. 
+The image interface can also be used to view the RGB layer images representing the \vhstar parameters computed by our LUT.
+On the right, a 3D viewport visualizes the print bed and the toolpath that was produced using the input image. 
+We color the toolpath according to nozzle height so that the user can ensure at a glance that the \gcode will fit within the bounds of the printer and that the lithophane captures the qualitative appearance of the input image.
+A multi-tab settings interface accessed via the \verb|Process| drop down menu (not shown) allows the user to specify printer and print-process parameters (e.g. allowed \vhstar upper and lower bounds, nozzle/bed temperatures, extrusion multipliers, etc.). \autoref{tab:tool_params} lists the parameters for the printer that we used for all of the paper's fabricated examples.

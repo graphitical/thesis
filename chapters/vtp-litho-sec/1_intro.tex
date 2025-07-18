@@ -1,0 +1,62 @@
+\section{Introduction}\label{sec:intro}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/litho/teaser_v2.pdf}
+  % \Description[]{}
+  \caption[VTP lithophane samples]{Lithophane designs fabricated with viscous thread printing. The three rows show, from top to bottom, the original photograph/artwork, the quantized input used for lithophane generation, and the finished lithophanes illuminated from the rear. Left to right: \textbf{Mona Lisa}, quantized to 2 levels; \textbf{M.C. Esher's \emph{Sky and Water I}}, quantized to 3 gray levels; \textbf{Albert Einstein}, quantized to 3 gray levels; \textbf{West Highland Terrier}, quantized to 3 gray levels; \textbf{``Cameraman''}, quantized to 4 gray levels; \textbf{the Symposium on Computational Fabrication (SCF) Logo}, quantized to 4 gray levels.}
+  \label{fig:teaser}
+\end{figure}
+
+A lithophane~\cite{Wikipedia-contributors2024-re}is a translucent panel that reveals an image when backlit, using variations in light transmission to encode grayscale intensity. Traditionally made from porcelain, lithophanes were popular in the 19th and 20th centuries as decorative lampshades and window panels. Today, lithophanes are commonly fabricated using 3D printing, where the effect is achieved by varying the thickness of a translucent material~\cite{Durbin2025-jg,Kshirsagar2024-eh,Singh2022-wc,Brooks2012-tt}. This method makes lithophanes accessible as educational and artistic projects but comes with limitations: it restricts material choice, introduces structural non-uniformity, and limits its use in applications that depend on a constant thickness.
+
+
+In this work, we ask: can we create 3D-printed lithophanes by varying porosity instead of thickness? This approach would offer several advantages. First, it enables greater light transmission, even when using materials that are not highly translucent. Second, it allows us to fabricate lithophanes with uniform thickness, which improves structural stability and keeps the image hidden when not backlit -- making it valuable for privacy-preserving displays. Uniform thickness also supports a much broader range of applications: it simplifies integration into other components, enabling use in flat panel designs such as lampshades, signage, or architectural elements, and easier storage and transportation through folding or stacking the lithophanes when printed with soft materials like TPU.
+
+However, introducing porosity through standard 3D printing typically comes at a cost to material efficiency and print speed, as it often requires printing holes or internal voids. These features usually demand extensive support structures, which increase both fabrication time and material waste. To avoid these drawbacks, we leverage viscous thread printing (VTP)--a process that exploits viscous thread instability (VTI), in which a stream of molten filament buckles and coils as it falls onto the print surface. By extruding the material above the surface and allowing it to accumulate in self-intersecting patterns, VTP forms lightweight, open-cell foam structures. The morphology of these coils can be precisely controlled by tuning parameters such as nozzle height and print speed, enabling spatially varying porosity--and thus light transmission--without changing the panel's overall geometry or requiring post-processing.
+
+The fundamental challenge in using VTP for lithophanes is controlling the process to produce a desired grayscale image. The relationship between print settings and the resulting brightness is nonlinear and difficult to predict, as the light transmission depends on the complex interaction of coiling behavior, material accumulation, and internal porosity. To address this, we develop a method to simulate the VTP process and a rendering pipeline (Section~\ref{sec:methods}), modeling how different printing parameters affect the structure and light transmission of the resulting foam. Our simulation method builds upon Discrete Viscous Threads, with a freezing mechanism that dramatically reduces computational cost and keeps the cost per timestep constant even when many coils overlap (Section~\ref{subsec:sim}). We use the simulation to build a look-up table (LUT) that maps grayscale values to corresponding print parameters for each layer of the lithophane (Section~\ref{subsec:optimization}). For values not present in the LUT, we interpolate between neighboring entries. This LUT enables a direct and automatic mapping from image pixels to printable toolpaths, forming the basis of our image-to-lithophane pipeline.
+
+We demonstrate our system's capabilities by producing a wide range of lithophanes from both continuous-tone grayscale images and quantized images with up to four clearly distinguishable tones. Even at small sizes—for example, 20 cm $\times$ 20 cm panels—our lithophanes reveal detailed images, highlighting the high spatial resolution enabled by VTP. 
+
+% We compare our results to lithophanes generated without using the LUT and find that our simulation-based mapping significantly improves tonal accuracy and perceptual clarity. % compare to without LUT
+% Overall, VTP-based lithophanes achieve comparable or superior visual quality to traditional thickness-based methods, while offering faster fabrication, uniform thickness, and broader material compatibility. % compare to traditional lithophanes
+
+%%%-------------------Adriana ends here
+% A lithophane~\cite{wikipedia_lithophane_2024} is a thin, translucent panel of varying thicknesses that can display an image when being lit from the back. 
+% Historically, procelain was used to create lithophanes and they were quite popular in the 19th-20th centuries as lampshades and window hangings. 
+% As 3D printing becomes more accessible to everyday users, people start to use it for fabricating lithophanes and web-based tools like 3dp.rocks/lithophane~\cite{durbin_image_2025} allow easy generation of gcode from an input image. 
+% Researchers have also investigated using additive manufacturing for lithophane production~\cite{kshirsagar_investigation_2024, singh_fabrication_2022, brooks_production_2012}; however, in each of these cases the relative light transmission was modulated by varied material thickness.
+% In contrast, the lithophanes produced in this work have nominally constant thickness, and instead use varied porosity to achieve varied transmission levels.
+
+% % explain why consistent thickness is important
+% % justify the objective / why
+% % current limitations of lithophanes
+
+% The lithophane mechanism is different in our work because we use foams and the image shows up through metapixels.
+
+% stochastic blocking of light
+
+% (allows more light through, if we compare the same image printed with 3dp rocks lithophane tool generated toolpath, it could show that this acts as a more efficient way (illumination efficient way) to add a privacy screen)
+
+% additional benefit of consistent thickness In applications that require consistent thickness it could be useful. e.g., blinds, roll-up if it's soft (if made out of TPU)
+
+% less material to fabricate if we do foam lithophane; faster fabrication
+
+% enables 3d printing lithophane with non-translucent materials that can still shine light through
+
+% % background / challenges / contributions
+% % designing with foams is challenging so that you have a nice range of transmission
+% parameter search and modeling of this print process 
+
+% % contribution
+% we propose the system that does that
+
+\section{Background on Viscous Thread Instability and Printing}
+When you squeeze bottled honey onto a slice of toast, the stream of honey coils, loops, and self-intersects. The physics of this buckling and coiling of a falling viscous filament has been studied extensively~\cite{Brun2015-qm} and is called the \emph{viscous thread instability} (VTI). For a moving nozzle extruding a given viscous material, the morphology of the coil pattern is governed by two dimensionless parameters \vstar and \hstar,
+\begin{equation}
+    \vstar = \frac{F}{U}\,,\, \hstar = \frac{H}{D_T} \label{eq:vhstar}
+\end{equation}
+where \( F \) is the nozzle translation speed, \( U \) is the extrusion (outbound thread) speed, \( H \) is the nozzle height above the ground, and \( D_T \) is the diameter of the extruded thread~\cite{Yuk2018-br}. \vstar and \hstar respectively tune coil frequency and lateral radius~\cite{Yuk2018-br,Brun2015-qm}.
+
+\emph{Viscous thread printing} (VTP) exploits VTI by extruding molten polymer from a moving nozzle so that rapidly solidifying coils stack into a three-dimensional foam structures. As in the more common fused deposition modeling, VTP deposits one layer of coils at a time. In this paper, we consider a simple back-and-forth rasterization toolpath, with spacing $\rasterspacing$ between lines of the toolpath. The coils in the first printed layer form an orderly pattern that follows the predictions of VTI theory, but as coils land on one another, stochastic self-contact produces open-cell foams that can be treated as homogenized materials~\cite{Lipton2010-nd,Lipton2016-cr,Emery2021-xm}. Within each layer, the $\vhstar$ parameters can be varied to modulate the foam's material properties.

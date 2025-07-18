@@ -1,0 +1,271 @@
+\chapter{Appendix for Computational Design of 3D Printed Foam Lithophanes}
+
+\section{Toolpath Rasterization}
+\label{appx:raster}
+
+This section provides the mathematical formalism for generating the continuous toolpath described in the main text. The rasterization algorithm ensures that every layer is traversed by a single uninterrupted thread while alternating raster orientations between layers to promote optical uniformity and steady-state extrusion dynamics.
+
+\paragraph{Algorithm Overview}
+
+Each layer \( k \in \mathbb{N} \) of the print (in this work $N=2$) consists of a series of raster lines with consistent travel and step directions. Let \( W \) and \( H \) denote the width and height of the printing domain, and let \( \Delta x \) and \( \Delta y \) denote the fixed raster spacing in the \( x \) and \( y \) directions, respectively. We focus here on the planar rasterization logic and omit vertical positioning, as the \( z \)-coordinate is determined separately from the VTP parameter \hstar.
+
+The image is subdivided into local evaluation regions (the coarseness of which is a user parameter), and each region is mapped to image coordinates to extract a local grayscale value. This value is used to query the LUT (the precomputed lookup table) that maps grayscale to discrete sets of candidate \vtpparams combinations. The raster spacing \rasterspacing is fixed within each layer but may vary across layers to modulate transmission dynamic range.
+
+\paragraph{Layer Construction and Raster Line Positioning}
+
+The first layer begins at the origin \( \mathbf{r}_0^{(1)} = (0, 0) \) and proceeds with raster lines oriented in the \( \hat{\mathbf{x}} \) direction and stepped in the \( \hat{\mathbf{y}} \) direction. The number of raster lines required to fill a given layer in the step direction is given by
+\[
+n^{(k)} =
+\begin{cases}
+\left\lfloor \frac{H}{\Delta y} \right\rfloor + 1 & \text{if } k \bmod 2 = 1 \\
+\left\lfloor \frac{W}{\Delta x} \right\rfloor + 1 & \text{if } k \bmod 2 = 0
+\end{cases}.
+\]
+
+Letting \( j \in \{0, \ldots, n^{(k)} - 1\} \) index the raster lines within layer \( k \), the travel direction alternates as:
+\[
+\mathbf{t}_j^{(k)} = (-1)^j \cdot \mathbf{t}_0^{(k)}.
+\]
+
+The axis of travel alternates between layers:
+\[
+\text{Axis}(\mathbf{t}_0^{(k)}) =
+\begin{cases}
+\hat{\mathbf{x}} & \text{if } k \bmod 2 = 1 \\
+\hat{\mathbf{y}} & \text{if } k \bmod 2 = 0
+\end{cases}.
+\]
+
+For the first layer, we initialize \( \mathbf{t}_0^{(1)} = \hat{\mathbf{x}} \) and \( \mathbf{s}^{(1)} = \hat{\mathbf{y}} \). The sign of the step direction is chosen so that the raster lines advance into the image domain.
+
+For each subsequent layer \( k > 1 \), the raster begins from the endpoint of the previous layer:
+\[
+\mathbf{r}_0^{(k)} = \mathbf{r}_\text{end}^{(k-1)}.
+\]
+
+The axis of travel follows the alternating pattern, but the sign of the initial travel direction \( \mathbf{t}_0^{(k)} \) depends on the coordinate of the previous endpoint along the new raster axis. For example, if \( \text{Axis}(\mathbf{t}_0^{(k)}) = \hat{\mathbf{y}} \) and the \( y \)-coordinate of \( \mathbf{r}_\text{end}^{(k-1)} \) is \( H \), then we set \( \mathbf{t}_0^{(k)} = -\hat{\mathbf{y}} \) to raster downward.
+
+The step direction \( \mathbf{s}^{(k)} \) is orthogonal to the travel direction and its sign is set to move inward from the starting corner:
+\[
+\mathbf{s}^{(k)} =
+\begin{cases}
+\pm \hat{\mathbf{y}} & \text{if } \text{Axis}(\mathbf{t}^{(k)}) = \hat{\mathbf{x}} \\
+\pm \hat{\mathbf{x}} & \text{if } \text{Axis}(\mathbf{t}^{(k)}) = \hat{\mathbf{y}}
+\end{cases},
+\]
+where the sign is determined by the remaining coordinate of \( \mathbf{r}_0^{(k)} \). For example, if the raster begins at \( x = 0 \), then \( \mathbf{s}^{(k)} = \hat{\mathbf{x}} \); if it begins at \( x = W \), then \( \mathbf{s}^{(k)} = -\hat{\mathbf{x}} \).
+
+Raster lines proceed from the basepoint as:
+\[
+\mathbf{r}_j^{(k)} = \mathbf{r}_0^{(k)} + j \cdot \rasterspacing^{(k)} \cdot \mathbf{s}^{(k)},
+\]
+where
+\[
+\rasterspacing^{(k)} =
+\begin{cases}
+\Delta y^{(k)} & \text{if } \text{Axis}(\mathbf{s}^{(k)}) = \hat{\mathbf{y}} \\
+\Delta x^{(k)} & \text{if } \text{Axis}(\mathbf{s}^{(k)}) = \hat{\mathbf{x}}
+\end{cases}.
+\]
+
+In the simplest case, the raster spacing is uniform across all layers, with \( \Delta x^{(k)} = \Delta y^{(k)} = \delta \) for all \( k \), where \( \delta \) is a user-specified constant.
+
+Each raster line \( j \) travels a distance \( \rasterlength^{(k)} \) in the direction \( \mathbf{t}_j^{(k)} \), where the raster length is:
+\[
+\rasterlength^{(k)} =
+\begin{cases}
+W & \text{if } \text{Axis}(\mathbf{t}_j^{(k)}) = \hat{\mathbf{x}} \\
+H & \text{if } \text{Axis}(\mathbf{t}_j^{(k)}) = \hat{\mathbf{y}}
+\end{cases}.
+\]
+
+\paragraph{Parameter Sampling and \gcode Generation}
+
+The raster pattern is subsampled at even increments \(\Delta r\). At each of these refined points, the image's red and green values are sampled for the current layer to determine the \vstar and \hstar at that point. The \vstar and \hstar pair are then used to determine relevant \gcode commands to realize the desired VTP structure.
+
+Once the target \vhstar and \rasterspacing fields are assigned, the corresponding motion commands are generated by inverting the nondimensional parameters using the derivations in this appendix for \verb|x| and \verb|y| \gcode values and \autoref{appx:vtp-gcode} for \verb|z|, \verb|e|, and \verb|f| \gcode values.
+
+The resulting \gcode file contains no retractions or travel moves to preserve steady-state coiling dynamics. Instead, a priming line is emitted from the print bed origin \((0,0)\) to the image start location to initiate extrusion cleanly. The image is assumed to be centered on the bed, and all raster motion is continuous within and across layers.
+
+\paragraph{Toolpath Continuity and Alternating Raster Orientation}
+
+The endpoint of layer \( k \) is given by the termination point of the final raster line \( j = n^{(k)} - 1 \), and serves as the starting point for layer \( k + 1 \). This recursive construction defines a single continuous thread that traverses every raster line of every layer, alternating raster orientation between layers while preserving path continuity and ensuring inward coverage of the domain.
+
+This construction ensures that the full toolpath is continuous in space, traverses every raster line of every layer in a single uninterrupted thread, and rotates raster orientation between layers to homogenize optical transmission properties in the final print. The alternating pattern distributes coiling effects isotropically in the plane, promoting uniform light scattering and preserving the intended tonal values of the source image.
+
+\section{Parameters}\label{appx:params}
+
+\subsection{VTP Parameters}
+
+All VTP specific parameters used in this work are listed in~\autoref{tab:tool_params}. However, these do not encompass the general printer settings needed such as bed temperature, nozzle temperature, etc. Additionally, the die swell constant \((\alpha=1.5)\) and input feed rate \((\dot{e}=50\;\text{mm/s})\) are closely tied to using PLA as the base material. These numbers are generally material specific and may need to be tuned for other materials.
+
+\begin{table}[ht]
+    \centering
+    \caption{The VTP-specific parameters used in this work. }
+    \begin{tabular}{c l}
+        \toprule
+        Parameter & Value \\ 
+        \midrule
+        \vstar & \(0.25 \sim 0.5\) \\
+        \hstar & \(5.0 \sim 10.0\) \\
+        Raster spacing \((\rasterspacing)\) & \(1.5 \sim 4.5\) \\
+        Effective layer thickness \((\Delta z)\) & 1.3 mm \\
+        Die swell constant \((\alpha)\) & 1.5 \\
+        Input feedrate \((\dot{e})\) & \(50 \sim 150\) mm/s \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:tool_params}
+\end{table}
+
+\subsection{Simulation Parameters}
+\label{subsec:sim_params}
+
+The simulated material property values were calibrated to match real-world coiling dynamics, namely coil radius and frequency.
+One set of parameters was not able to capture the full range of \vhstar tested, thus multiple sets of material parameters were used to capture the full span of coiling morphologies.
+These values are summarized in~\autoref{tab:sim_coeffs} and the detailed values are displayed in~\autoref{tab:detailed_params}.
+
+\begin{table}[ht]
+\begin{small}
+    \centering
+    \caption{Summary of simulation parameters used in DER-based VTP dynamics.}
+    \label{tab:sim_coeffs}
+    \begin{tabular}{c l l}
+        \toprule
+        Coefficient & Value & General Notes \\
+        \midrule
+        Lame's First Parameter \((\lambda)\) & $10\sim300$ Pa & Increases with increasing \hstar \\
+        Lame's Second Parameter \((\mu)\) & 20 Pa & \makecell{Except when \hstar$\in [8.75, 10]$, \vstar$\in [0.25, 0.3125]$,\\ \rasterspacing$\in [3.75,4.5]$, $\mu=50$} \\
+        Vertex Dynamic Viscosity \((\eta_1)\) & $0.001\sim0.1$ Pa $\cdot$ s & Increases with decreasing \hstar and varying \vstar \\
+        Rotational Viscosity \((\eta_2)\) & 5e-5 Pa $\cdot$ s $\cdot$ m$^3$ & Not used for adjustment\\
+        \bottomrule
+    \end{tabular}
+\end{small}
+\end{table}
+
+\begin{sidewaystable}[ht]
+\begin{small}
+\centering
+\caption{Detailed simulation parameters tuned for different \rasterspacing ranges.}
+\label{tab:detailed_params}
+\begin{tabular}{c|c|c}
+\hline
+\textbf{Raster Spacing} & \textbf{Lame's First Parameter ($\mu$)} & \textbf{Vertex Dynamic Viscosity ($\eta_1$)} \\
+\hline
+\multirow{1}{*}{\rasterspacing $\in [1.5, 2.25]$} & 
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 300 & 300 & 300 & 300 & 300 \\
+8.75 & 300 & 300 & 300 & 300 & 300 \\
+7.50 & 250 & 250 & 250 & 250 & 250 \\
+6.25 & 20 & 20 & 20 & 20 & 20 \\
+5.00 & 20 & 20 & 20 & 10 & 10 \\
+\end{tabular} &
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 0.002 & 0.002 & 0.002 & 0.002 & 0.002 \\
+8.75 & 0.002 & 0.002 & 0.002 & 0.002 & 0.001 \\
+7.50 & 0.005 & 0.005 & 0.005 & 0.005 & 0.002 \\
+6.25 & 0.050 & 0.050 & 0.050 & 0.050 & 0.050 \\
+5.00 & 0.100 & 0.100 & 0.100 & 0.050 & 0.050 \\
+\end{tabular} \\
+\hline
+\multirow{1}{*}{\rasterspacing $\in [2.25, 3.75]$} & 
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 300 & 300 & 300 & 300 & 250 \\
+8.75 & 300 & 300 & 300 & 300 & 300 \\
+7.50 & 20 & 20 & 20 & 10 & 20 \\
+6.25 & 20 & 20 & 10 & 20 & 20 \\
+5.00 & 20 & 20 & 20 & 20 & 20 \\
+\end{tabular} &
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 0.002 & 0.002 & 0.002 & 0.002 & 0.005 \\
+8.75 & 0.002 & 0.002 & 0.002 & 0.002 & 0.002 \\
+7.50 & 0.005 & 0.050 & 0.005 & 0.005 & 0.005 \\
+6.25 & 0.050 & 0.050 & 0.001 & 0.002 & 0.005 \\
+5.00 & 0.100 & 0.005 & 0.005 & 0.005 & 0.050 \\
+\end{tabular} \\
+\hline
+\multirow{1}{*}{\rasterspacing $\in [3.75, 4.5]$} & 
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 250 & 300 & 300 & 300 & 300 \\
+8.75 & 250 & 250 & 20 & 300 & 300 \\
+7.50 & 20 & 20 & 20 & 250 & 250 \\
+6.25 & 20 & 20 & 20 & 300 & 300 \\
+5.00 & 20 & 20 & 10 & 10 & 20 \\
+\end{tabular} &
+\begin{tabular}{c|ccccc}
+\hstar / \vstar & 0.25 & 0.3125 & 0.375 & 0.4375 & 0.5 \\
+\hline
+10.00 & 0.005 & 0.005 & 0.005 & 0.005 & 0.002 \\
+8.75 & 0.005 & 0.005 & 0.005 & 0.002 & 0.002 \\
+7.50 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 \\
+6.25 & 0.050 & 0.005 & 0.005 & 0.002 & 0.002 \\
+5.00 & 0.100 & 0.100 & 0.050 & 0.050 & 0.100 \\
+\end{tabular} \\
+\hline
+\end{tabular}
+\end{small}
+\end{sidewaystable}
+
+\section{Lithophane Simulation Implementation Details}\label{appx:sim_details}
+
+\paragraph{Using \gcode as Simulation Input}
+
+We simulate full print jobs by ingesting raw \gcode toolpaths directly.  
+An extruding \gcode command takes the form \verb|G1 Xx Yy Zz Ff Ee|, where \verb|G1| and the capital letters are command keywords interpreted by the printer, and the lowercase letters denote numeric values: the 3D position \verb|x,y,z| (in mm), the feed rate \verb|f| (in mm/min), and the extrusion amount \verb|e| (in mm of filament).  
+The simulator, like the physical printer, uses the feed rate \verb|f| to determine the nozzle speed, while the velocity direction is inferred from the difference between the current nozzle position and the target position specified in the command.  
+In this way, the extrusion trajectory is fully specified by the \gcode file.  
+We ensure the printer is properly calibrated, such that each position is reached accurately and each commanded millimeter of filament is physically extruded.  
+This results in a ``digital twin'' of the printing process, though not accounting for higher-order effects such as mechanical backlash or position drift.  
+Acceleration, jerk, and other motion planner effects are likewise ignored; we assume constant velocity along each segment with instantaneous direction changes.  
+This simplification is justified by the fact that, in VTP, the nozzle moves at nearly constant speed during deposition, and coiling behavior is dominated by the steady-state feed rate.
+
+\paragraph{Numerical Integration and Stability}
+To ensure numerical stability in this regime, we use a typical rest edge length of \( \ell^k = 0.2~\mathrm{mm} \), balancing geometric accuracy and computational cost.  
+The leapfrog time step is fixed at \( \Delta t = 1 \times 10^{-4}~\mathrm{s} \), chosen to stably resolve the highest-frequency modes present under strong damping.
+This resolution is sufficient to capture the coiling dynamics at relevant print speeds while maintaining convergence of steady-state coil morphologies across a wide range of \vhstar values.
+
+\paragraph{Collision Detection and Contact Handling}
+Our implementation uses continuous-time collision detection (CTCD)~\cite{Evouga2025-jq} combined with an axis-aligned bounding box (AABB) tree to efficiently identify candidate intersections~\cite{Catto2025-sz}. This approach enables robust self-contact resolution even in tightly coiled configurations.
+The AABB tree maintains collision queries at $\mathcal{O}(n \log n)$ complexity but the freezing mechanism ensures that force and motion computations are effectively amortized over a fixed number of active elements, enabling efficient simulations.
+
+\section{Lithophane Fabrication Details}
+\label{appx:fab_details}
+
+Physical printing was performed on a Prusa Mk4 fused filament fabrication (FFF) printer equipped with a \(0.4\,\mathrm{mm}\) nozzle using Polymatter Matte Grey PLA filament stored in a heated filament dryer to maintain low humidity and reduce rheological variability during extrusion. 
+All prints were performed at a nozzle temperature of \(230^{\circ}\mathrm{C}\) and a bed temperature of \(50^{\circ}\mathrm{C}\), with temperatures held constant throughout the print to ensure consistent coiling dynamics and stable extrusion viscosity. 
+The extrusion multiplier was fixed at 1.06 for our printer, and the cooling fan was disabled throughout to support consistent coiling behavior.
+A summary of print parameters are provided in~\autoref{tab:print_params}.
+
+Nozzle translation speed and print height were controlled explicitly in the custom \gcode generated by our tool to modulate the \vhstar values locally across the part. 
+No slicer-generated retraction, z-hop, or non-extruding travel commands were used; all toolpaths were generated programmatically to ensure precise correspondence between simulated and printed deposition. 
+The custom \gcode is executed directly by the printer firmware without modification. 
+This setup assumes accurate velocity control, negligible mechanical resonance, and precise execution of \gcode commands under steady-state conditions. 
+The final lithophane is subsequently removed from the build platform and requires no additional post-processing prior to use.
+
+Exact header and footer \gcode files used for our print production can be found in the code repository.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{c|c}
+        \toprule
+        Parameter & Value \\
+        \midrule 
+        Nozzle Diameter & 0.4 mm \\
+        Filament Diameter & 1.75 mm \\
+        Nozzle Temperature & 230 {\degree}C \\
+        Bed Temperature & 50 {\degree}C \\
+        Extrusion Multiplier & 1.06 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Summary of relevant printing parameters for the lithophanes in this work.}
+    \label{tab:print_params}
+\end{table}

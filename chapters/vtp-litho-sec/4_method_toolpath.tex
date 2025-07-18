@@ -1,0 +1,49 @@
+\subsection{Toolpath Generation}\label{subsec:toolpath}
+
+%As briefly touched on in Section~\ref{sec:relatedwork}, the VTP process produces coils, and the coiling pattern as well as the resulting transmission is mostly controlled by two dimensionless parameters \vhstar. In order to further vary the possible transmission ranges of VTP prints, we also introduce the line spacing parameter \rasterspacing for rasterizing the toolpath. 
+This subsection describes how we map from $\vtpparams$ values to gcode. Figure~\ref{fig:coiling} shows two single-layer printed VTP samples exhibiting a range of coiling patterns produced by stepping through different \vhstar combinations for two \rasterspacing values.
+
+\begin{figure*}[ht]
+    \centering
+    \begin{subfigure}[t]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/dL1_5x5.png}
+        \caption[]{Printed coiling patterns with \rasterspacing = 1.5mm.}
+        % \Description{\rasterspacing = 1.5mm}
+        \label{fig:dL1}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/dL3_5x5.png}
+        \caption[]{Printed coiling patterns with \rasterspacing = 4.5mm.}
+        % \Description{\rasterspacing = 4.5mm}
+        \label{fig:dL3}
+    \end{subfigure}
+    \vspace{-10pt}
+    \caption[Printed samples showing coiling patterns]{Two printed samples (60 cm $\times$ 60 cm) showing the coiling patterns with \vhstar varying within ranges of \vstar $\in [0.25, 0.5]$, \hstar $\in [5.0, 10.0]$. We sample five values each for \vstar and \hstar. Here, \vstar increases at equal increments from left to right, and \hstar increases at equal increments from bottom to top.}
+    % \Description{Coiling test prints.}
+    \label{fig:coiling}
+\end{figure*}
+
+%\subsubsection{Print Parameter Space}
+
+\paragraph{Mapping VTP Control Parameters to Print Parameters}
+In this work, we fix both \(D_T\) and \(U\) in Equation~\ref{eq:vhstar} by prescribing the input filament feed rate, which leaves \vstar and \hstar controllable solely through \(F\) and \(H\)---two parameters that correspond directly to machine-level \gcode commands on the 3D printer.  
+A full derivation of these expressions and their relationship to \gcode parameters is provided in \autoref{appx:vtp-gcode}.
+
+\paragraph{Raster Line Spacing \rasterspacing} In addition to \vhstar, the raster spacing \rasterspacing---the center-to-center spacing between adjacent deposition lines---plays a critical role in the overall geometry of the printed layer.  
+When \rasterspacing approaches the coil diameter, coils merge and occlude more light.  
+If spacing exceeds the coil radius \coilR, gaps appear between lines, increasing transmission.
+
+% Although \vhstar are continuous inputs, the resulting structures fall into visually distinct morphological regimes.  
+% We classify these coiling modes by simulating and printing representative samples across the \vhstar space, then grouping them based on coil closure, regularity, and spacing.  
+% This classification yields discrete structural modes, consistent with prior work~\citep{brun_liquid_2015, yuk_new_2018}, including translating coils, alternating coils, and equidimensional patterns.  
+% In this work, we restrict our attention to the two most stable and light-modulating regimes: translating and alternating coils.  
+% These modes produce consistent, self-contained coil structures that are well-suited for grayscale modulation in VTP lithophanes.
+
+\subsubsection{Toolpath Generation}
+%To produce printable lithophanes from grayscale images, we developed an automatic toolpath generator that converts pixel intensity into spatially-varying coiling parameters for the two layers, which then get converted to \gcode files ready for printing and simulation.
+
+Each layer consists of evenly spaced raster lines. Because local transmission is directly tied to coiling morphology, we must ensure consistent coil size and density throughout the print. Abrupt transitions from starts, stops, or directional changes can result in irregular coiling diameters that degrade optical fidelity. To suppress these artifacts, we construct a single continuous toolpath that travels through every raster line of every layer while continuously extruding, which helps maintain steady-state extrusion dynamics that is important for VTP. In addition, we rotate raster orientation 90\degree between layers to promote optical uniformity and prevent directional bias in coil geometry.
+
+Once the the global raster scan path is generated, it is then subsampled at regular increments. At each point the corresponding \vstar and \hstar values are extracted from the parameter image to generate the appropriate \gcode commands (see \autoref{appx:vtp-gcode}). A complete mathematical specification of the rasterization procedure along with implementation details is provided in \autoref{appx:raster}.

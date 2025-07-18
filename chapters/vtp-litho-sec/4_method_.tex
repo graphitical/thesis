@@ -1,0 +1,16 @@
+\section{Method}\label{sec:methods}
+
+The design space of our two-layer foam lithophanes consists of the following parameters:
+\begin{itemize}
+    \item the line spacing $\rasterspacing_1$, $\rasterspacing_2$ between toolpaths on each layer. Since we consider only a simple back-and-forth rasterization of the image rectangle, the line spacing parameter is constant for each entire layer;
+    \item the VTP control parameters $\vstar_1, \hstar_1, \vstar_2, \hstar_2$ at each point on each layer.
+\end{itemize}
+Together, \vtpparams determine the overlap between neighboring coils and the porosity of the resulting structure. By co-tuning these parameters, we obtain fine control over the density and overlap of coiling patterns, and thus over the local light transmission of the final printed lithophane.
+
+This design space is too large to search by trial and error. We therefore developed a physical simulation and rendering pipeline that predicts the light transmission through a two-layer foam lithophane given $\vtpparams$ and tuned it on a small set of fabricated examples. We then used our calibrated physical simulation to search for the pair of $\rasterspacing_1, \rasterspacing_2$ values that allow for the largest possible variation in light transmission for different $\vhstar$ values. Finally, we fixed $\rasterspacing_1, \rasterspacing_2$ to their discovered optimal values, and used the simulation to populate a lookup table (LUT in Figure~\ref{fig:workflow}) from grayscale pixel values to VTP control parameters $\vhstar$ that should be used in that location on each of the two lithophane layers to achieve the desired amount of light transmission.
+
+The rest of this section describes each of these steps in detail. First, we descibe the toolpath generation process that takes VTP parameters $\vtpparams$ as input and outputs a \gcode file (Section~\ref{subsec:toolpath}). Then we describe our algorithms for simulating viscous thread printing from the \gcode file and rendering the simulation results, and how we bridged the sim-to-real gap by tuning the simulation parameters and render settings using a set of calibration prints and their photos taken with a fixed photography setup (Section~\ref{subsec:sim}). We end with a description of how we  searched for the \rasterspacing combination for two layers that provides the best range of transmission, and then populated the LUT (Section~\ref{subsec:optimization}).
+
+\input{chapters/vtp-litho-sec/4_method_toolpath}
+\input{chapters/vtp-litho-sec/4_method_sim}
+\input{chapters/vtp-litho-sec/4_method_search}

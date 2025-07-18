@@ -1,0 +1,24 @@
+\section{Related Work}\label{sec:relatedwork}
+
+In this work, we propose a design tool for VTP lithophanes. Next, we briefly introduce image-driven surface design that lithophanes are part of, and survey prior work in viscous thread printing and simulation related to our method.
+
+\paragraph{Image-driven Surface Design} 
+Lithophane design is driven by the goal of displaying some provided imagery and, specifically, achieves this goal via manipulating occlusion to change light transmission and reflection.
+
+Prior work that directly manipulates the surface geometry to change occlusion includes shadow art and self-shadows~\cite{mitra_shadow_2009,bermano_shadowpix_2012,peng_fabricating_2019}, height fields~\cite{snelgrove_parallax_2013},  surface microfacets~\cite{weyrich_fabricating_2009}, and irregular surface pit placement~\cite{alexa_images_2011, alexa_irregular_2012}. There are also techniques that achieve image display through an additional layer of optical effect, including caustics effects~\cite{schwartzburg_high-contrast_2014,papas_goal-based_2011}, lenticular lens surfaces~\cite{zeng_lenticular_2021}, reflective surface design~\cite{sakurai_fabricating_2018}, scratch-based reflection art~\cite{shen_scratch-based_2023}, and computational highlight holography~\cite{regg_computational_2010}.
+
+View-dependent approaches extend this concept by creating surfaces that display different images depending on viewing angle or lighting conditions.
+Examples include 3D printing to create reflectors~\cite{sakurai_fabricating_2018} and height-varying structures~\cite{perroni-scharf_constructing_2023}, 3D printing with magnetic~\cite{pereira_printing_2017} or goniochromatic~\cite{abu_rmaileh_meso-facets_2023} materials, and illusion knitting that reveals different patterns by occluding certain stitches from different viewpoints~\cite{zhu_computational_2024}.
+
+Reliefs represent another branch of this research, where the goal is also to encode images through controlled surface variations but displaying the image does not require being lit from the back. Examples include high relief synthesis from 3D scenes~\cite{arpa_high_2015} and 3D woven relief~\cite{wu_automatic_2020}.
+
+Our work also changes the surface geometry through the various viscous thread coiling patterns within each layer of printing, which allows for different transmission.
+
+\paragraph{Viscous Thread Printing}
+Prior works have studied spatially-graded VTP foams and mapped how \vhstar and the raster spacing \rasterspacing program mechanical response using a custom interpolative slicer~\cite{emery_foams_2024,miske_viscous_2025,nakura_interpolative_2024}.
+In this work, we leverage these insights and apply VTP's coil geometry to modulate transmitted light rather than stress and strain, enabling lithophanes with spatially programmable porosity.
+
+\paragraph{Simulation of Discrete Elastic Rods (DERs).} 
+Given the prevalence and importance of rod-like structures throughout science and engineering, extensive work addresses modeling and simulating elastic cables using techniques such as finite differences~\citep{gobat_time-domain_2006, koh_low-tension_1999, klapper_biological_1996} and finite elements~\citep{malahy_nonlinear_1985, mcnamara_nonlinear_1988, obrien_three-dimensional_1988, yang_finite_1993, goyal_non-linear_2008, lee_high-fidelity_2014}, where a key consideration is whether and how to model bending and torsion deformation and dynamics. 
+Typical geometric discretizations of cables include mass-spring networks~\citep{selle_mass_2008, rosenblum_simulating_1991, iben_artistic_2013}, Cosserat curves~\citep{pai_strands_2002, metaxas_corde_2007, umetani_position-based_2015}, piecewise helices~\citep{bertails_super-helices_2006} or clothoids~\citep{bertails-descoubes_super-clothoids_2012}, and Kirchhoff rods~\citep{bergou_discrete_2008, bergou_discrete_2010}. 
+We employed the Kirchhoff rod model because this approach was thoroughly validated by its authors, and has been applied to a variety of problems in both physics~\citep{brun_numerical_2012} and computational fabrication~\citep{perez_design_2015, panetta_x-shells_2019, pillwein_elastic_2020, jourdan_computational_2022, jourdan_simulation_2022, becker_c-shells_2023}.

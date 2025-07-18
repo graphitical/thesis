@@ -7,7 +7,7 @@
 \def\subsubsectionautorefname{Section}
 
 \usepackage{gensymb}
-\usepackage{graphicx}%
+\usepackage{wrapfig,graphicx}%
 \usepackage{tipa}
 \usepackage{amsmath,amssymb,amsfonts}%
 \usepackage{xcolor}
@@ -22,6 +22,17 @@
 \usepackage{xspace}
 \usepackage{todonotes}
 
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+
+\usepackage{algorithm}
+\usepackage{subcaption}
+\captionsetup{compatibility=false}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{makecell}
+
 \newcommand\thesisstmt{%
 Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability.
 }
@@ -32,8 +43,6 @@ Algorithmically embedding fabrication and material behavior into the design proc
 
 \begin{document}
 
-\todo{Replace title}
-
 \prelimpages
 \include{misc/prelim}
 
@@ -43,19 +52,21 @@ Algorithmically embedding fabrication and material behavior into the design proc
 \include{chapters/02-background}
 \include{chapters/03-slm}
 \include{chapters/04-fde}
-\include{chapters/05-vtp-model}
+\include{chapters/05-vtp-litho}
 
 \include{chapters/99-conclusion}
 
-\nocite{*}   % include everything in the thesis.bib file
+% \nocite{*}   % include everything in the thesis.bib file
 \bibliographystyle{plain}
 \bibliography{thesis}
 
 \appendix
 \raggedbottom\sloppy
-\include{chapters/A1-slm}
-\include{chapters/A2-fde}
-\include{chapters/A3-vtp-gcode}
+\include{appendices/A1-slm}
+\include{appendices/A2-fde}
+\include{appendices/A3-vtp-litho}
+\include{appendices/A4-vtp-gcode}
 
-\include{misc/vita}
+
+% \include{misc/vita}
 \end{document}

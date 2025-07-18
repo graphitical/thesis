@@ -1,0 +1,26 @@
+\section{Limitations and Future Work}\label{sec:futurework}
+
+This work proposes a novel workflow to design lithophanes fabricated with viscous thread printing, and there exist several interesting directions and limitations to overcome in future work.
+
+First, the stochastic nature of our process inherently limits the lithophanes we produce.
+It limits our ability to produce clear and sharp grayscale values compared to traditional lithophanes. This randomness restricts our capacity to reproduce crisp lines and rapid transitions, naturally blurring the image. To achieve clear contrast levels, larger separations in grayscale values are required. This is a fundamental limitation of the VTP process that can only be overcome with higher-resolution printing. Using smaller strands could enable finer grayscale segmentation. We are also currently constrained in the size of our lithophanes. On the smaller end, spatial resolution is limited by the strand size and the inherent randomness of the process. Employing smaller strands could improve image resolution, though this would increase print time and may necessitate augmented extrusion techniques for finer nozzles. On the larger end, we are restricted by the build volume of the 3D printer. Although large-format 3D printers exist, developing a method for compositing VTP sections would be a valuable direction, enabling quilt-like construction of larger lithophanes.
+
+Additionally, our current simulation method functions reliably only within a limited range of the VTP coiling regime, restricting the diversity of coiling behaviors and thus the light transmission characteristics of the printed lithophanes. By developing more advanced simulation models that incorporate higher-order viscosity effects, varying thread diameters, and thermal dynamics, we could expand the usable design space. These more sophisticated models would allow for greater clarity in the final lithophane images, though potentially at the cost of significantly increased computational effort.
+
+Furthermore, our simulations and fabrications are currently limited to flat surfaces. However, many practical applications, such as lampshades, require lithophanes to conform to curved surfaces. Future work could explore how deformation of flat lithophanes affects the displayed imagery and implement corrections during the toolpath generation stage to account for these effects.
+
+% VTP with different materials
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/litho/einstein_compare.png}
+    \caption[Lithophane comparison for different \rasterspacing stacks.]{Two lithophanes of the quantized Albert Einstein image from Figure~\ref{fig:teaser}. The \gcode file for the left is generated using a new LUT built through the same \vhstar sweep process for \rasterspacing pair (1.5 mm, 1.5 mm).}
+    %\Description{Two lithophanes of the quantized Albert Einstein image.}
+    \label{fig:einstein_compare}
+\end{figure}
+
+Another limitation is in our calibration, we picked the metric ``Dark Pixel Percentage'' for characterizing the transmission response. However, it does not necessarily correspond to human perception of transmission, nor does it capture the level of fidelity of the produced lithophane imagery relative to the input image. In Figure~\ref{fig:einstein_compare}, we did an experiment to compare the \rasterspacing pair that produced the maximum DPP (left), and the \rasterspacing pair that produced the maximum range in DPP (right, the pair found through the \rasterspacing pair sweep). This shows an interesting trade-off that humans might perceive differently. Thus, beyond building a mapping between photos and renders through a quantitative metric, it would also be interesting to explore building a perception mapping from print parameters to perceived transmission or available transmission range. The same parameter discovery methodology could be employed with enough data collected for this perception mapping and we could build a corresponding LUT.
+
+Lastly, there could be interesting applications when we embeed the lithophanes into larger bulks. The stochastic nature of VTP foams brings challenges in developing a mechanism that can decode the lithophane image but also provides opportunities to embed information in a different way into bulk VTP structures. By expanding the choices of light sources to consider invisible light, such as infrared light, we may be able to produce machine-readable tags in bulk foams to provide additional meta-data and security. 
+
+% Doing it with more than two layers (but is there diminishing returns?) Or maybe infrared light? 

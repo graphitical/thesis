@@ -1,0 +1,157 @@
+\section{Evaluation}\label{sec:results}
+
+In this section, we evaluate our pipeline with fabricated examples and analysis of their similarity with input images (Section~\ref{subsec:results_examples}). In addition, we also compare to standard lithophanes achieved via varying local thicknesses (Section~\ref{subsec:results_std_litho}) and conduct additional experiments to evaluate our parameter discovery process (Section~\ref{subsec:results_pick_LUT_values}).
+
+\subsection{Fabricated Examples}\label{subsec:results_examples}
+
+\autoref{fig:dark_eval} presents a quantitative analysis of the samples from~\autoref{fig:teaser}, using the same analysis technique, but with the mean-adjusted DPP values established in~\autoref{par:validation}. 
+The analysis confirms that after correcting for the prediction error (~\autoref{tab:DPP_values}), the fabricated lithophanes are an excellent structural match to the intended designs.
+
+Visually, the DPP difference maps show a noisy but unbiased pattern, and the corresponding histograms are centered around a mean near zero. 
+This indicates that the simple constant correction factors successfully account for the sim-to-real gap across a variety of images and quantization levels.
+While there are some discernable features these are mostly restricted to edges. 
+We attribute these to registration and alignment mismatch between the photograph and input image, and not indicative of any latent error in the model. 
+
+Furthermore, to quantify the perceptual similarity between the expected and measured DPP maps, we use the structural similarity index measure (SSIM)~\cite{Wang2004-jj}. 
+Unlike absolute-error metrics such as mean-squared error (MSE) or peak signal-to-noise ratio (PSNR), SSIM is designed to better approximate human perception by comparing the structural information, luminance, and contrast between two images.
+
+The SSIM is a scalar value between -1 and +1, where +1 indicates perfect similarity, 0 indicates no similarity, and -1 indicates perfect anticorrelation.
+For each of our samples we compare the the smoothed mean-adjusted expected DPP and the smoothed lithophane DPP.
+Each of our samples have values close approximately +0.7, indicating good similarity.
+We report these values in~\autoref{tab:SSIM}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{The structural similarity index measures (SSIMs) for DPP maps shown in~\autoref{fig:dark_eval}. A value of +1 indicates perfect correlation, 0 indicates no similarity, and -1 indicates perfect anti-correlation.}
+    \begin{tabular}{c c}
+    \toprule
+    Example & DPP SSIM \\
+    \midrule
+    Mona Lisa & 0.6916 \\
+    Sky and Water I & 0.6951 \\
+    Albert Einstein & 0.6743 \\
+    West Highland Terrier & 0.7487 \\
+    Cameraman & 0.7213 \\
+    SCF Logo & 0.6157 \\
+    \bottomrule
+    \end{tabular}
+    \label{tab:SSIM}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/litho/dark_evaluation_v3.pdf}
+    \caption[DPP analysis of expected and measured DPP for lithophanes.]{Quantitative analysis of the printed samples' dark percentages for each of the samples shown in~\autoref{fig:teaser}: (a) Mona Lisa, (b) M.C. Escher's \emph{Sky and Water I}, (c) Albert Einstein, (d) West Highland Terrier, (e) the cameraman, and (f) the SCF logo. Each subfigure contains three columns. Column 1: The input image and the lithophane photograph. Column 2: The mean-adjusted expected DPP and the lithophane measured DPP. Column 3: The DPP difference \((DPP(x,y)_{\text{diff}}=DPP(x,y)_{\text{exp}}-DPP(x,y)_{\text{meas}})\) and a histogram of the same data. A more positive difference value corresponds to the lithophane being lighter than expected, while a more negative value corresponds to a lithophane that is darker than expected.}
+    \label{fig:dark_eval}
+\end{figure}
+
+\subsection{Comparing with Standard Lithophanes}\label{subsec:results_std_litho}
+
+To understand the difference between VTP lithophanes and standard lithophanes, we used a web-based lithophane tool~\cite{Durbin2025-jg} to generate the geometry.
+The STL was sliced in PrusaSlicer using default PLA settings with a 0.4 mm nozzle.
+This lithophane was limited to three layers of 0.2 mm each, giving it a total thickness of 0.6 mm.
+Thicker prints appeared opaque under the available backlight, effectively collapsing the grayscale into a binary sillouhette.
+
+For each specimen we captured a RAW image with the lithophane in place and a second RAW iamge with the lithophane removed.
+Camera settings (ISO 100, $f/5.6$, shutter speed 1/30) were held constant.
+The RAW files were linearised with \texttt{rawpy}.
+The sensor's per-channel black level (512 AUD) was subtracted on a pixel-wise basis, yielding a calibrated radiance field $L(x,y)$.
+Two 200 mm \(\times\) 200 mm regions were extracted from every frame.
+The brighest portion of the lithophane (labeled "Light", $L_{\text{light}}$) and the darkest portion (labeled "Dark", $L_{\text{dark}}$).
+A third reference image was used to measure just the backlight ($L_{\text{white}}$).
+The percentage transmission for each patch was computed as 
+\[
+T = \frac{L_{\text{patch}}}{L_{\text{white}}}.
+\]
+
+The VTP lithophane transmits 44.8\% of the incident luminance in its brightest regions and 12.9\% in its darkest regions (\autoref{tab:transmittance}).
+Comparatively, the standard lithophane is much darker, admitting only 17.5\% and 0.9\% in the corresponding regions.
+This data confirms the qualitative impression in \autoref{fig:compare_std_litho}: the camera JPG of the standard lithophane overstates its apparent contrast, while the RAW file reveals that the part blocks most of the light.
+Because the VTP lithophane encodes tone via controlled porosity rather than material thickness, it achieves higher overall luminance for the same backlight.
+Consequently, a conventional lithophane would require a significantly brighter light source to reach visual partiy with the VTP sample.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/litho/terrier_comp.pdf}
+    \caption[Light transmittance comparison between VTP lithophanes and standard lithophanes.]{A comparison of VTP and standard lithophane transmittance when printed with the same PLA material. (a) A VTP lithophane terrier (JPG image) and (b) the RAW file used to calculate the transmittance. (c) A standard lithophane terrier and its RAW file (d). For each lithophane we capture two regions of interest (ROIs)---the darkest and lightest regions---and normalize it to the unobstructed light source to calculate the transmittance shown in~\autoref{tab:transmittance}.}
+    %\Description{The Terrier image printed with standard lithophane generation.}
+    \label{fig:compare_std_litho}
+\end{figure}
+
+
+\begin{table}[ht]
+    \centering
+    \caption{The measured transmittance of the two lithophanes from~\autoref{fig:compare_std_litho}.}
+    \label{tab:transmittance}
+    \begin{tabular}{ccc}
+    \toprule
+    Lithophane & Dark ROI Transmittance & Light ROI Transmittance\\
+    \midrule
+    Ours & 12.9\% & 44.8\% \\
+    Standard & 0.9\% & 17.5\% \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+
+% \subsection{Evaluating the Effect of Parameter Discovery}\label{subsec:results_param_discovery}
+
+% \todo{Add the terrier 0 quantization level}
+
+\subsection{Additional Sim-to-Real Validation}\label{subsec:results_pick_LUT_values}
+
+In Section~\ref{subsec:optimization}, we discussed how we tried building a mapping from \vtpparams to transmission response using the simulation-rendering pipeline. This mapping may not be bijective because there could be several \vtpparams for two layers mapping to roughly the same grayscale value. To validate that picking one of these sets of parameters would suffice for our purpose of constructing the look-up table (LUT) for mapping from grayscale to print parameters, we did a sampling test from the \vhstar sweep experiments. We picked five sets of parameters that map to the darkest values, five mapped to the middle values, and five mapped to the lightest values, and printed a sample using these parameters to inspect. As shown in Figure~\ref{fig:5sample}, each row represents the lightest, darkest, and the middle grayscale values respectively, and visual differences within each row are negligible.
+
+\begin{figure*}[ht]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/regional_sampling_ratio.png}
+        \caption[]{We picked five samples each for the darkest, middle, and lightest values based on DPP values.}
+        %\Description{Regional sampling scheme.}
+        \label{fig:sampling_scheme}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/sampling_test.jpg}
+        %\Description{}
+        \caption[]{A 3x5 sheet sample printed with the sampled parameter sets from the \vhstar sweep.}
+        \label{fig:printed_5sample}
+    \end{subfigure}
+    \vspace{-10pt}
+    \caption[Validation of VTP lithophane parameter bounds.]{We further validated that selecting any of the parameter sets that map to roughly the desired grayscale value is sufficient given that this mapping is not bijective.}
+    %\Description{Regional sampling validation.}
+    \label{fig:5sample}
+\end{figure*}
+
+% \begin{figure*}[ht]
+%     \centering
+%     \begin{subfigure}[t]{0.55\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{figures/litho/regional_lightest_combinations_ratio_5.png}
+%         \caption{Lightest combinations}
+%         %\Description{Lightest combinations}
+%         \label{fig:lightest}
+%     \end{subfigure}
+%     \\
+%     \begin{subfigure}[t]{0.55\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{figures/litho/regional_middle_combinations_ratio_5.png}
+%         \caption{Middle combinations}
+%         %\Description{Middle combinations}
+%         \label{fig:middle}
+%     \end{subfigure}
+%     \\
+%     \begin{subfigure}[t]{0.55\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{figures/litho/regional_darkest_combinations_ratio_5.png}
+%         \caption{Darkest combinations}
+%         %\Description{Darkest combinations}
+%         \label{fig:darkest}
+%     \end{subfigure}
+%     \vspace{-10pt}
+%     \caption{}
+%     %\Description{Simulation validation results.}
+%     \label{fig:sample_validation}
+% \end{figure*}

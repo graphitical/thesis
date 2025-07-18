@@ -298,35 +298,3 @@ Future efforts will address material fatigue, creep, and statistical variation a
 This work significantly expands the design space for mechanical metamaterials, enabling geometrically intuitive, on-demand, dynamic adjustments of mechanical properties without structural alterations or costly computational methods. 
 The continuous reprogrammability and arbitrary construction of zero modes unlocked by my SLM-based framework offer unprecedented control over material behavior. 
 This paves the way for practical applications demanding adaptive mechanical responses, from next-generation soft robotics and underwater acoustics to advanced wearable technologies, fundamentally shifting how we design and utilize materials with tailored mechanical properties.
-
-% \section{Experimental Section}
-% \subsection{Fabrication} 
-% All SLM samples were fabricated using a Carbon 3D M1 printer with UMA-90 material using standard print settings.
-% The SLMs were printed in plane with the print bed and with a Carbon 3D film release coating applied to the print bed. 
-% Post-processing followed the manufacturer's recommendations.
-
-% \subsection{Simulation} 
-% Computational homogenization was performed using ANSYS Material Designer.
-% Representative volume elements (RVEs) were created in CAD software and simulated with periodic boundary conditions in 3D to extract the full \(6 \times 6\) 3D elasticity matrix.
-% This matrix was then reduced to the \(3 \times 3\) elasticity matrix for 2D plane stress materials. 
-% In this work, all analysis of simulated data was done on the reduced 2D matrix. 
-
-% RVEs for 2*22 and 442 materials were generated to simulate data for \(\theta \in [0\degree, 180\degree)\) in 5\degree{} steps, using symmetry to minimize the required number of simulations.
-% 632 models were simulated with only \(\theta=0\degree\) and 90\degree{} due to ANSYS Material Designer's limitations of (1) rectilinear periodic boundary conditions and (2) the entire simulated body needing to be one continuous object.
-
-% \subsection{Test and Characterization} 
-% A \(2 \times 10\) square-lattice array was fabricated to validate and characterize the 2*22 and 442 materials. 
-% The design incorporates snap-fit connectors and a rotational dovetail, facilitating reconfigurable and easy assembly. 
-% This modular construction allows for the easy replacement of parts because the SLMs are not rigidly connected, instead relying on friction and other forces to maintain contact. 
-% A ratcheting scheme aligns and secures the SLMs during testing.
-% See SI \S 4 and Figures S3 and S4 for more details.
-
-% The array was tested on a universal testing machine (UTM) (Instron 5965) in a quasi-static manner.
-% For each rotation angle five tests were performed; I report the median value, with error bars spanning the interquartile range (25th-75th percentiles).
-% Two symmetry patterns (2*22 and 442) were tested, in two different loading conditions (tensile and shear), with approximately five tests per \(\theta\) value for \(\theta \in {0, 22.5^\circ, 45^\circ, 67.6^\circ, 90^\circ, 112.5^\circ, 135^\circ}\).
-% Measured data could not be captured for \(\theta=157.5\degree\) due to the dovetail mechanisms construction and data at \(\theta=180\degree\) is identical to 0\degree{} by construction, thus this data is not included in the measured data.
-
-% The force vs. displacement curves and videos of the array deforming array were recorded for testing at various \(\theta\) configurations.
-% The global force was used for modulus characterization (\(E_1,E_2,G_{12}\)), while the middle third of the optical trackers were used to capture deformation behavior and characterize strain coupling ratios (\(\nu_{12},\nu_{21},\eta_{121},\eta_{122}\)).
-% The middle third of the trackers were used to avoid clamped boundary effects at the top and bottom end of the array.
-

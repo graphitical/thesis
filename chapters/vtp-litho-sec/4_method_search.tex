@@ -1,0 +1,79 @@
+\subsection{Print Parameter Discovery}\label{subsec:optimization}
+
+We now describe how we build the look-up table (LUT) with the toolpath generator and the calibrated simulation-rendering pipeline. Our goal is to search within the parameter space of \vtpparams for $N$ layers of coiling to find a set of \vtpparams that correspond to transmission values that are most different from each other to be used as colors in the print parameter space.
+
+Because \vtpparams are ranged continuous parameters (\vstar $\in [0.25, 0.5]$, \hstar $\in [5.0, 10.0]$, \rasterspacing $\in [1.5, 4.5]$), even for only two layers ($N=2$), the number of combinations can be large depending on how we sample the ranges. The large number of combinations of \vtpparams could also map to very similar transmission values, and thus the mapping is not a bijective one. Thus, we determined a compuational discovery of the parameter space was necessary as opposed to an empirical approach.
+
+Although the search space seems vast, we can leverage domain knowledge about the problem. First, \rasterspacing is fixed per layer because it is not possible to vary the spacing within a single layer and maintain constant number of raster scans within our toolpathing scheme. Second, given that the \rasterspacing creates spacing between coils as it increases, it can be seen as a parameter that is more directly related to transmission differences. Therefore, we model this parameter search as a bilevel optimization problem.  
+The outer loop searches over candidate raster spacings \(\rasterspacing^{(k)}\), while the inner loop selects the \vhstar values to maximize differences of their corresponding transmission.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/litho/layout.png}
+    %\Description{}
+    \caption{The arrangement of simulation results to produce all combinations of \vhstar for two layers.}
+    \label{fig:layout}
+\end{figure*}
+
+\paragraph{\rasterspacing pair sweep} We begin with finding the pair of \rasterspacing values for two layers that provide the best range of transmission variation. Our strategy is to sample 10 values from the \rasterspacing range $[1.5, 4.5]$ and for each \rasterspacing, simulate 9 single-layer prints with 9 \vhstar combinations by sampling 3 values each from \vstar range and \hstar range. Then we organize the simulated geometries in a 9x9 grid in two configurations, and overlay the two grids, before rendering the composed two-layer grids (see Figure~\ref{fig:layout}). This gives us an approximation of the range of transmission a given \rasterspacing pair provides. By analyzing the variance of the grayscale values of the rendered images, we have found that the combination of (1.5 mm, 4.5 mm) gives the maximum variance in average grayscale.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/litho/compare_composite.png}
+    %\Description{}
+    \caption[Full 2-layer vs. composition histograms]{We compare the grayscale histograms of two rendered images. The left is the render of a two-layer simulation result, and the right is for a composite of two single-layer simulation results. They are highly similar in grayscale histograms and also DPP values.}
+    \label{fig:compare_composite}
+\end{figure*}
+
+Although compositing single-layer simulation results and then rendering is fundamentally different from rendering two-layer simulations, we chose this approach because (1) we have verified that compositing two layers and then rendering does not cause a significant difference in grayscale or DPP (see Figure~\ref{fig:compare_composite}); (2) this reduces the number of simulations we need to run significantly. Furthermore, simulating a single-layer is also less costly than two-layer (27 single-layer simulations and 55 renderings for 55 \rasterspacing pairs, compared to 243 two-layer simulations and 243 renderings). 
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/litho/most_different_combinations_ratio_5.png}
+    \vspace{-10pt}
+    %\Description{Five most different \vhstar combinations and their corresponding rendered images and predicted DPP values.}
+    \caption{Five most different \vhstar combinations and their corresponding rendered images and predicted DPP values.}
+    \label{fig:combo5}
+\end{figure*}
+
+\paragraph{\vhstar sweep} After finding the optimal \rasterspacing pair for two layers, we fix them and vary \vhstar for two layers. In this case, we sample 6 values each for \vstar and \hstar and run 72 single-layer simulations. Then we compose the 36 layer one simulations with the 36 layer two simulations and render 1,296 images, before finally analyzing the rendered images to find the \vhstar combinations that correspond to most different transmissions (as represented by DPP). The resulting \vhstar pairs become the LUT used in our design workflow. Figure~\ref{fig:combo5} shows the five most different \vhstar combinations based on DPP.
+
+\paragraph{Calibrating DPP for the LUT} 
+\label{par:validation}
+To validate that the computationally discovered VTP parameters can actually act as the ``print-parameter-space colors'', we printed a 200 mm \(\times\) 40 mm array of five swatches, each using one of the five most distinct \vhstar combinations shown in \autoref{fig:combo5}. We expect to see that the printed swatches have DPP values that the print parameters are supposed to correspond to, as listed in \autoref{fig:combo5}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/litho/recalibration_v3.pdf}
+    \caption[Validation check for rendered DPP values.]{We compare the predicted and actual DPP for swatches printed with parameters that are intended to map to five grayscale values between white (0) and black (255). The mean of each histogram is consistently lower than the predicted DPP value, which shows the simulation-rendering pipeline consistently predicted darker values than reality. The variance in the DPP Map reveals the variation inherent to the stochastic VTP process. Thus, we use the discrepancies between the predicted DPP and the actual mean of the DPP Map to correct for the inherent variation in the process before evaluating the fabricated results against the input images.}
+    % \todo{fix mean render in image, add a Lithophane noise term}
+    \label{fig:recalibration}
+\end{figure}
+
+\autoref{fig:recalibration} shows the result of this analysis. In each of the subfigures, from left to right, it shows the resulting lithophane and the photo's DPP value, the lithophane DPP map which is computed by sliding the DPP metric over the lithophane image with window size 33 (approximately 5 mm in physical space)---a radius large enough to average over several coils while preserving edge fidelity, and the histogram of the DPP Map. 
+% The second column shows the expected DPP as predicted by~\autoref{fig:combo5}, while below that is the measured DPP from the printed lithophane photo.
+% % \todo{Have we made it clear that the DPP from that figure correspond to grayscale values?}
+% VTP lithophanes have a noisy texture, so we applied a Gaussian blur filter (\(\sigma=33\,, \text{px}\approx2.5\;\text{mm}\) for a 270\(\times\)270 image) to the measurement of the printed sample---a radius large enough to average over several coils while preserving edge fidelity. 
+% The final column shows a direct comparison between the smoothed DPP maps: the difference of the two \((DPP_{\text{diff}}=DPP_{\text{expected}} - DPP_{\text{litho}})\) on the top, and the same data presented as a histogram on the bottom. Positive values indicate the printed lithophane is lighter than expected, while negative values indicate it is darker.
+
+In all cases, the histogram shows roughly a Gaussian distribution, and the printed structure is consistently lighter than expected, with mean differences between 1\% to 13\%.
+This difference is mostly consistent with the errors shown in the DPP error heatmap (\autoref{fig:heatmap}) for the two-layer calibration samples of three different \rasterspacing, so we treat these discrepancies as a result of our simulation model's limitation in not capturing some inherent properties about the VTP process. As such, we use these mean differences to correct for the higher DPP values predicted from the parameter discovery step (\autoref{tab:DPP_values}).
+
+% \todo{The histogram shows us both the error and the noise of the VTP process because it input image is constant and so the distribution is a constant offset from waht the actual DPP distribution is.}
+
+\begin{table}[ht]
+    \centering
+    \caption{We printed additional swatches according to the LUT we built using parameter discovery and analyzed the resulting discrepancies between the DPP values of a local sliding window of size 33 to find the correction term for the five predicted DPP values in~\autoref{fig:combo5}.}
+    \begin{tabular}{c c c c}
+    \toprule
+    \makecell{Swatch Grayscale\\Value} & \makecell{Predicted DPP\\from Render} & \makecell{Mean of\\Measured DPP Map} & Difference\\
+    \midrule
+    255 & 0.663 & 0.576 & 0.087 \\
+    191 & 0.728 & 0.609 & 0.119 \\
+    128 & 0.793 & 0.666 & 0.127 \\
+     64 & 0.858 & 0.759 & 0.099 \\
+      0 & 0.923 & 0.909 & 0.014 \\
+    \bottomrule
+    \end{tabular}
+    \label{tab:DPP_values}
+\end{table}

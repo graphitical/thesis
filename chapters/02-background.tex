@@ -25,7 +25,7 @@ While these strategies produced seminal proofs of concept --- including mechanic
 
 Inverse homogenization (IH), a density-based topology-optimization (TO) technique, has since emerged as a powerful computational framework for discovering extremal microstructures and discussed in more detail in~\autoref{sec:bgnd-ih}.  
 IH can directly match a prescribed tensor \( C \) or optimize scalar proxies such as Poisson’s ratio or bulk-to-shear ratios, while optionally enforcing symmetry classes (isotropic, orthotropic, chiral, etc.)~\cite{Sigmund1994-qf,Andreassen2014-tc}.  
-Nevertheless, density-based methods suffer from gray-scale artifacts, checkerboard instabilities, and tenuous connections, necessitating filters, penalization, and constraints to recover binary, manufacturable lattices~\cite{Andreassen2014-tc,Bendsoe2013-fo,Hammond2021-ir}.  
+Nevertheless, density-based methods suffer from gray-scale artifacts, checkerboard instabilities, and tenuous connections, necessitating filters, penalization, and constraints to recover binary, manufacturable lattices~\cite{Andreassen2014-tc,Hammond2021-ir, Bendsoe2002-im}.  
 These challenges motivate a broader trend toward algorithmically integrating fabrication constraints into the design loop from the outset, thereby producing structures that are not only extremal in theory but also robust in practice.  
 
 Recent work has pushed beyond static architectures to realize switchable lattices that toggle between predefined zero-mode sets, hinting at reprogrammable or adaptive functionality~\cite{Hu2023-md}.  
@@ -38,7 +38,7 @@ Addressing this gap remains critical for translating extremal mechanical metamat
 
 \subsection{Rheology and Material Prerequisites}
 Viscous Thread Printing (VTP) exploits the viscous-thread instability (VTI)—the coiling seen when honey drizzles onto toast—where a falling filament spontaneously loops instead of depositing linearly.  
-Extensive work has characterized VTI via experiments, theory, and simulation~\cite{Yuk2018-br, Ribe2006-vz, Ribe2022-dq, Brun2012-ii, Brun2015-qm, Morris2008-nk, Maleki2004-hx, Bergou2010-wy}, yet almost all studies treat one-dimensional coils in low-surface-tension fluids that interpenetrate.  
+Extensive work has characterized VTI via experiments, theory, and simulation~\cite{Yuk2018-br, Ribe2006-vz, Ribe2022-dq, Brun2012-ii, Brun2015-qm, Morris2008-nk, Maleki2004-hx, Bergou2010-fj}, yet almost all studies treat one-dimensional coils in low-surface-tension fluids that interpenetrate.  
 Such assumptions exclude thermally driven polymer melts extruded during 3D printing, where successive coils sit on, rather than merge with, previous layers.  
 VTP overcomes this limitation by extruding semi-viscous or molten polymer filaments whose paths are continuously perturbed by already-deposited strands, generating fully three-dimensional, open-cell architectures from any standard material that avoids self-penetration~\cite{Lipton2010-nd, Yuk2018-br, Emery2021-xm, Lipton2016-cr, Emery2024-bb}.  
 Unlike other printed foams that depend on bespoke chemistries or post-processing~\cite{Nofar2022-eq, Bharath2020-cn, Visser2019-kj, Muth2017-jp}, VTP produces entangled structures rapidly through a single continuous strand whose stochastic morphology emerges from self-interaction.  
@@ -85,7 +85,7 @@ The typical formulation minimizes an objective
 \end{align}
 where $\mathbf{x}$ is the spatial coordinate, $\rho$ is the material density field, $C(\rho)$ the homogenized matrix, $f$ is some scalar function on $C(\rho)$, e.g., deviations from a target tensor $C^\text{target}$ or scalar properties such as Poisson's ratio $\nu$, and $g_i$ represent some number of additional constraints $0\leq i < N$ such as an explicit isotropy constraint or minimum bulk modulus~\cite{Sigmund1994-qf, Andreassen2014-en, Bendsoe1988-hx}.
 Key challenges include avoiding gray regions and checkerboard patterns, typically mitigated via density penalization, filtering, and projection schemes~\cite{Andreassen2014-tc, Wang2011-gy}.  
-High phase contrast designs approach theoretical bounds but exacerbate manufacturability issues---thin walls and disconnected features—necessitating further regularization~\cite{Hammond2021-ir, Bendsoe2013-fo}.
+High phase contrast designs approach theoretical bounds but exacerbate manufacturability issues---thin walls and disconnected features—necessitating further regularization~\cite{Hammond2021-ir, Bendsoe2002-im}.
 
 To create extremal materials, researchers often optimize scalar proxies---such as Poisson’s ratio or the bulk-to-shear modulus ratio---while imposing additional constraints to guide the microstructure toward the boundaries of feasible extremal behavior~\cite{Andreassen2014-tc, Chen2018-hc}.  
 However, since extremal materials arise directly from the eigenstructure of the elasticity tensor $C$, it is conceptually more natural to design by targeting its eigenvalues and eigenvectors rather than derived scalar summaries.  
@@ -94,7 +94,19 @@ One notable example~\cite{Cai2022-gm} formulates objectives based on eigenvalues
 In contrast, by directly optimizing over a suitably transformed tensor (e.g., the compliance tensor $S=C^{-1}$), one can encode material symmetries and stiffness bounds intrinsically within the objective, reducing dependence on ad hoc constraints.  
 Although the full tensor optimization involves higher dimensionality---six independent components in 2D and twenty-one in 3D---this approach often converges more rapidly and yields robust, manufacturable microstructures without the gray-area and connectivity issues common to proxy-based methods and remains relatively unexplored compared to methods using intrinsic material properties.
 
+\section{Image-driven Surface Design} 
+Lithophane design is driven by the goal of displaying some provided imagery and, specifically, achieves this goal via manipulating occlusion to change light transmission and reflection.
 
-%-----------------------------------------------------------------------
-\section{Discrete Elastic Rods and Threads}
-\todo{Need this section}
+Prior work that directly manipulates the surface geometry to change occlusion includes shadow art and self-shadows~\cite{Mitra2009-vy,Bermano2012-bf,Peng2019-xc}, height fields~\cite{Snelgrove2013-ju}, surface microfacets~\cite{Weyrich2009-gc}, and irregular surface pit placement~\cite{Alexa2011-lv, Alexa2012-vv}. 
+There are also techniques that achieve image display through an additional layer of optical effect, including caustics effects~\cite{Schwartzburg2014-rj,Papas2011-lp}, lenticular lens surfaces~\cite{Zeng2021-ta}, reflective surface design~\cite{Sakurai2018-bm}, scratch-based reflection art~\cite{Shen2023-qs}, and computational highlight holography~\cite{Regg2010-vy}.
+
+View-dependent approaches extend this concept by creating surfaces that display different images depending on viewing angle or lighting conditions.
+Examples include 3D printing to create reflectors~\cite{Sakurai2018-bm} and height-varying structures~\cite{Perroni-Scharf2023-oj}, 3D printing with magnetic~\cite{Pereira2017-xg} or goniochromatic~\cite{Abu-Rmaileh2023-ej} materials, and illusion knitting that reveals different patterns by occluding certain stitches from different viewpoints~\cite{Zhu2024-qb}.
+
+Reliefs represent another branch of this research, where the goal is also to encode images through controlled surface variations but displaying the image does not require being lit from the back. 
+Examples include high relief synthesis from 3D scenes~\cite{Arpa2015-wy} and 3D woven relief~\cite{Wu2020-ly}.
+
+\section{Simulation of Discrete Elastic Rods (DERs).} 
+Given the prevalence and importance of rod-like structures throughout science and engineering, extensive work addresses modeling and simulating elastic cables using techniques such as finite differences~\cite{Gobat2006-sf, Koh1999-eq, Klapper1996-zc} and finite elements~\cite{Malahy1985-qf,McNamara1988-gp,O-Brien1988-xu, Yang1993-aq, Goyal2008-cl, Lee2014-db}, where a key consideration is whether and how to model bending and torsion deformation and dynamics. 
+Typical geometric discretizations of cables include mass-spring networks~\cite{Selle2008-ev, Rosenblum1991-fl, Iben2013-tb}, Cosserat curves~\cite{Pai2002-yz, Umetani2014-ky}, piecewise helices~\cite{Bertails2006-va} or clothoids~\cite{Bertails-Descoubes2012-ss}, and Kirchhoff rods~\cite{Bergou2008-id, Bergou2010-fj}. 
+We employed the Kirchhoff rod model because this approach was thoroughly validated by its authors, and has been applied to a variety of problems in both physics~\cite{Brun2012-ii} and computational fabrication~\cite{Perez2015-hr, Panetta2019-mz, Pillwein2020-zv, Jourdan2022-ex, Jourdan2022-xo, Becker2023-zt}.

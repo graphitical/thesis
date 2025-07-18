@@ -1,0 +1,120 @@
+\subsection{VTP Simulation, Rendering, and Calibration}\label{subsec:sim}
+
+Exploring the design space of \vtpparams parameters by printing physical samples is slow and expensive; a natural idea for accelerating the search is to perform it in silico. However, a useful simulator must overcome several challenges:
+\begin{itemize}
+    \item \textbf{performance}: previous work has demonstrated that the discrete elastic rod (DER) formulation with time‐parallel transport~\cite{Bergou2008-id,Bergou2010-fj, Jawed2018-pv} can successfully model the viscous thread instability that underlies VTP. However, previous applications have involved only a few, moderate-length viscous threads. Scaling up DER simulation to an entire layer of overlapping coils becomes excruciatingly expensive, due to the large number of rod segments involved in the simulation and large number of self-contacts. Our initial experiments with using DER to simulate the VTP process took hours to complete---longer than a physical print!
+    \item \textbf{sim-to-real gap}: the DER viscous thread model can simulate only a simplification of the mechanics and rheology of the VTI. Calibration of the simulation parameters against printed samples is required for the simulation to provide useful predictions.
+\end{itemize}
+In this section, we describe how we simulate the VTP process, render the simulation results, and calibrate the simulator and renderer parameters in order to overcome these challenges.
+
+\subsubsection{Simulation Details} 
+
+% need to paint a different picture, saying that simulation without speedups is slower than printing even and we need to search the space which makes this impossible
+A single filament is discretized into vertices \(x_i\) and associated material frames \((d_{i1},d_{i2},d_{i3})\), with twist angles \(\theta_i\).
+Nozzle trajectories are ingested directly from \gcode, assuming perfect motion and extrusion.
+We discretize each filament into segments of rest length $\ell_k = 0.2\;\text{mm}$ and integrate dynamics using a leapfrog scheme with time step $\Delta t = 1\times10^{-4}\;\text{s}$, which is sufficient to resolve the highest‐frequency modes under strong damping. The implementation details are described in~\autoref{appx:sim_details}.
+
+\paragraph{Viscous Damping}
+To capture viscous dissipation without resorting to a full fluid model, we incorporate linear damping forces at both translational and rotational degrees of freedom. 
+Specifically, we apply vertex-based drag forces
+\begin{equation*}
+\mat{F}_{k} = -\eta_1 \ell_k \dot{\mat{x}}^k
+\end{equation*}
+and torsional damping on edges via
+\begin{equation*}
+\mat{M}_{d^k} = -\eta_2 A^k \dot{\theta}^k,
+\end{equation*}
+where \(\dot{\mat{x}}\) and \(\dot{\theta}^k\) are the vertex and angular velocities, \(\ell^k\) denotes the average rest edge length of the two edges adjacent to vertex $k$, \(A^k\) denotes the edge cross-sectional area, and \(\eta_1\;\text{and}\; \eta_2\) are the damping coefficients. 
+This viscous formulation integrates cleanly into the explicit scheme and was sufficient to reproduce the rich range of coiling behaviors observed experimentally.
+The elastic and damping coefficients used in simulation are summarized in~\autoref{tab:sim_coeffs}.
+
+\paragraph{Freezing Mechanism and Computational Efficiency}
+As printing progresses, the number of rod segments and coil-coil and coil-floor contacts grow, as does the cost of simulating each time step. To dramatically reduce computational cost, we exploit the following insight: during VTP printing, the viscous thread rapidly cools and hardens after extrusion. Coils away from the print nozzle are essentially rigid. 
+
+This insight motivates the following rule: upon self‐contact, contacting vertices and edges are marked \emph{frozen}, removing them from subsequent force and kinematic updates. All edges ``older'' than the contacting edge are also frozen since they are bounded by frozen edges and cannot move appreciably. As the thread accumulates contacts, the number of active degrees of freedom stabilizes, leading to a constant-time dynamics update per new extruded vertex. This freezing mechanism, combined with AABB tree collision detection, allows us to perform simulations orders of magnitude faster than without the rule, and 2x-5x faster than real-world printing.
+
+\subsubsection{Rendering and Calibration}\label{subsubsec:render_calib}
+
+Since our goal is to build a simulation-rendering pipeline that can predict the light transmission of a two-layer VTP print, we calibrate our simulation to maximize the grayscale similarity between the rendered images of the simulation results and photos of the corresponding physical prints. 
+
+\begin{wrapfigure}{l}{75pt}
+    \captionsetup{margin=0cm}
+    \vspace{-15pt}
+    \centering
+    \includegraphics[width=80pt]{figures/litho/photography_setup.png}
+    \vspace{-30pt}
+\end{wrapfigure}We perform this calibration by printing VTP samples with parameter ranges \vstar $\in [0.25, 0.5]$ and \hstar $\in [5.0, 10.0]$, for three specific \rasterspacing values (1.5, 3.0, and 4.5 mm); \autoref{fig:coiling} shows two sheets of printed samples. The samples were photographed from the top using a fixed camera setup against a surface back light (see inset figure).
+
+We replicated the physical photography setup in Blender~\cite{Blender-Foundation2025-hu, Liu2018-og}. We thicken the thread centerline produced by the physical simulation into a cylindrical tube, and manually identified a suitable material and color for this tube, for the emissive strength and color of the back light, and for the camera parameters by referencing our photographs. %The result after calibrating the rendering settings is shown in Figure~\ref{fig:render_calibration}. 
+
+% \begin{figure*}[ht]
+%     \centering
+%     \begin{subfigure}[t]{0.4\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{fig/250630_005.JPG}
+%         \caption{Two-layer coiling print with \rasterspacing = 3.0 mm.}
+%         \Description{\rasterspacing = 3 mm}
+%         \label{fig:calib_photo}
+%     \end{subfigure}
+%     \begin{subfigure}[t]{0.4\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{fig/250630_005_rods_plastic_render.png}
+%         \caption{Rendering of the simulation output from the same \gcode file.}
+%         \Description{Rendered image.}
+%         \label{fig:calib_render}
+%     \end{subfigure}
+%     \vspace{-10pt}
+%     \caption{Left: printed sample showing the coiling patterns with \vhstar varying within ranges of \vstar $\in [0.25, 0.5]$, \hstar $\in [5.0, 10.0]$. Here three values each were sampled for \vstar and \hstar. \vstar increases at equal increments from left to right, and \hstar increases at equal increments from bottom to top. Right: rendered image of the simulation result of the \gcode used to print the left sample.
+%     \todo{WE NEED TO MERGE WITH 6. Looks bad alone}}
+%     \Description{Renderer calibration.}
+%     \label{fig:render_calibration}
+% \end{figure*}
+
+\begin{figure*}[ht]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=0.5\textwidth]{figures/litho/render_calibration.png}
+        \caption[]{Left: photo of a printed sample (60 cm $\times$ 60 cm) showing the coiling patterns with \vhstar uniformly sampled within ranges of \vstar $\in [0.25, 0.5]$, \hstar $\in [5.0, 10.0]$ (three values in each parameter). Right: rendered image of the simulation result using the \gcode that printed the left sample.}
+        % \Description{Rendering setting calibration.}
+        \label{fig:render_calibration}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/compare_grayscale_black_white_ratio_percentage.png}
+        \vspace{-20pt}
+        \caption[]{Heatmap of percentage errors of DPP predicted by our simulation-rendering pipeline relative to the physical photos across the three print samples that we calibrated the simulator against. The average absolute percentage error across the \vtpparams combinations is 6.22\%.}
+        % \Description{Heatmap of percentage errors across the three print samples that we calibrated the simulator against. }
+        \label{fig:heatmap}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/dL1.5_54_compare.png}
+        \caption[]{The minimum DPP absolute percentage error from the heatmap.}
+        % \Description{The minimum DPP absolute percentage error.}
+        \label{fig:min_error}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/litho/dL4.5_45_compare.png}
+        \caption[]{The maximum DPP absolute percentage error from the heatmap.}
+        % \Description{The maximum DPP absolute percentage error.}
+        \label{fig:max_error}
+    \end{subfigure}
+    \vspace{-5pt}
+    \caption[Calibration of the rendering pipeline.]{We calibrated the rendering settings first (a) and then the simulator parameters (b-d). (a) After calibrating rendering settings, the render has similar visual quality but the coiling morphologies are still quite different. (b) The heatmap of the overall percentage errors of DPP across three calibration prints of different \rasterspacing. (c-d) Two comparisons between physical photos and rendered images (after converting to grayscale), representing the min and max percentage errors in DPP heatmap. The vertical dashed lines represent the light and dark pixel threshold values (80 and 160, respectively). }
+    % \Description{Simulation calibration results.}
+    \label{fig:sim_calibration}
+\end{figure*}
+Notice that although the rendering and photograph are qualitatively similar, there is still a significant sim-to-real gap between the coiling pattern predicted by the simulation and the real printed pattern. We calibrate the simulator by tuning material and damping parameters to reproduce observed coiling morphologies (coil diameter, frequency, spatial density) in the simulation. Because we focus on characterizing the transmission response instead of accurately matching the coiling geometries, the metric we used to compare our simulation-render results with actual photos is ``Dark Pixel Percentage'': we convert the photos and renders to grayscale, and compute histograms of the grayscale values (0-255). For each histogram, we normalize it and threshold it with a dark pixel threshold (160) and a light pixel threshold (80) to get quantities representing the number of dark pixels $N_{dark}$ and the number of light pixels $N_{light}$. So the Dark Pixel Percentage (DPP for short) is defined as $$DPP = \frac{N_{dark}}{N_{dark} + N_{light}}.$$ We treat DPP as a proxy for the transmission response of the printed lithophanes: higher values mean darker grayscale colors in the resulting lithophane image.
+
+Since one set of simulation parameters could not account for diverse coiling behaviors, we apply a \vhstar-dependent correction (see Appendix~\ref{subsec:sim_params}). As shown in~\autoref{fig:heatmap}, the average DPP absolute percentage error after calibration is around 6.22\% and the error increases as we increase \rasterspacing. This is due to a limitation in our simulation model where the simulated coils cannot replicate the curvature of the viscous threads in actual printing (as seen in~\autoref{fig:max_error}), thereby increasing the amount of filament that is visible, which leads to higher DPP values. As \rasterspacing becomes larger, the printed structures become more porous, causing this discrepancy to be more obvious and therefore the DPP errors to increase.
+
+
+%%%%% THIS IS MORE SIMULATION
+% To apply this model at scale, we simulate representative toolpaths across the range of printable \vhstar values and extract coil-scale geometry metrics such as radius, frequency, and packing density.  
+% Each configuration is rendered with consistent lighting and projected into grayscale, producing a mapping from local coiling morphology to effective transmission.  
+% This mapping is stored as a lookup table and used to convert the grayscale values of an input image into coiling parameters that will reproduce the intended optical tone after printing.  
+% By inverting this mapping, we are able to generate corrected toolpaths that preserve the tonal appearance of the source image under uniform backlighting.
+% This parameterization forms the foundation for both our simulator and toolpath generator, and is essential for homogenizing transmission in grayscale regions.  
