@@ -12,7 +12,7 @@
 
 \section{Introduction}
 
-Here  show an expressive and reprogrammable method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant straight-line mechanisms (SLMs) and planar symmetry.
+Here I show an expressive and reprogrammable method to directly engineer zero modes for two-dimensional (2D) extremal materials using compliant straight-line mechanisms (SLMs) and planar symmetry.
 I base the design on the SLM because it is inherently extremal.
 The SLM constrains motion to a single straight-line trajectory~\cite{Kempe1877-gm, Howell2013-yu, Howell2013-ty, Hawks2015-lg, Hubbard2004-md}, and thus operates as an explicitly definable zero mode unit cell.
 I also design the SLMs to be innately reprogrammable through a rotationally symmetric construction, allowing them to pivot in place and modify the zero modes of the metamaterial without altering the global structure.
@@ -31,12 +31,14 @@ The core contributions of this work are:
 (3) a demonstration of smoothly reprogramming extremal mode and emergent properties of my extremal materials.
 Leveraging these insights and contributions, I extend and realize the design space of reprogrammable 2D extremal metamaterials and demonstrate their temporal and spatial variability.
 
-\section{Innovation and Methodology}
+
+
+\section{Composition and Analysis of SLM Unit Cells}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/slm/fig1.pdf}
-    \caption[SLM as the unit cell for reconfigurable extremal materials.]{The straight-line mechanism (SLM) enables reprogrammable material properties by modifying the zero modes of extremal materials. The SLM is shown at rest (a) and under horizontal loading (b) showing linear displacement along the straight-line trajectory when loaded horizontally. (c) A single fabricated SLM shows an approximate 30-fold reduction in stiffness from rigid loading (pink) to compliant loading (purple). Measured data is shown as lighter lines with averages (n=5) shown as bold lines. (e) The SLM is reprogrammed by pivoting in place and is parameterized by \(\theta\), the angle of the zero mode relative to the lattice connection direction. The SLM can be embedded onto 2D lattices using square symmetry (e) or two different types of hexagonal symmetry (f and g). Each of these configurations (e-g) is shown as CAD unit cell overlaid with its abstract lattice representation and FEA homogenized data shown in the polar plots below. Via in situ reprogramming, these materials can achieve substantially different extremal modes and resulting material properties without affecting the global lattice structure, such as transforming from a negative Poisson's ratio to a positive Poisson's ratio as shown in (e) or predicted (FEA) to support all four types of 2D isotropic extremal materials (f and g). Raw values for moduli are provided in SI Tables S3 and S4.}
+    \includegraphics[width=0.8\textwidth]{figures/slm/fig1.pdf}
+    \caption[SLM as the unit cell for reconfigurable extremal materials.]{The SLM is shown at rest (a) and under horizontal loading (b) showing linear displacement along the straight-line trajectory when loaded horizontally. (c) A single fabricated SLM shows an approximate 30-fold reduction in stiffness from rigid loading (pink) to compliant loading (purple). Measured data is shown as lighter lines with averages (n=5) shown as bold lines. (d) The SLM is reprogrammed by pivoting in place and is parameterized by \(\theta\), the angle of the zero mode relative to the lattice connection direction. The SLM can be embedded onto 2D lattices using square symmetry (e) or two different types of hexagonal symmetry (f and g). Each of these configurations (e-g) is shown as CAD unit cell overlaid with its abstract lattice representation and FEA homogenized data shown in the polar plots below. Raw values for moduli are provided in~\autoref{tab:2star22-matprop} and \autoref{tab:632-matprop}}
     \label{fig:slm-1}
 \end{figure}
 
@@ -71,14 +73,115 @@ and
 \end{equation}
 where \(\alpha\) is the non-dimensional length scale of the SLM deformation and \(\theta\in[0\degree,180\degree)\) is the angle of the SLM DOF relative to the connective direction, shown in~\autoref{fig:slm-1}d.
 The linear strain presented here is equivalent to the unimode strain expressed in Milton's and Cherkaev's foundational work~\cite{Milton1995-rd}.
+
+Notably, the SLM and its deformation gradient exhibit rotational symmetry (C2 point group), whereas the strain shows mirror symmetry (D2 point group) for \(\theta\) values of 0 and 90 degrees.
+Therefore, even if the symmetry pattern is solely rotationally symmetric, such as 632, the material properties can display characteristics requiring mirror symmetry, like isotropy.
+
 Thus, my SLM fulfills the original criterion for extremal material construction from unimode and can simultaneously adapt its extremal material response --- from shear to normal deformation and back --- through simple rotational adjustments.
 These unique characteristics enable in situ tuning of the mechanical behavior without requiring global structural change or lengthy reprogramming processes.
 
-\subsection{Zero Modes are Composable Using Planar Symmetry}
+\subsection{Composition of SLM Zero Modes}
 Na\"ively tiling unimodal SLMs can only result in unimodal materials with compliant strains described by~\autoref{eq:strain}. 
 Thus, introducing more DOF-wise independent SLMs is necessary to achieve a broader range of behaviors; however, each adjoined SLM introduces constraints, (i.e., rigidity) along with its DOF as expressed by the zero value in~\autoref{eq:strain}. 
 Crucially, the DOFs and constraints must be coordinated to ensure that they do not interfere and restrict deformation, which requires simultaneously satisfying each individual SLM's deformation gradient.
-See SI \S 1 for more details.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/slm/S-tiling.pdf}
+    \caption[SLM lattice structure and construction]{The generalized form of constructing SLM lattices. a) The two lattice vectors form matrix \(\mathbf{L}\) and the deformation gradient, parameterized by \(a\) and \(b\) is found as rotational offsets from the lattice vectors. Under symmetry the SLM rotation angle \(\theta\) is assumed to be the same for every SLM.  b) The two square symmetries use \(\phi=\frac{\pi}{2}\) for their lattice construction, but vary in how the symmetry is applied to realize the other SLM orientations. They are identical for \(\theta = {0, \frac{\pi}{2}}\) where they converged into *442 symmetry. c) 632 symmetry uses two different lattice vector sets, \(\phi = {\frac{\pi}{3}, \frac{2\pi}{3}}\), for Type I and Type II cells respectively. Unlike the square symmetry case there is an additional SLM to account for in the deformation gradient.}
+    \label{fig:tiling}
+\end{figure}
+
+A general method of constructing compliant extremal materials and analytically determining their zero modes is developed and illustrated in~\autoref{fig:tiling} and algebraically shown in the supplementary file \texttt{extremal\_algebra.m} (\autoref{appx:extremal_algebra}.
+I assume periodic tiling using the lattice vectors \(\mathbf{L} = \begin{bmatrix} \hat{l}_1 & \hat{l}_1 \\ \end{bmatrix}\).
+I am free to choose the orientation of the coordinate system and make \(\hat{l}_1 = [1, 0]^T\) for simplicity.
+All other vectors (lattice and deformation) can be derived as various rotations of this vector.
+I find the Cartesian deformation gradient \(\mathbf{F}\) for each unit cell and then can analyze unique deformation modes as well as the linear strain zero modes.
+
+The generalized lattice vectors are defined with \( \hat{l}_1 \) oriented along the x-axis. 
+The second lattice vector \( \hat{l}_2 \) is generated by rotating \( \hat{l}_1 \) by \( \phi \) radians
+\begin{equation}
+\hat{l}_2
+=
+\mathbf{R}(\phi) \hat{l}_2
+=
+\begin{bmatrix}
+    \cos{\phi} \\
+    \sin{\phi}
+\end{bmatrix}
+\end{equation}
+where \(\mathbf{R}(\phi)\) is the standard 2D rotation matrix 
+\[
+\mathbf{R}(\phi)
+=
+\begin{bmatrix}
+    \cos\phi & -\sin\phi \\
+    \sin\phi & \cos\phi
+\end{bmatrix}
+\]
+(\autoref{fig:tiling}a).
+Square lattices used in this work have \(\phi = \frac{\pi}{2}\) and hexagonal lattices have \(\phi = \frac{n\pi}{3}\) where \(n=1,2\) (\autoref{fig:tiling}c).
+For 632 symmetry, a third vector \( \hat{l}_3 \) must be considered to account for additional DOFs and constraints, which can be incorporated as terms into the first two.
+
+The deformation vector of an SLM is a rotation of the lattice vector it is defined on
+\begin{equation}
+    d_i=\mathbf{I} + \xi \mathbf{R}(\theta_i)\hat{l}_i
+\end{equation}
+where \(\xi\) represents the free parameters associated with that SLM.
+The deformation gradient of an entire unit cell is then 
+\begin{equation}
+    \mathbf{D}
+    =
+    \begin{bmatrix}
+        d_1 & d_2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        (\mathbf{I} + a \mathbf{R}(\theta_1) \hat{l}_1)
+        &
+        (\mathbf{I} + b \mathbf{R}(\theta_2) \hat{l}_2)
+    \end{bmatrix}.
+    \label{eq:D}
+\end{equation}
+The SLM deformation vectors are defined by the individual \(\theta_i\) for \(i=1,2,3\).
+For \(\theta_i=0\) the SLM DOF is aligned with the lattice vector it is attached to.
+The allows me to again use a rotation of the lattice vector to define the deformation vectors \(d_1\text{ and }d_2\).
+
+The deformation vectors have the free parameters \( a \) and \( b \) for square symmetry as well as \( c \) in 632 symmetry.
+These parameters are assumed to lie within the interval [0, 1] and represent the length scale of displacement of the DOF.
+The unit cell deformation gradient must simultaneously satisfy all individual SLM DOFS and constraints.
+% The number of free parameters in the final resultant deformation gradient indicates the mode of the material.
+
+The deformation gradient \(\mathbf{D}\) expresses global deformations in terms lattice vector lines, which may not necessarily be the global Cartesian space.
+In general, global deformation gradient can be found from the lattice deformation gradient
+\begin{equation}
+\mathbf{F} = \mathbf{L} \mathbf{F}' \mathbf{L}^{-1}    
+\end{equation}
+where \(\mathbf{F}'\) is the deformation gradient of the lattice in lattice coordinates and the lattice coordinates \(\mathbf{L}\) work as transformation matrices between the two.
+\(\mathbf{D}\) already expresses global deformation in lattice coordinates \(\mathbf{D}=\mathbf{L}\mathbf{F}'\), so to find the Cartesian deformation gradient I use \begin{equation} \mathbf{F} = \mathbf{D} \mathbf{L}^{-1}. \end{equation}
+This approach allows me to articulate deformations in a universal coordinate system, thereby generalizing the model to accommodate various lattice symmetries and configurations.
+
+\subsection{Applying Symmetry}
+
+\begin{table}[tbp]
+\centering
+\caption{Symmetry enforces different constraints on the lattice shown here for the four types of symmetry explored in this work. \(\theta_1\) is the driven design parameter that defines all other SLM orientations. Square symmetry was restricted to tiling only two SLMs, making \(\theta_3\) undefined for 2*22 and 442 symmetry.}
+\label{tab:symmetry_constraints}
+\begin{tabular}{lcccc}
+\hline
+             & 2*22              & 442               & 632 - Type I      & 632 - Type II      \\ \hline
+\(\phi\)     & \(\frac{\pi}{2}\) & \(\frac{\pi}{2}\) & \(\frac{\pi}{3}\) & \(\frac{2\pi}{3}\) \\
+\(\theta_2\) & -\(\theta_1\)     & \(\theta_1\)      & \(\theta_1\)      & \(\theta_1\)       \\
+\(\theta_3\) & -                 & -                 & \(\theta_1\)      & \(\theta_1\)       \\ \hline
+\end{tabular}
+\end{table}
+
+Applying symmetry introduces constraints to the generalized lattice and deformation construction seen in~\autoref{tab:symmetry_constraints}.
+Pure rotational symmetry uses the lattice construction with the constraint \(\theta_i=\theta_j,~\forall i,j\).
+Mirror symmetry has the constraint of \(\theta_2 = -\theta_1\), but for mirror symmetry there is no way to define \(\theta_3\) and be mirror symmetric with both \(\theta_1\) and \(\theta_2\).
+This means that the 632 wallpaper group can not, in general, produce mirror symmetric deformation gradients across \(\theta\), which is observed on the extremal gamut.
+The trajectory of an isotropic extremal material from one state to another passes through the anisotropic regime, implying that isotropy is not allowed while maintaining symmetry.
 
 I use 2D planar symmetries, called the \emph{wallpaper groups}, to introduce multiple SLMs and coordinate their zero modes.
 Wallpaper groups ensure complete tiling of the plane for metamaterial construction~\cite{Conway2016-rp}.
@@ -92,18 +195,217 @@ This results in a range of emergent behaviors based on
 a single lattice, which are coordinated by the orientation of zero modes relative to the lattice lines. 
 
 \subsection{Analyzing Zero Modes}
-First, I developed an analytical model for the compliance matrix \(S=C^{-1}\) using the idealized deformation gradient and linear strains. I then simulated the materials using finite element analysis (FEA) computational homogenization via ANSYS Material Designer (AMD) to extract an effective metamaterial linear elastic response across \(\theta\).
-Due to limitations of AMD, only orthogonal tilings are possible, precluding the ability to model the 632 material in the range of \(\theta\in(0\degree,90\degree)\).
-This allows me to compare theoretical models, fit data, and simulation for the full range of 2*22 and 442, but only the orthogonal modes of 632.
+I can construct an idealized deformation gradient for the unit cells by linearly combining multiple SLM deformation gradients (\autoref{eq:F}) and resolving any constraints. 
+This is shown in \autoref{fig:big_one} and derived in \texttt{extremal\_algebra.m} (\autoref{appx:extremal_algebra}, where the deformation gradient is derived from the generalized lattice formulation in each case.  
+There are two independent SLMs in square symmetry (red and blue) and three independent SLMs for hexagonal symmetry (red, blue, and green). 
+These are color coded to highlight how each SLM is allowed to independently deform and illuminate the relationship with the deformation gradient.
 
-The square-symmetry materials (2*22 and 442) were tested in different \(\theta\) configurations using a \(2 \times 10\) array under tensile and shear loading, with optical tracking to extract the engineering constants of the array (Young's moduli \(E_1,E_2\), shear modulus \(G_{12}\), Poisson's ratios \(\nu_{ji}=\varepsilon_i/\varepsilon_j\), and normal-shear coupling \(\eta_{12k}=\gamma_{12}/\varepsilon_k\)). 
-All mechanical tests were conducted with \(<2\%\) global strain where linear elasticity is a reasonable approximation for extracting effective properties.
-The engineering constants were then used to recreate the full compliance matrix \(S=C^{-1}\) for comparison with FEA results.
+For example, \autoref{fig:big_one}a is the 2*22 \(\theta = 0\) bimodal material. 
+This material allows horizontal deformation along the horizontal lattice lines and vertical deformation along vertical lattice lines.
+This is shown as the independent red and blue arrows, but also conveyed in the deformation gradient with the independent parameters \(a\) and \(b\) each allowed to modify the deformation gradient.
+The Type I hexagonal materials have a third SLM which operates as a constraint on the unit cell by ensuring \(|\hat{l}_1|=|\hat{l}_2|\). 
+Thus, the deformation gradient actually loses free parameters, seen in \autoref{fig:big_one}e and f having only the free parameter \(a=b\).
+Meaning, that if the SLM that corresponds to \(a\) deforms then then SLM corresponding to \(b\) must also deform.
 
-In order to directly compare between the FEA and measured results, I fit both sets of data to the analytical model using linear least-square regression with non-linear constraints (see~\autoref{appx:slm}).
-This results in a more numerically robust and higher-order model that characterizes the entire system across \(\theta\).
-In turn, I was able to investigate how the models behave holistically rather than on a point-wise basis for each \(\theta\) value, leading to more effective comparisons between FEA modeled and fabricated/simulated tests.
-I then analyzed the zero modes of these fitted models, unconvering relationships that would otherwise be obscured by numerical and measurement noise.
+Analyzing the deformation gradient directly can provide insight into the material that is lost in linear elasticity.
+For example, the isotropic nullmode material (\autoref{fig:big_one}e) has deformation gradient 
+\[
+\begin{bmatrix}
+    1 & -a \\
+    a & 1
+\end{bmatrix}
+\]
+indicating rotation that is possible in the unit cell.
+The eigenvectors (\(Q\)) and eigenvalues (\(\Lambda\)) of this material's deformation gradient are
+\[
+Q
+=
+\begin{bmatrix}
+    -i & i \\ 
+    1 & 1
+\end{bmatrix}
+,\quad
+\Lambda
+=
+\begin{bmatrix}
+    1 - ai & 0 \\
+    0 & 1 + ai
+\end{bmatrix}
+\]
+confirming that rotational deformation of the material is possible.
+However, this information is lost in the translation to Cauchy elasticity which does not account for rotations.
+This is seen by the compliant strain equaling the zero vector in \autoref{fig:big_one}, seemingly indicating that no deformation is allowed.
+The use of polar DOFs is of substantial interest~\cite{Frenzel2017-of, Nassar2019-wy, Xu2020-mc} and an examination using micropolar or Cosserat elasticity theories would be required to explore this concept further.
+
+The compliant linear strain provides key insight into a material's behavior by revealing the zero modes of a linear elastic material.
+I find the zero modes by converting the deformation gradient to strain which, in the limit of infinite compliance, satisfies
+\begin{equation}
+    \sigma=0 = C \varepsilon
+    \label{eq:hooke_zero}
+\end{equation}
+implying that the compliant strains form the nullspace of \(C\).
+In reality, the elasticity matrix \(C\) is always symmetric positive definite, meaning that \autoref{eq:hooke_zero} can only be satisfied when \(\varepsilon = [0,0,0]^T\).
+However, if the compliance is weak enough it will still approximately satisfy \autoref{eq:hooke_zero}.
+Equivalently, the compliant strains are the eigenvectors corresponding to zero-value eigenvalues, meaning that the number of independent zero-energy strain vectors (i.e., the nullity of \(C\)) are the extremal mode of the material.
+This is seen in \autoref{fig:big_one}, where nullmode materials have no eigenstrains (outside the trivial zero vector), unimodal materials have one eigenstrain, bimodal materials have two, and the trimodal materials have three.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/slm/S-big_one.pdf}
+    \caption[Idealized SLM compliant deformation gradients, strains, and eigenstrains]{The three symmetry groups examined in this study are presented at specific angles in~\autoref{tab:symmetry_constraints}. Deformation vectors are indicated by colored arrows, with a legend above explaining the correspondence of each vector to the variables a, b, or c. Deformation gradients are calculated by fulfilling all independent SLMs within the cell concurrently. Compliant strains are determined as linear strains and are displayed in vector form. These strains can also be expressed as linearly independent eigenstrains, which are the unique strains compliant with a material constructed with the specified DOF.}
+    \label{fig:big_one}
+\end{figure}
+
+\subsection{An Analytical Model for the SLM Compliance Matrix \(S\)}
+\paragraph{Derivation}
+The analytical compliance matrix can be developed using the same linear strain defined in~\autoref{eq:strain}.
+I express the Voigt strain \(\varepsilon=[\varepsilon_{xx}, \varepsilon_{yy},\gamma_{xy}]^T\) in terms of the strain-DOF operator matrix \(B(\theta)\) and the DOFs \(q=[a,b]^T\) where \(a\) and \(b\) are the DOFs for the individual SLMs shown in~\autoref{eq:D} as
+\begin{equation}
+    \varepsilon(\theta)=B(\theta)q.
+\end{equation}
+\(B(\theta)\) then dictates the allowable deformation modes of the lattice irrespective of the actual SLM deformation length scales.
+I then model each SLM stiffness with an axial spring \(k_i\), letting \(K=\text{diag}(k_a,k_b)\).
+Minimizing the internal energy \(U=\frac{1}{2}q^TKq\) subject to the imposed strain leads to \(q=K^{-1}B^T\sigma\) and therefore
+\begin{equation}
+    S(\theta)=B(\theta)K^{-1}B(\theta)^T
+    \label{eq:S}
+\end{equation}
+which is the effective compliance matrix seen at the macroscale.
+If all the SLMs are equal stiffness (\(k_i=k\)) \autoref{eq:S} reduces to \(S(\theta)=\frac{1}{k}B(\theta)B(\theta)^T\).
+
+\paragraph{Fitting Analytical Models to Data}
+Analytical models were fit to both the measured data and the FEA square-symmetric (2*22 and 442) simulated data for direct comparison.
+This provides a robust and comprehensive method of directly comparing the material characteristics and behavior across \(\theta\) rather than on a point-by-point basis.
+First, the analytical models were derived for the 2*22 and 442 materials in the lattice orientation used for testing and simulation. 
+Assuming \(k_i=k=1\), the characteristic behaviors are then
+\begin{equation}
+    S(\theta)_{2*22} = 
+    \begin{bmatrix}
+        \frac{1}{2}\left(1+\sin(2\theta)\right) & \frac{1}{2}\cos(2\theta) & 0 \\
+        \frac{1}{2}\cos(2\theta) & \frac{1}{2}(1-\sin(2\theta)) & 0 \\
+        0 & 0 & \cos(2\theta) + 1
+    \end{bmatrix}
+    \label{eq:S222}
+\end{equation}
+and
+\begin{equation}
+    S(\theta)_{442} = 
+    \begin{bmatrix}
+        \frac{1}{2} & \frac{1}{2}\cos(2\theta) & -\frac{1}{2}\sin(2\theta) \\
+        \frac{1}{2}\cos(2\theta) & \frac{1}{2} & \frac{1}{2}\sin(2\theta) \\
+        -\frac{1}{2}\sin(2\theta) & \frac{1}{2}\sin(2\theta) & \cos(2\theta) + 1
+    \end{bmatrix}.
+    \label{eq:S442}
+\end{equation}
+I generalize the models to optimize over a set of linear coefficients \(C\)
+\begin{equation}
+    S(\theta)_{2*22}^{opt} = 
+    \begin{bmatrix}
+        c_1\sin(2\theta)+c_2 & c_3\cos(2\theta)+c_4 & 0 \\
+        c_3\cos(2\theta)+c_4 & c_2-c_1\sin(2\theta) & 0 \\
+        0 & 0 & c_5\cos(2\theta) + c_6
+    \end{bmatrix}
+\end{equation}
+and
+\begin{equation}
+    S(\theta)_{442}^{opt} = 
+    \begin{bmatrix}
+        c_1 & c_2\cos(2\theta)+c_3 & c_4\sin(2\theta) \\
+        c_2\cos(2\theta) + c_3 & c_1 & -c_4\sin(2\theta) \\
+        c_4\sin(2\theta) & -c_4\sin(2\theta) & c_5\cos(2\theta) + c_6
+    \end{bmatrix}
+\end{equation}
+optimizing over all \(c_i \in C\) for each material set independently.
+The optimization function then becomes
+\begin{equation}
+    \begin{aligned}
+        \min_{C} \quad & \sum_{\theta_i \in \Theta} \frac{(S(\theta_i;C)^{\text{opt}} - \hat{S}(\theta_i))^2}{(\hat{S}(\theta_i))^2} \\
+        \text{s.t.} \quad & \det(S(\phi)) > 0, \quad \phi = \{0^\circ, 1^\circ, 2^\circ, \ldots, 180^\circ\}
+    \end{aligned}
+\end{equation}
+where \(\hat{S}(\theta_i)\) represents either the measured data or the FEA modeled data for each independent model fit respectively, \(\Theta\) represents the set of angles that resolve the data (0\textdegree{} to 180\textdegree{} in 22.5\textdegree{} increments for measured data and 5\textdegree{} increments for FEA data) and the constraint on the determinant is applied to a more fine angular increment \(\phi\) every 1\textdegree{} to the model to ensure the it is physically realistic at all points.
+The final optimized coefficients for the modeled data are provided in \autoref{tab:fit-coefs}.
+
+\begin{table}[tbp]
+\caption{Analytical model fit coefficients for each measured and FEA data set. Reference \autoref{eq:S222} and \autoref{eq:S442} for placement of coefficients in \(S\) matrices.}
+\label{tab:fit-coefs}
+\centering
+{\color{black}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+Data Set      & $c_1$ & $c_2$ & $c_3$  & $c_4$  & $c_5$ & $c_6$ \\ \midrule
+2*22 Measured & 2.606 & 3.018 & 2.336  & 0.072  & 3.720 & 4.908 \\
+2*22 FEA      & 3.092 & 3.150 & 3.061  & -0.003 & 6.197 & 6.321 \\
+442 Measured   & 2.868 & 2.591 & -0.120 & -2.346 & 2.753 & 3.727 \\
+442 FEA       & 2.904 & 2.826 & 0.064  & -2.855 & 5.636 & 5.755 \\ \bottomrule
+\end{tabular}
+}
+\end{table}
+
+\autoref{fig:fig2twin} shows the FEA simulated and FEA fit model.
+Notably, the FEA model predicts a higher stiffness than the measured results indicate; which is also borne out in the larger coefficients of \autoref{tab:fit-coefs}. 
+However, the general trends are all qualitatively well-matched (e.g., 2*22 peaks in moduli or asymptotes in Poisson's ratio; 442 constant Young's moduli sinusoidal normal-shear coupling).
+This then validates the models derived in \autoref{eq:S222} and \autoref{eq:S442} as characteristic of the materials' behavior across the full range of \(\theta\) and indicates suitability for use against the measured data later.
+
+\section{Methods}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/slm/S-test-array.pdf}
+    \caption[SLM array test configurations]{The \(4 \times 18\) array under tensile loading (a) and shear loading (b). Red markers are used for optical tracking to extract local strain information in the array.}
+    \label{fig:array}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/slm/S-cad-array.pdf}
+    \caption[SLM CAD stackup of dovetail/ratchet mechanism]{CAD of the SLM reprogrammable array unit cell. SLMs are arranged on a square lattice (a) and attached by running a dovetail through a snap-fit enclosure (b) so that the SLM is captured at least on one side. There is a hidden, internal ratchet spring system to help align and secure the SLMs during testing. (c) shows a close-up section view of the dovetail, illustrating how the SLM is allowed to pass through the enclosure, while maintaining contact.}
+    \label{fig:cad-array}
+\end{figure}
+
+\paragraph{Simulation} 
+Computational homogenization was performed using ANSYS Material Designer.
+Representative volume elements (RVEs) were created in PTC OnShape CAD software and simulated with periodic boundary conditions in 3D to extract the full \(6 \times 6\) 3D elasticity matrix.
+This matrix was then reduced to the \(3 \times 3\) elasticity matrix for 2D plane stress materials. 
+In this work, all analysis of simulated data was done on the reduced 2D matrix. 
+
+RVEs for 2*22 and 442 materials were generated to simulate data for \(\theta \in [0\degree, 180\degree)\) in 5\degree{} steps, using symmetry to minimize the required number of simulations.
+632 models were simulated with only \(\theta=0\degree\) and 90\degree{} due to ANSYS Material Designer's limitations of (1) rectilinear periodic boundary conditions and (2) the entire simulated body needing to be one continuous object.
+
+\paragraph{Fabrication} 
+All SLM samples were fabricated using a Carbon 3D M1 printer with UMA-90 material using standard print settings.
+The SLMs were printed in plane with the print bed and with a Carbon 3D film release coating applied to the print bed. 
+Post-processing followed the manufacturer's recommendations.
+
+\paragraph{Array Construction}
+A \(4 \times 18\) square lattice array was fabricated to validate and characterize the 2*22 and 442 materials (\autoref{fig:array}). 
+The design incorporates snap-fit connectors and a rotational dovetail, facilitating reconfigurable and easy assembly (\autoref{fig:cad-array}). 
+This modular construction allows for the easy replacement of parts because no parts are rigidly connected, instead relying on friction and other forces to maintain contact. 
+A ratcheting scheme aligns and secures the SLMs during testing (\autoref{fig:cad-array}b).
+The close fit of the dovetail seen in the section view \autoref{fig:cad-array}c enables the SLM to pivot while maintaining its connection during loading for a range of \(\theta\). 
+
+The dovetail's length determines the array's available configuration space. 
+Dovetails in the samples extend over \(135^\circ\) (\autoref{fig:cad-array}a), allowing testing within \(\theta \in [0,135^\circ]\). 
+However, this precludes reprogrammability within \(\theta \in (135^\circ,180^\circ)\), where the dovetails contact the snap-fit base, immobilizing the SLM and eliminating all compliance. 
+This restriction serves as a tunable parameter, offering potential areas for future investigation.
+
+\paragraph{Test, Measurement, and Characterization}
+
+The array was tested on a universal testing machine (UTM) (Instron 5965) in a quasi-static manner.
+For each rotation angle five tests were performed; I report the median value, with error bars spanning the interquartile range (25th-75th percentiles).
+Two symmetry patterns (2*22 and 442) were tested, in two different loading conditions (tensile and shear), with approximately five tests per \(\theta\) value for \(\theta \in {0, 22.5^\circ, 45^\circ, 67.6^\circ, 90^\circ, 112.5^\circ, 135^\circ}\).
+Measured data could not be captured for \(\theta=157.5\degree\) due to the dovetail mechanisms construction and data at \(\theta=180\degree\) is identical to 0\degree{} by construction, thus this data is not included in the measured data.
+
+The force vs. displacement curves and videos of the array deforming array were recorded for testing at various \(\theta\) configurations.
+The global force was used for modulus characterization (\(E_1,E_2,G_{12}\)), while the middle third of the optical trackers were used to capture deformation behavior and characterize strain coupling ratios (\(\nu_{12},\nu_{21},\eta_{121},\eta_{122}\)).
+The middle third of the trackers were used to avoid clamped boundary effects at the top and bottom end of the array.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{figures/slm/S-FEA_model_comparison.pdf}
+    \caption[Analytical SLM model validation with FEA data.]{FEA simulated and FEA fit model data. CAD models used for FEA for 2*22 (a) and 442 (b) square symmetry materials shown at a \(\theta=45\degree\) configuration. The illustrations below each image (c and d) show the DOF alignment for each symmetry as a function of \(\theta\) and correspond to the major x-axis grid lines in the plots below. The data shown in (e) and (f) show experimental data (dots) and corresponding analytical fits (solid/dashed lines). From top to bottom: the directional Young's and shear moduli ($E_1,E_2$ and $G_{12}$); the Poisson's and normal-shear coupling ratios ($\nu_{12},\nu_{21}$ and $\eta_{121},\eta_{122}$); and finally the individual $S$ matrix components which were used to fit the model directly. Interquartile ranges are not shown due to each data point having only one simulation run.}
+    \label{fig:fig2twin}
+\end{figure}
+
 
 \section{Results \& Discussion}
 \subsection{SLM Orientation and Symmetry Provide Different Emergent Properties}
@@ -132,7 +434,7 @@ My analytical and FEA models indicate that hexagonal 632 symmetry can realize al
 Strikingly, the hexagonal lattices only need two orthogonal orientations (\(\theta=0\degree\) and 90\degree{}) to span this full isotropic extremal set.
 In this case the Type I tiling produces both nullmode and unimode materials (90\degree{} and 0\degree{} respectively), while Type II tiling produces bimode and trimode materials (90\degree{} and 0\degree{} respectively).
 
-The Type I construction uses an equilateral triangle cell layout, which adds a geometric constraint that all sides must be equal upon deformation (see SI \S 1).
+The Type I construction uses an equilateral triangle cell layout, which adds a geometric constraint that all sides must be equal upon deformation.
 The combination of this constraint and zero modes oriented perpendicular to the lattice lines (\(\theta=90\degree\)) results in a material that resists extension or shear deformation, making it a nullmode material.
 While nullmode materials are often considered trivial, my SLM-based design produces a non-trivial internal rotational motion due to the coordinated DOFs of its zero modes. 
 Notably, this rotational DOF is fully described by the SLM deformation gradient (\autoref{eq:F}), but is not captured in the linear elastic theory (\autoref{eq:strain}).
@@ -147,7 +449,6 @@ Similar to the nullmode material, the bimode material has DOFs perpendicular to 
 Because of this, the bimode material is able to shear along the lattice lines, producing the opposite effect of the Type I unimode, that is a material with a high bulk modulus and low shear modulus.
 This bimode material is the 2D analog of the 3D pentamode material~\cite{Milton1995-rd, Kadic2012-qy}, operating as a ``metafluid'', resisting bulk compression, but compliant to shear or ``flow.''
 Therefore as expected, this material approaches the theoretical limit of +1 for isotropic 2D elastic materials with a simulated value of \(\nu=0.97\).
-% the bimode material is not completely constrained, and approaches the theoretical limits of elasticity for isotropic 2D materials with a high bulk modulus, low shear modulus, and a positive Poisson's ratio approaching +1 \((\nu \approx 0.97\)) \SI{}.
 
 Finally, the trimode material, like the nullmode, is normally considered trivial as it is completely compliant; however, my SLM trimode material has DOFs along the lattice lines (\(\theta=0\degree{}\)).
 As with the previous materials with DOFs along the lattice, this trimode material 
@@ -168,7 +469,6 @@ By rotating the SLMs I produce smooth variations in their properties.
 This produces an interpolative property space parameterized by the continuous variable \(\theta \in [0,180\degree{})\).
 % as seen in~\autoref{eq:F}.
 This variability arises from both the lattice symmetry and the SLM orientation, each independently influencing the material's properties.
-% For example, the two materials shown in~\autoref{fig:slm-2} show how a single lattice symmetry (square) can produce distinct types of material by enforcing different orientation symmetry (mirror vs. rotational) on the SLMs \SI{}.
 Thus, by using a single lattice I can enable or disable properties, like chirality or auxetics, through reprogramming of the SLM orientations.
 
 The two materials shown in~\autoref{fig:slm-2} demonstrate how 
@@ -185,7 +485,7 @@ The measured data was captured every 22.5\degree{} while the analytical model is
 Each \(\theta\) configuration was tested with five physical replicates with median values reported and vertical bars representing the interquartile range (25th-75th percentiles).
 Data is not shown for 157.5\textdegree{} or 180\textdegree{}. 
 Data was not captured for 157.5\textdegree{} due to limitations of the dovetail mechanism, while data for 180\textdegree{} was not captured due to being identical by construction to the 0\textdegree{} configuration and so was considered redundant in nature. 
-Regardless, the physical performance is expected to follow the relationships driven by the symmetry of the material, predicted by the analytical model, and demonstrated numerically with the FEA data (see SI Figure S3 for FEA model fit).
+Regardless, the physical performance is expected to follow the relationships driven by the symmetry of the material, predicted by the analytical model, and demonstrated numerically with the FEA data (\autoref{fig:fig2twin}).
 
 For the 2*22 material in~\autoref{fig:slm-2}e, the Young's modulus varies from low to high depending on the alignment of the SLMs, low when all the DOFs are aligned with a principal direction and high in the orthogonal direction, while the shear modulus peaks simply once for \(\theta=90\degree{}\).
 Notably, where the Young's moduli peak (45\degree{} \((E_2)\) and 135\degree{} \((E_1)\)) the corresponding Poisson's ratio has an asymptotic behavior, due to the SLM rigid directions all being aligned in the respective principal direction, \(x_1\) or \(x_2\).
@@ -201,7 +501,7 @@ Importantly, we can see the chirality of the material changes as a function of \
 This allows me to turn on and off the coupling as well as change the handedness of the material.
 
 The bottom plot of~\autoref{fig:slm-2}e and f show the measured data and corresponding analytical model of the \(S\) matrix.
-The specific coefficients of the analytical model are then optimized to minimize the relative error across all \(S\) values equally and are provided in Table S2 (SI).
+The specific coefficients of the analytical model are then optimized to minimize the relative error across all \(S\) values equally and are provided in~\autoref{tab:fit-coefs}.
 Overall, there is good agreement between the analytical model and measured data with several key idealizations were made in generating the models.
 First for the 2*22 material, the values of \(S_{31}\) and \(S_{32}\) were assumed to be zero, due to the natural symmetry of the material.
 This is demonstrated in the analytically derived model and FEA data.
@@ -212,8 +512,8 @@ These simplifying assumptions enable the model to capture the dominant trends in
 \subsection{The Extremal Materials Span the Eigenvalue Gamut}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/slm/fig3.pdf}
-    \caption[Eigenvalues of modeled SLM extremal materials]{(a) Normalized FEA simulated eigenvalues of the $2^*22$, $442$ and $632$ materials plotted as $\hat{\lambda}_2$ vs. $\hat{\lambda}_1$. Additionally, the transition from bimode to unimode of the fitted data models for the $2^*22$ (purple) and $442$ (pink) are presented for $\theta=[0\degree,90\degree]$. The arrowheads indicate the direction of the trajectory as $\theta$ transitions from 0\degree{} to 90\degree{}. (b and c) The normalized eigenvalues from the experimental data and FEA data analytical fits for the $2^*22$ and $442$ materials respectively. The line style indicates the measured data and FEA models (solid and dashed) and the line color indicates the normalized eigenvalue being plotted for a given model (\(\hat{\lambda}_3\) is blue, \(\hat{\lambda}_2\) is orange, \(\hat{\lambda}_1\) is green). Absolute and relative eigenvalues for all FEA points are tabulated in Table S4 (SI).}
+    \includegraphics[width=\linewidth]{figures/slm/fig3.pdf}
+    \caption[Eigenvalues of modeled SLM extremal materials]{(a) Normalized FEA simulated eigenvalues of the $2^*22$, $442$ and $632$ materials plotted as $\hat{\lambda}_2$ vs. $\hat{\lambda}_1$. Additionally, the transition from bimode to unimode of the fitted data models for the $2^*22$ (purple) and $442$ (pink) are presented for $\theta=[0\degree,90\degree]$. The arrowheads indicate the direction of the trajectory as $\theta$ transitions from 0\degree{} to 90\degree{}. (b and c) The normalized eigenvalues from the experimental data and FEA data analytical fits for the $2^*22$ and $442$ materials respectively. The line style indicates the measured data and FEA models (solid and dashed) and the line color indicates the normalized eigenvalue being plotted for a given model (\(\hat{\lambda}_3\) is blue, \(\hat{\lambda}_2\) is orange, \(\hat{\lambda}_1\) is green). Absolute and relative eigenvalues for all FEA points are tabulated in~\autoref{tab:2star22-matprop}.}
     \label{fig:slm-3}
 \end{figure}
 
@@ -247,20 +547,20 @@ The null mode material (Type I tiling, \(\theta=0\degree{}\)) lies plainly in th
 For the extremal materials, the isotropic unimode (Type I tiling, \(\theta=0\degree{}\) lies at the to left corner, while the bimode (Type II tiling, \(\theta=90\degree{}\)) lies at the bottom left corner, matching their desired extremal behavior.
 Notably, the trimode material (Type II tiling, \(\theta=0\degree{}\)) does not lie on an extremal boundary.
 While counterintuitive, this is an artifact of the normalization process.
-This gamut obscures materials where all the eigenvalues are small relative to the base material, as in the 632 trimode case, which lies near \((0.5,1)\) despite have three simulated small eigenvalues, as shown Table S3 in the SI.
+This gamut obscures materials where all the eigenvalues are small relative to the base material, as in the 632 trimode case, which lies near \((0.5,1)\) despite have three simulated small eigenvalues, as shown~\autoref{tab:632-matprop}.
 Regardless, the fact that all the unimode and bimode materials lie in their respective domains, and that the trajectories of the square-symmetric materials track along the extremal boundary, confirms the desired outcome of 1) programming all types of extremal behavior and 2) the ability to smoothly interpolate between extremal points.
 
 \section{Spatially Varying Orientations Make Programmable Composites}
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{figures/slm/fig4.pdf}
+    \includegraphics[width=\textwidth]{figures/slm/fig4.pdf}
     \caption[Columnar SLM structure demonstrating in situ reprogrammability]{A single, cable-driven array can be spatially reprogrammed to provide unique actuation modes. (a) depicts an illustration of the lattice structure in the undeformed state while (b)-(e) show deformed states. Markers are physically red; in each panel I recolor subsets to match the DOF groupings shown in the lattice illustrations. SLM orientations are depicted by gray arrows. (b) has all the SLMs oriented vertically and compresses with $\nu\approx0$ under tension. (c) and (d) have one column of horizontally oriented SLMs, right and left respectively causing the lateral bends. (e) uses different SLM orientations on the top and bottom halves of the array to create the composite S-bend.}
     \label{fig:slm-4}
 \end{figure}
 
 To demonstrate the utility of the reprogrammable SLM framework I implemented a 2D column with spatially tailored material properties.
 By globally coordinating the changes in the angle \(\theta\) of the SLMs, I control the properties of the entire lattice; however, the angle \(\theta\) also provides me with a field to spatially vary the local properties of the lattice.
-I take advantage of this tunability by reprogramming local stiffness in a finite array to provide different modes of actuation, as shown in \textbf{\autoref{fig:slm-4}}.
+I take advantage of this tunability by reprogramming local stiffness in a finite array to provide different modes of actuation, as shown in \autoref{fig:slm-4}.
 
 To load the array, I affixed two cables at the top, routed them downward through the body, and connected them to the array throughout the length to prevent buckling (\autoref{fig:slm-4}a). 
 

@@ -32,7 +32,7 @@ Images were taken approximately every one second over a compression range of 0-1
 The homogeneous cube samples were characterized in the full 0-10\% linear strain range, similar to modulus measurements.
 The metamaterial samples were characterized in the linear 0-2.5\% strain range due to buckling observed at higher strains.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{DIC Parameters}
   \label{tab:fde-dic_params} 
@@ -112,7 +112,7 @@ Optimization was performed using NLopt~\cite{JohnsonUnknown-pt} using the Method
 The IH approach employs standard density-based TO informed by extremal material theory (see main text~\autoref{sec:fde-IH}). 
 The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthonormal basis for the desired principal directions (\autoref{tab:fde-V_list}), and $\Lambda=\text{diag}([a, 1, 1])$ sets the relative eigenvalue ratio with $a \ll 1$. 
 
-\begin{table}[htbp]
+\begin{table}[tbp]
     \centering
     \caption{The list of orthonormal $V$ matrices used in this work to construct the optimization target $T^*=V \Lambda V^T$.}
     \label{tab:fde-V_list}
@@ -190,7 +190,7 @@ The visual differences highlight how the adjustment of the dilation factor modif
 
 Consequently, all simulated properties reported in the main text (main text \autoref{tab:fde-meas_sim_data}, \autoref{fig:fde-mat_props}) were generated using the calibrated projection dilation factor of $\chi=0.15$, while other TO parameters ($E_{max}$, $E_{min}$, $\nu$, $\beta$) were kept at their initially assumed values.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
     \centering
     \caption[FDE topologies for pre- and post-adjusted for manufacturing]{Original outputs of the IH process (first column) and the post-calibrated topologies (second column) for the examples from~\autoref{fig:fde-array_modes}.}
     \label{tab:fde-dilation}

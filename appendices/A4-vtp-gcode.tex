@@ -2,7 +2,7 @@
 
 % \renewcommand{\nomname}{List of Symbols}
 
-\chapter{How to Generate FDM \gcode from \vhstar{}}
+\chapter{How to Generate FDM \gcode from VTP parameters \vhstar{}}
 \label{appx:vtp-gcode}
 
 % \nomenclature[]{\(V^*\)}{Non-dimensional nozzle speed}
@@ -28,7 +28,7 @@
 
 % \section{Introduction}
 
-\section{Problem Statement}
+\paragraph{Problem Statement}
 To generate controlled VTP we must find a way to determine specific values of \vstar{} and \hstar{} that can be used with an FDM printer. 
 This involves converting \vstar{} and \hstar{} into \gcode commands, which are the instructions digested by the FDM printer.
 
@@ -43,7 +43,7 @@ The \((x,y)\) position is entirely dependent on the geometry and thus we do not 
 To keep things simple, we'll drop the \(i\) superscript unless it is necessary to clear ambiguity.
 All quantities in the rest of the derivation should be understood to apply to a single \gcode command.
 
-\section{Derivation}
+\paragraph{Derivation}
 The final goal is to express \(e^i, f^i,\;\text{and}\;z\) in terms of independent variables and process constants.
 To do this we'll make some underlying assumptions
 \begin{enumerate}
@@ -114,7 +114,7 @@ Finally, assuming we print on a flat plane trivially solves for the \(z\) coordi
 \(e\) and \(f\), however, are defined on the geometry of the extruded thread, which we 
 
 
-\section{Summary}
+\paragraph{Summary}
 In conclusion, we derived equation to convert \vstar{} and \hstar{} into \gcode commands for an FDM printer. 
 The key steps in the derivation involved making several assumptions, such as equating the \(z\) coordinate to the nozzle height, conserving mass and volume during the extrusion process, and maintaining a constant material flow rate. 
 The resulting equations for the \gcode variables \(z, f, \text{and } e\) in terms of \vstar{} and \hstar{} are: 

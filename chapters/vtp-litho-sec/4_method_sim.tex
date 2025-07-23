@@ -12,7 +12,7 @@ In this section, we describe how we simulate the VTP process, render the simulat
 % need to paint a different picture, saying that simulation without speedups is slower than printing even and we need to search the space which makes this impossible
 A single filament is discretized into vertices \(x_i\) and associated material frames \((d_{i1},d_{i2},d_{i3})\), with twist angles \(\theta_i\).
 Nozzle trajectories are ingested directly from \gcode, assuming perfect motion and extrusion.
-We discretize each filament into segments of rest length $\ell_k = 0.2\;\text{mm}$ and integrate dynamics using a leapfrog scheme with time step $\Delta t = 1\times10^{-4}\;\text{s}$, which is sufficient to resolve the highest‐frequency modes under strong damping. The implementation details are described in~\autoref{appx:sim_details}.
+We discretize each filament into segments of rest length $\ell_k = 0.2\;\text{mm}$ and integrate dynamics using a leapfrog scheme with time step $\Delta t = 1\times10^{-4}\;\text{s}$, which is sufficient to resolve the highest‐frequency modes under strong damping. 
 
 \paragraph{Viscous Damping}
 To capture viscous dissipation without resorting to a full fluid model, we incorporate linear damping forces at both translational and rotational degrees of freedom. 
@@ -32,6 +32,26 @@ The elastic and damping coefficients used in simulation are summarized in~\autor
 As printing progresses, the number of rod segments and coil-coil and coil-floor contacts grow, as does the cost of simulating each time step. To dramatically reduce computational cost, we exploit the following insight: during VTP printing, the viscous thread rapidly cools and hardens after extrusion. Coils away from the print nozzle are essentially rigid. 
 
 This insight motivates the following rule: upon self‐contact, contacting vertices and edges are marked \emph{frozen}, removing them from subsequent force and kinematic updates. All edges ``older'' than the contacting edge are also frozen since they are bounded by frozen edges and cannot move appreciably. As the thread accumulates contacts, the number of active degrees of freedom stabilizes, leading to a constant-time dynamics update per new extruded vertex. This freezing mechanism, combined with AABB tree collision detection, allows us to perform simulations orders of magnitude faster than without the rule, and 2x-5x faster than real-world printing.
+
+\paragraph{Using \gcode as Simulation Input}
+
+We simulate full print jobs by ingesting raw \gcode toolpaths directly.  
+An extruding \gcode command takes the form \verb|G1 Xx Yy Zz Ff Ee|, where \verb|G1| and the capital letters are command keywords interpreted by the printer, and the lowercase letters denote numeric values: the 3D position \verb|x,y,z| (in mm), the feed rate \verb|f| (in mm/min), and the extrusion amount \verb|e| (in mm of filament).  
+The simulator, like the physical printer, uses the feed rate \verb|f| to determine the nozzle speed, while the velocity direction is inferred from the difference between the current nozzle position and the target position specified in the command.  
+In this way, the extrusion trajectory is fully specified by the \gcode file.  
+We ensure the printer is properly calibrated, such that each position is reached accurately and each commanded millimeter of filament is physically extruded.  
+This results in a ``digital twin'' of the printing process, though not accounting for higher-order effects such as mechanical backlash or position drift.  
+Acceleration, jerk, and other motion planner effects are likewise ignored; we assume constant velocity along each segment with instantaneous direction changes.  
+This simplification is justified by the fact that, in VTP, the nozzle moves at nearly constant speed during deposition, and coiling behavior is dominated by the steady-state feed rate.
+
+\paragraph{Numerical Integration and Stability}
+To ensure numerical stability in this regime, we use a typical rest edge length of \( \ell^k = 0.2~\mathrm{mm} \), balancing geometric accuracy and computational cost.  
+The leapfrog time step is fixed at \( \Delta t = 1 \times 10^{-4}~\mathrm{s} \), chosen to stably resolve the highest-frequency modes present under strong damping.
+This resolution is sufficient to capture the coiling dynamics at relevant print speeds while maintaining convergence of steady-state coil morphologies across a wide range of \vhstar values.
+
+\paragraph{Collision Detection and Contact Handling}
+Our implementation uses continuous-time collision detection (CTCD)~\cite{Evouga2025-jq} combined with an axis-aligned bounding box (AABB) tree to efficiently identify candidate intersections~\cite{Catto2025-sz}. This approach enables robust self-contact resolution even in tightly coiled configurations.
+The AABB tree maintains collision queries at $\mathcal{O}(n \log n)$ complexity but the freezing mechanism ensures that force and motion computations are effectively amortized over a fixed number of active elements, enabling efficient simulations.
 
 \subsubsection{Rendering and Calibration}\label{subsubsec:render_calib}
 

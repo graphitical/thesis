@@ -1,0 +1,452 @@
+\chapter{\texorpdfstring{\texttt{extremal\_algebra.m}}{extremal_algebra.m}}
+\label{appx:extremal_algebra}
+
+\begin{lstlisting}[style=matlabstyle, caption={}]
+clear; close all; clc;
+
+%% Setup
+% a, b, & c are the __positive__ SLM deformations for any of the 3
+% respective SLMs in a unit cell
+syms a b c
+% phi is the angle between the first lattice vector and the second
+% theta is the angle between the lattice vector and the SLM direction
+syms theta phi positive
+assume(theta >= 0 & theta <= pi/2)
+% Linear, Hexagonal, or Square tiling
+assume(phi == 0 | phi == pi/3 | phi == pi/2)
+assume(0 <= a & a <= 1)
+assume(0 <= b & b <= 1)
+assume(0 <= c & c <= 1)
+
+% Generalized symbolic rotation matrix since everything is a rotation of
+% everything else
+R = @(t) [cos(t), -sin(t); sin(t), cos(t)];
+
+%% Standard Lattice definition
+% Lattice vectors We define l1_hat to be along the x-axis. The l2_hat
+% lattice vector is then described by a rotation of l1_hat about the origin
+% by phi radians. l3_hat (for cells with constraining symmetry like 632) is
+% defined as the difference of the two
+l1_hat = sym([1,0]');
+l2_hat = R(phi)*l1_hat;
+l3_hat = l2_hat - l1_hat;
+L = [l1_hat,l2_hat];
+
+% SLM deformed vectors [d1, d2, d3]. SLM DOF is a rotation off of the
+% lattice vector. d{n} is the deformed version of the lattice vector, which
+% is the lattice vector plus the deformation vector from the SLM
+d1 = (eye(2) + a * R(theta)) * l1_hat; % deformation of l1
+d2 = (eye(2) + b * R(theta)) * l2_hat; % deformation of l2
+d3 = (eye(2) + c * R(theta)) * l3_hat; % deformation of l3
+d2star = (eye(2) + c * R(-theta)) * l2_hat; % deformation of l2 for mirror symmetry
+
+% D is the deformation gradient in the lattice coordinate system. For
+% square lattices (e.g., 442) this is the global coordinate system
+% already. For hex/tri lattices (e.g., 632) this is not the global
+% coordinates and will need to be transformed via L to get cartesian
+% deformation
+D = simplify([d1, d2]);
+
+% F0 is the generalized deformation gradient in the global coordinate
+% system. We use F0 so we can substitute different values of theta and phi
+% into it to generate a unique F for each sub case. The D/L (mrdivide(D,L))
+% solves the matrix equation F*L = D where F is the deformation gradient in
+% Cartesian coordinates, L is the description of the lattice vectors in
+% Cartesian coordinates, and D is the deformation gradient of the lattice
+% vectors in lattice coordinates. It is intuitive to describe the
+% deformation in the (partial) lattice coordinate system (D) so we need to
+% transform this into global coordinates. If the lattice is already in the
+% Cartesian coordinate system (i.e., phi = pi/2) then L is the identity
+% matrix and F0 = D. D is the partial lattice coordinates because
+% describing the true deformation in the full lattice coordinates gets
+% complicated, because the lattices are not necessarily orthogonal, but
+% if we were to use D' as the deformation of the lattice in the lattice
+% coordinates then we get F = L * D' * inv(L)
+F0 = simplify(D/L)
+
+%% Generalized Lattice
+disp('==========GENERALIZED LATTICE==========')
+
+% We have a lattice with independent SLMs connected with some angle phi
+% between the two lattice vectors. This can result in a square or if phi is
+% an acute angle it can result in a hex/triagonal grid.
+%{
+
+
+%}
+
+F = F0
+eps = cauchy_strain(F)
+epsVec = [eps(1), eps(4), sqrt(2)*eps(2)]'
+disp(['Conclusion: The easy mode of the generalized lattice ' ...
+    'is dependent on both phi and theta'])
+disp('=======================================')
+
+%% Generalized Square Lattice
+disp('==========GENERALIZED SQUARE LATTICE==========')
+
+% We have a lattice with square lattice spacing (phi = pi/2), but the SLM
+% angle is allowed to rotate. Note, this is a spacing with rotational
+% symmetry only, not mirror symmetry, so 442 symmetry, not 2*22 symmetry.
+% To get 2*22 symmetry we would plug in -theta for the d2 vector
+%{
+
+    O---------O
+    |         |
+ l2 |         |
+    |phi      |
+    O---------O
+        l1
+phi = pi/2
+%}
+
+F = simplify(subs(F0,phi,pi/2))
+eps = cauchy_strain(F)
+epsVec = [eps(1), eps(4), sqrt(2)*eps(2)]'
+disp('Conclusion: There is a smooth transition from bimode to unimode')
+disp('==============================================')
+%% Generalized 3-SLM Constrained Cell
+disp('==========3 SLM CONSTRAINED CELL==========')
+% We have 3 SLMs connected in a triangle with the SLM deformed vector d{n}
+% defined as a rotated vector from the l{n} lattice vector. The
+% significance is that this constrains the motion of the l1 and l2 vectors
+% because the definition of d3 = d2 - d1 which must always be true. We
+% don't have this in the other defintions because we assume that the cell
+% is rotationally symmetric all the way around
+%{
+        O
+       / \
+   l2 /   \ l3
+     /     \ 
+    O-------O
+       l1
+%}
+
+phi0 = pi/3;
+% Solve for constraint of 3rd SLM on the other two to simplify the
+% equations. This should give us two maps, g[1]:b->a and g[2]:c->a
+g = simplify(subs(d3==d2-d1,phi,phi0));
+S = solve(g,[b, c],'ReturnConditions',true)
+
+% Substitute a in for b and c
+F = simplify(subs(F0,[phi,b,c],[phi0,S.b,S.c]));
+
+% Cauchy strain
+eps = cauchy_strain(F);
+epsVec = [eps(1),eps(4),eps(2)*sqrt(2)]'
+disp("Conclusion: Easy mode is not dependent on lattice structure")
+disp('============================')
+
+%% Working from a lattice to S
+q = [a; b];
+
+F = simplify(subs(F0,phi,pi/2));
+eps = cauchy_strain(F);
+epsVoigt = [eps(1,1); eps(2,2); sqrt(2)*eps(1,2)];
+B = simplify(jacobian(epsVoigt, q))
+K = diag([1, 1])
+S0 = B * K * B'
+S = simplify(mandelT(pi/4) * S0 * mandelT(pi/4).')
+
+
+%%
+%{
+Test case, a material with easy strains in the vertical and horizontal
+directions. Also zero Poisson's ratio in these directions
+
+    O---------O
+  ^ |         |
+  | |         |
+  v |phi      |
+    O---------O
+      <----->
+
+phi = pi/2
+theta = 0
+%}
+clc
+% 2*22 UMA 0 degrees, but rotated 45deg from material designer orientation
+C = [ 335499.8067696     -499.99902046  -60103.98569627;
+     -499.99902046  335499.8067696   -60103.98569627;
+     -60103.98569627  -60103.98569627 7994999.91441055];
+disp("Simulated 2*22 0 deg with lattice aligned with XY")
+C = C./max(C(:))
+disp("We clean this up to make it easier for us to solve")
+C = [0.042 0 0;
+     0 0.042 0;
+     0 0 1]
+[v,w] = eig(C)
+
+% Assume first lattice vector is along the x-axis and paramaterized by a
+e1 = a*simplify(subs(e,phi,0));
+% Second lattice vector is allowed to be phi radians rotated from l1 and is
+% parameterized by b
+e2 = b*e;
+
+disp("We look at the linear combinations of the easy mode strains")
+disp("e1 + e2 == v(:,n), where n is the vector for a small eigen value n")
+disp("If we look at the linear combination for the first eigen vector")
+g1 = simplify(e1+e2==v(:,1),"Steps",50);
+sol1 = solve(g1,[a,b,theta,phi]);
+disp("We get 4 solutions")
+S = [a, b, theta, phi;
+    sol1(:).a, sol1(:).b, sol1(:).theta, sol1(:).phi]
+disp("If we look at the solutions for the second eigen vector")
+g2 = simplify(e1+e2==v(:,2),"Steps",50);
+sol2 = solve(g2,[a,b,theta,phi]);
+disp("We get 1 solution")
+S = [a, b, theta, phi;
+    sol2(:).a, sol2(:).b, sol2(:).theta, sol2(:).phi]
+disp("The lattice spacing must agree between the two solutions")
+disp("So we get this")
+S = [a, b, theta, phi;
+     1, 0, 0, pi/2;
+     0, 1, 0, pi/2]
+
+disp("??? How do we solve for the entire thing at the same time ???")
+% G = simplify(g1|g2,"Steps",50);
+% sol3 = solve(G,[a,b,theta,phi]);
+% S = [sol3(:).a, sol3(:).b, sol3(:).theta, sol3(:).phi]
+
+%%
+%{
+Test case, a material with easy strains in the vertical and horizontal
+directions. Also zero Poisson's ratio in these directions
+
+    O---------O
+    |         |
+<-->|         |
+    |phi      |
+    O---------O
+         ^
+         |
+         v
+
+phi = pi/2
+theta = pi/2
+%}
+clc
+% 2*22 UMA 90 degrees, but rotated 45deg from material designer orientation
+C = [8402499.92910539   82499.99936396   -3535.53429604;
+     82499.99936396 8402499.92910539   -3535.53429604;
+    -3535.53429604   -3535.53429604  344999.99999574];
+disp("Simulated 2*22 90 deg with lattice aligned with XY")
+C = C./max(C(:))
+disp("We clean this up to make it easier for us to analyze")
+C = [1 0 0;
+     0 1 0;
+     0 0 .04]
+[v,w] = eig(C)
+
+% Assume first lattice vector is along the x-axis and paramaterized by a
+e1 = a*simplify(subs(e,phi,0));
+% Second lattice vector is allowed to be phi radians rotated from l1 and is
+% parameterized by b
+e2 = b*e;
+
+disp("We look at the linear combinations of the easy mode strains")
+disp("e1 + e2 == v(:,n), where n is the vector for a small eigen value n")
+disp("If we look at the linear combination for the first (and only) eigen vector")
+g1 = simplify(e1+e2==v(:,1),"Steps",50);
+sol1 = solve(g1,[a,b,theta,phi]);
+disp("We get 1 solution")
+S = [a, b, theta, phi;
+    sol1(:).a, sol1(:).b, sol1(:).theta, sol1(:).phi]
+disp("This isn't right! I should get phi = pi/2 and theta = pi/2 and a==b==1")
+disp("At least I'm pretty sure about this")
+
+
+g2 = simplify(e1+e2==v(:,2),"Steps",50)
+sol2 = solve(g2,[a,b,theta,phi])
+
+return
+
+%%
+% What about for an isotropic matrix?
+fprintf("\n\n")
+disp('An isotropic unimode with nu=-1')
+C = generate_isotropic_matrix(-.9999)
+[v,w] = eig(C)
+% Here we can't just solve for the single SLM strain because in this
+% material the three SLMs are all constrained. This should give me a
+% material with 3 SLMs, phi = pi/3 and theta = 0
+% solve(subs(e==v(:,1),phi,0),theta,'Real',true)
+syms theta1 theta2
+e1 = subs(e,[phi, theta],[0, theta1])
+e2 = subs(e,theta,theta2)
+% solve(e1+e2==v(:,1),[phi,theta1,theta2])
+solve(e1+e2==v(:,1))
+
+
+%% 2*22 0 degree
+disp('==========2*22 BI MODE==========')
+% theta = sym(0); % SLM aligned with lattice vector
+% phi = sym(pi/2); % Traditional X/Y Cartesian lattice
+Dtemp=simplify(subs(D)) % Substitute theta and phi into D from above
+F = simplify(subs(Dtemp / L)) % Simplify and transform Dtemp into global coordintes
+eps = 1/2*(F + F.') - eye(2) % Cauchy strain
+detEps = simplify(det(eps))
+eps = [eps(1), eps(4), 2*eps(2)]'
+disp('============================')
+
+%% 2*22 45 degree
+disp('==========2*22 45 Deg BI MODE==========')
+theta = sym(pi/4);
+phi = sym(pi/2);
+Dtemp=simplify(subs(D));
+% transforms the lattice coordinate system deformation Dtemp into the global
+% coordinate displacements F
+F = simplify(subs(Dtemp / L))
+eps = 1/2*(F + F.') - eye(2)
+detEps = simplify(det(eps))
+eps = [eps(1), eps(4), 2*eps(2)]'
+disp('============================')
+
+%% 2*22 90 degree
+disp('==========2*22 UNI MODE==========')
+theta = sym(pi/2);
+phi = sym(pi/2);
+Dtemp=simplify(subs(D));
+F = simplify(subs(Dtemp / L))
+[v,w] = eig(F);
+simplify(v)
+simplify(w)
+eps = 1/2*(F + F.') - eye(2)
+detEps = simplify(det(eps))
+
+eps = [eps(1), eps(4), 2*eps(2)]'
+disp('============================')
+
+%% Experimental Constrained Square Pattern
+% TODO: Figure out which wallpaper group this is
+disp('===========EXPERIMENT============')
+theta = sym(0);
+phi = sym(pi/2);
+Dtemp=simplify(subs(D))
+
+% We constrain so that the length of the side with the 3rd SLM is defined
+% by the other two SLMs
+g = simplify(subs(d3==d2-d1))
+S = solve(g)
+
+Dtemp = simplify(subs(D,S))
+F = simplify(subs(Dtemp / L))
+[v,w] = eig(F)
+eps = 1/2 * (F + F.') - eye(2)
+detEps = simplify(det(eps))
+eps = [eps(1),eps(4),eps(2)*2]'
+return
+%% 632-6 way 90 degrees
+% NULL Mode
+disp('==========NULL MODE==========')
+theta = sym(pi/2);
+phi = sym(pi/3);
+
+g = simplify(subs(d3==d2-d1));
+S = solve(g);
+
+Dtemp = simplify(subs(D,S))
+F = simplify(subs(Dtemp / L))
+[v,w] = eig(F);
+v=simplify(v)
+w
+eps = 1/2 * (F + F.') - eye(2)
+detEps = simplify(det(eps))
+eps = [eps(1),eps(4),eps(2)*2]'
+% No easy strains!
+disp('============================')
+
+%% 632-6 way 0 degrees
+% Uni Mode
+disp('==========UNI MODE==========')
+assume(a, 'positive')
+% theta = sym(0);
+% phi = sym(pi/3);
+
+g = simplify(subs(d3==d2-d1));
+S = solve(g);
+
+Dtemp = simplify(subs(D,S));
+F = simplify(subs(Dtemp / L))
+[v,w] = eig(F);
+v=simplify(v)
+w
+eps = 1/2 * (F + F.') - eye(2)
+detEps = simplify(det(eps))
+eps = [eps(1),eps(4),eps(2)*2]'
+disp('============================')
+
+%% 632-3 way Lattice setup
+syms theta phi
+eta = sqrt(sym(3))/3;
+% eta = 1;
+na = eta * [cos(phi/2),sin(phi/2)].';
+nb = eta * [0, 1].';
+nc = eta * [cos(phi/2),-sin(phi/2)].';
+da = a * R(theta) * na;
+db = b * R(theta) * nb;
+dc = c * R(theta) * nc;
+l1 = na + nc;
+l2 = na + nb;
+d1 = da + dc;
+d2 = da + db;
+D = simplify([l1 + d1, l2 + d2]);
+%% 632-3 way 90 degrees
+% Bi Mode
+disp('==========BI MODE==========')
+
+theta = sym(pi/2);
+phi = sym(pi/3);
+
+Dtemp = simplify(subs(D));
+F = simplify(subs(Dtemp / L))
+[v,w] = eig(F);
+v=simplify(v)
+w
+eps = simplify(1/2 * ( F + F.') - eye(2))
+detEps = simplify(det(eps))
+eps = [eps(1),eps(4),eps(2)*2]'
+disp('============================')
+
+%% 632-3 way 0 degrees
+% Tri Mode
+disp('==========TRI MODE==========')
+
+theta = sym(0);
+phi = sym(pi/3);
+
+Dtemp = simplify(subs(D));
+F = simplify(subs(Dtemp/L))
+[v,w] = eig(F);
+v=simplify(v)
+w
+eps = simplify(1/2*(F+F.') - eye(2))
+detEps=simplify(det(eps))
+eps = [eps(1),eps(4),eps(2)*2]'
+disp('============================')
+
+%%
+function eps = cauchy_strain(F)
+    assert(all(size(F)==2), "F is not 2x2 matrix")
+    eps = simplify(1/2 * (F + F.') - eye(2));
+end
+
+function hfig = plot_displacement(L, D, varargsin)
+    L = subs(L);
+    plot([0, L(1)], [0, L(2)], "Marker", "o")
+    hold on
+    plot([0, L(3)], [0, L(4)], "Marker", "o")
+
+    set(gca, "XLim", [-.2, 1.2])
+    set(gca, "YLim", [-.2, 1.2])
+    axis square
+end
+
+function T = mandelT(theta)
+c = cos(theta);  s = sin(theta);
+T = [ c^2,  s^2,  sqrt(2)*s*c ;     
+      s^2,  c^2, -sqrt(2)*s*c ;     
+     -sqrt(2)*s*c,  sqrt(2)*s*c,  cos(2*theta) ];
+end
+
+\end{lstlisting}

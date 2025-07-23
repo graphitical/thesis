@@ -13,7 +13,7 @@ In this work, we present an automatic pipeline that takes an image as input and 
 The steps of our pipeline are illustrated in~\autoref{fig:workflow}. 
 The user provides a grayscale input image. For each pixel of the image, we query a precomputed sparse look-up table (see Section~\ref{subsec:optimization}) that maps from grayscale values to \vhstar parameters that should be used when printing each of the two lithophane layers. For grayscale values not in the table, we linearly interpolate the \vhstar values of the two nearest entries. For ease of visualization, we encode \vhstar as the red and green channels of an RGB image (the layer's \emph{parameter image}) in Figure~\ref{fig:workflow}. We then generate gcode for each of the two layers, using an empirically-determined optimal toolpath spacing $\Delta s$ for each layer (see Section~\ref{subsec:optimization}). We sample the parameter image \vhstar values to determine the print parameters that should be used for fabricating the lithophane designs (see Section~\ref{subsec:toolpath}).
 
-\subsection{The User Interface}\label{subsec:ui}
+\paragraph{The User Interface}\label{subsec:ui}
 
 We provide a user interface (\autoref{fig:UI}) that gives guidance and feedback when generating the lithophane \gcode from a desired input image.
 
