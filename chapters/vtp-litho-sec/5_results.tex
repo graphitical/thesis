@@ -1,4 +1,5 @@
-\section{Evaluation}\label{sec:results}
+\section{Results \& Discussion}
+\label{sec:results}
 
 In this section, we evaluate our pipeline with fabricated examples and analysis of their similarity with input images (Section~\ref{subsec:results_examples}). In addition, we also compare to standard lithophanes achieved via varying local thicknesses (Section~\ref{subsec:results_std_litho}) and conduct additional experiments to evaluate our parameter discovery process (Section~\ref{subsec:results_pick_LUT_values}).
 
@@ -20,9 +21,10 @@ For each of our samples we compare the the smoothed mean-adjusted expected DPP a
 Each of our samples have values close approximately +0.7, indicating good similarity.
 We report these values in~\autoref{tab:SSIM}.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
     \centering
     \caption{The structural similarity index measures (SSIMs) for DPP maps shown in~\autoref{fig:dark_eval}. A value of +1 indicates perfect correlation, 0 indicates no similarity, and -1 indicates perfect anti-correlation.}
+    \label{tab:SSIM}
     \begin{tabular}{c c}
     \toprule
     Example & DPP SSIM \\
@@ -35,7 +37,6 @@ We report these values in~\autoref{tab:SSIM}.
     SCF Logo & 0.6157 \\
     \bottomrule
     \end{tabular}
-    \label{tab:SSIM}
 \end{table}
 
 \begin{figure}[ht]

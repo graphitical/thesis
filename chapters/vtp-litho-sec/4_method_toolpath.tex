@@ -27,23 +27,115 @@ This subsection describes how we map from $\vtpparams$ values to gcode. Figure~\
 
 %\subsubsection{Print Parameter Space}
 
-\paragraph{Mapping VTP Control Parameters to Print Parameters}
-In this work, we fix both \(D_T\) and \(U\) in Equation~\ref{eq:vhstar} by prescribing the input filament feed rate, which leaves \vstar and \hstar controllable solely through \(F\) and \(H\)---two parameters that correspond directly to machine-level \gcode commands on the 3D printer.  
-A full derivation of these expressions and their relationship to \gcode parameters is provided in \autoref{appx:vtp-gcode}.
-
-\paragraph{Raster Line Spacing \rasterspacing} In addition to \vhstar, the raster spacing \rasterspacing---the center-to-center spacing between adjacent deposition lines---plays a critical role in the overall geometry of the printed layer.  
-When \rasterspacing approaches the coil diameter, coils merge and occlude more light.  
-If spacing exceeds the coil radius \coilR, gaps appear between lines, increasing transmission.
-
 % Although \vhstar are continuous inputs, the resulting structures fall into visually distinct morphological regimes.  
 % We classify these coiling modes by simulating and printing representative samples across the \vhstar space, then grouping them based on coil closure, regularity, and spacing.  
 % This classification yields discrete structural modes, consistent with prior work~\citep{brun_liquid_2015, yuk_new_2018}, including translating coils, alternating coils, and equidimensional patterns.  
 % In this work, we restrict our attention to the two most stable and light-modulating regimes: translating and alternating coils.  
 % These modes produce consistent, self-contained coil structures that are well-suited for grayscale modulation in VTP lithophanes.
 
-\subsubsection{Toolpath Generation}
+% \subsubsection{Toolpath Generation}
 %To produce printable lithophanes from grayscale images, we developed an automatic toolpath generator that converts pixel intensity into spatially-varying coiling parameters for the two layers, which then get converted to \gcode files ready for printing and simulation.
 
 Each layer consists of evenly spaced raster lines. Because local transmission is directly tied to coiling morphology, we must ensure consistent coil size and density throughout the print. Abrupt transitions from starts, stops, or directional changes can result in irregular coiling diameters that degrade optical fidelity. To suppress these artifacts, we construct a single continuous toolpath that travels through every raster line of every layer while continuously extruding, which helps maintain steady-state extrusion dynamics that is important for VTP. In addition, we rotate raster orientation 90\degree between layers to promote optical uniformity and prevent directional bias in coil geometry.
 
-Once the the global raster scan path is generated, it is then subsampled at regular increments. At each point the corresponding \vstar and \hstar values are extracted from the parameter image to generate the appropriate \gcode commands (see \autoref{appx:vtp-gcode}). A complete mathematical specification of the rasterization procedure along with implementation details is provided in \autoref{appx:raster}.
+Once the the global raster scan path is generated, it is then subsampled at regular increments. At each point the corresponding \vstar and \hstar values are extracted from the parameter image to generate the appropriate \gcode commands (see \autoref{appx:vtp-gcode}).
+% A complete mathematical specification of the rasterization procedure along with implementation details is provided in \autoref{appx:raster}.
+
+\paragraph{Algorithm Overview}
+
+Each layer \( k \in \mathbb{N} \) of the print (in this work $N=2$) consists of a series of raster lines with consistent travel and step directions. Let \( W \) and \( H \) denote the width and height of the printing domain, and let \( \Delta x \) and \( \Delta y \) denote the fixed raster spacing in the \( x \) and \( y \) directions, respectively. We focus here on the planar rasterization logic and omit vertical positioning, as the \( z \)-coordinate is determined separately from the VTP parameter \hstar.
+
+The image is subdivided into local evaluation regions (the coarseness of which is a user parameter), and each region is mapped to image coordinates to extract a local grayscale value. This value is used to query the LUT (the precomputed lookup table) that maps grayscale to discrete sets of candidate \vtpparams combinations. The raster spacing \rasterspacing---the center-to-center spacing between adjacent deposition lines---is fixed within each layer but may vary across layers to modulate transmission dynamic range.
+When \rasterspacing approaches the coil diameter, coils merge and occlude more light.  
+If spacing exceeds the coil radius \coilR, gaps appear between lines, increasing transmission.
+
+\paragraph{Layer Construction and Raster Line Positioning}
+
+The first layer begins at the origin \( \mathbf{r}_0^{(1)} = (0, 0) \) and proceeds with raster lines oriented in the \( \hat{\mathbf{x}} \) direction and stepped in the \( \hat{\mathbf{y}} \) direction. The number of raster lines required to fill a given layer in the step direction is given by
+\[
+n^{(k)} =
+\begin{cases}
+\left\lfloor \frac{H}{\Delta y} \right\rfloor + 1 & \text{if } k \bmod 2 = 1 \\
+\left\lfloor \frac{W}{\Delta x} \right\rfloor + 1 & \text{if } k \bmod 2 = 0
+\end{cases}.
+\]
+
+Letting \( j \in \{0, \ldots, n^{(k)} - 1\} \) index the raster lines within layer \( k \), the travel direction alternates as:
+\[
+\mathbf{t}_j^{(k)} = (-1)^j \cdot \mathbf{t}_0^{(k)}.
+\]
+
+The axis of travel alternates between layers:
+\[
+\text{Axis}(\mathbf{t}_0^{(k)}) =
+\begin{cases}
+\hat{\mathbf{x}} & \text{if } k \bmod 2 = 1 \\
+\hat{\mathbf{y}} & \text{if } k \bmod 2 = 0
+\end{cases}.
+\]
+
+For the first layer, we initialize \( \mathbf{t}_0^{(1)} = \hat{\mathbf{x}} \) and \( \mathbf{s}^{(1)} = \hat{\mathbf{y}} \). The sign of the step direction is chosen so that the raster lines advance into the image domain.
+
+For each subsequent layer \( k > 1 \), the raster begins from the endpoint of the previous layer:
+\[
+\mathbf{r}_0^{(k)} = \mathbf{r}_\text{end}^{(k-1)}.
+\]
+
+The axis of travel follows the alternating pattern, but the sign of the initial travel direction \( \mathbf{t}_0^{(k)} \) depends on the coordinate of the previous endpoint along the new raster axis. For example, if \( \text{Axis}(\mathbf{t}_0^{(k)}) = \hat{\mathbf{y}} \) and the \( y \)-coordinate of \( \mathbf{r}_\text{end}^{(k-1)} \) is \( H \), then we set \( \mathbf{t}_0^{(k)} = -\hat{\mathbf{y}} \) to raster downward.
+
+The step direction \( \mathbf{s}^{(k)} \) is orthogonal to the travel direction and its sign is set to move inward from the starting corner:
+\[
+\mathbf{s}^{(k)} =
+\begin{cases}
+\pm \hat{\mathbf{y}} & \text{if } \text{Axis}(\mathbf{t}^{(k)}) = \hat{\mathbf{x}} \\
+\pm \hat{\mathbf{x}} & \text{if } \text{Axis}(\mathbf{t}^{(k)}) = \hat{\mathbf{y}}
+\end{cases},
+\]
+where the sign is determined by the remaining coordinate of \( \mathbf{r}_0^{(k)} \). For example, if the raster begins at \( x = 0 \), then \( \mathbf{s}^{(k)} = \hat{\mathbf{x}} \); if it begins at \( x = W \), then \( \mathbf{s}^{(k)} = -\hat{\mathbf{x}} \).
+
+Raster lines proceed from the basepoint as:
+\[
+\mathbf{r}_j^{(k)} = \mathbf{r}_0^{(k)} + j \cdot \rasterspacing^{(k)} \cdot \mathbf{s}^{(k)},
+\]
+where
+\[
+\rasterspacing^{(k)} =
+\begin{cases}
+\Delta y^{(k)} & \text{if } \text{Axis}(\mathbf{s}^{(k)}) = \hat{\mathbf{y}} \\
+\Delta x^{(k)} & \text{if } \text{Axis}(\mathbf{s}^{(k)}) = \hat{\mathbf{x}}
+\end{cases}.
+\]
+
+In the simplest case, the raster spacing is uniform across all layers, with \( \Delta x^{(k)} = \Delta y^{(k)} = \delta \) for all \( k \), where \( \delta \) is a user-specified constant.
+
+Each raster line \( j \) travels a distance \( \rasterlength^{(k)} \) in the direction \( \mathbf{t}_j^{(k)} \), where the raster length is:
+\[
+\rasterlength^{(k)} =
+\begin{cases}
+W & \text{if } \text{Axis}(\mathbf{t}_j^{(k)}) = \hat{\mathbf{x}} \\
+H & \text{if } \text{Axis}(\mathbf{t}_j^{(k)}) = \hat{\mathbf{y}}
+\end{cases}.
+\]
+
+\paragraph{Parameter Sampling and \gcode Generation}
+In this work, we fix both \(D_T\) and \(U\) in Equation~\ref{eq:vhstar} by prescribing the input filament feed rate, which leaves \vstar and \hstar controllable solely through \(F\) and \(H\)---two parameters that correspond directly to machine-level \gcode commands on the 3D printer.  
+A full derivation of these expressions and their relationship to \gcode parameters is provided in \autoref{appx:vtp-gcode}.
+
+The raster pattern is subsampled at even increments \(\Delta r\). At each of these refined points, the image's red and green values are sampled for the current layer to determine the \vstar and \hstar at that point. The \vstar and \hstar pair are then used to determine relevant \gcode commands to realize the desired VTP structure.
+
+Once the target \vhstar and \rasterspacing fields are assigned, the corresponding motion commands are generated by inverting the nondimensional parameters using the derivations in this appendix for \verb|x| and \verb|y| \gcode values and \autoref{appx:vtp-gcode} for \verb|z|, \verb|e|, and \verb|f| \gcode values.
+
+
+
+The resulting \gcode file contains no retractions or travel moves to preserve steady-state coiling dynamics. Instead, a priming line is emitted from the print bed origin \((0,0)\) to the image start location to initiate extrusion cleanly. The image is assumed to be centered on the bed, and all raster motion is continuous within and across layers.
+
+\paragraph{Toolpath Continuity and Alternating Raster Orientation}
+
+The endpoint of layer \( k \) is given by the termination point of the final raster line \( j = n^{(k)} - 1 \), and serves as the starting point for layer \( k + 1 \). This recursive construction defines a single continuous thread that traverses every raster line of every layer, alternating raster orientation between layers while preserving path continuity and ensuring inward coverage of the domain.
+
+This construction ensures that the full toolpath is continuous in space, traverses every raster line of every layer in a single uninterrupted thread, and rotates raster orientation between layers to homogenize optical transmission properties in the final print. The alternating pattern distributes coiling effects isotropically in the plane, promoting uniform light scattering and preserving the intended tonal values of the source image.
+
+% \paragraph{Mapping VTP Control Parameters to Print Parameters}
+
+
+% \paragraph{Raster Line Spacing \rasterspacing} 

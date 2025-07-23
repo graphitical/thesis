@@ -4,7 +4,7 @@
   \centering
   \includegraphics[width=\textwidth]{figures/litho/teaser_v2.pdf}
   % \Description[]{}
-  \caption[VTP lithophane samples]{Lithophane designs fabricated with viscous thread printing. The three rows show, from top to bottom, the original photograph/artwork, the quantized input used for lithophane generation, and the finished lithophanes illuminated from the rear. Left to right: \textbf{Mona Lisa}, quantized to 2 levels; \textbf{M.C. Esher's \emph{Sky and Water I}}, quantized to 3 gray levels; \textbf{Albert Einstein}, quantized to 3 gray levels; \textbf{West Highland Terrier}, quantized to 3 gray levels; \textbf{``Cameraman''}, quantized to 4 gray levels; \textbf{the Symposium on Computational Fabrication (SCF) Logo}, quantized to 4 gray levels.}
+  \caption[VTP lithophane samples]{Lithophane designs fabricated with viscous thread printing. The three rows show, from top to bottom, the original photograph/artwork, the quantized input used for lithophane generation, and the finished lithophanes illuminated from the rear. Left to right: \textbf{Mona Lisa}, quantized to 2 levels; \textbf{M.C. Escher's \emph{Sky and Water I}}, quantized to 3 gray levels; \textbf{Albert Einstein}, quantized to 3 gray levels; \textbf{West Highland Terrier}, quantized to 3 gray levels; \textbf{``Cameraman''}, quantized to 4 gray levels; \textbf{the Symposium on Computational Fabrication (SCF) Logo}, quantized to 4 gray levels.}
   \label{fig:teaser}
 \end{figure}
 
@@ -52,11 +52,11 @@ We demonstrate our system's capabilities by producing a wide range of lithophane
 % % contribution
 % we propose the system that does that
 
-\section{Background on Viscous Thread Instability and Printing}
-When you squeeze bottled honey onto a slice of toast, the stream of honey coils, loops, and self-intersects. The physics of this buckling and coiling of a falling viscous filament has been studied extensively~\cite{Brun2015-qm} and is called the \emph{viscous thread instability} (VTI). For a moving nozzle extruding a given viscous material, the morphology of the coil pattern is governed by two dimensionless parameters \vstar and \hstar,
-\begin{equation}
-    \vstar = \frac{F}{U}\,,\, \hstar = \frac{H}{D_T} \label{eq:vhstar}
-\end{equation}
-where \( F \) is the nozzle translation speed, \( U \) is the extrusion (outbound thread) speed, \( H \) is the nozzle height above the ground, and \( D_T \) is the diameter of the extruded thread~\cite{Yuk2018-br}. \vstar and \hstar respectively tune coil frequency and lateral radius~\cite{Yuk2018-br,Brun2015-qm}.
+% \section{Background on Viscous Thread Instability and Printing}
+% When you squeeze bottled honey onto a slice of toast, the stream of honey coils, loops, and self-intersects. The physics of this buckling and coiling of a falling viscous filament has been studied extensively~\cite{Brun2015-qm} and is called the \emph{viscous thread instability} (VTI). For a moving nozzle extruding a given viscous material, the morphology of the coil pattern is governed by two dimensionless parameters \vstar and \hstar,
+% \begin{equation}
+%     \vstar = \frac{F}{U}\,,\, \hstar = \frac{H}{D_T} \label{eq:vhstar}
+% \end{equation}
+% where \( F \) is the nozzle translation speed, \( U \) is the extrusion (outbound thread) speed, \( H \) is the nozzle height above the ground, and \( D_T \) is the diameter of the extruded thread~\cite{Yuk2018-br}. \vstar and \hstar respectively tune coil frequency and lateral radius~\cite{Yuk2018-br,Brun2015-qm}.
 
-\emph{Viscous thread printing} (VTP) exploits VTI by extruding molten polymer from a moving nozzle so that rapidly solidifying coils stack into a three-dimensional foam structures. As in the more common fused deposition modeling, VTP deposits one layer of coils at a time. In this paper, we consider a simple back-and-forth rasterization toolpath, with spacing $\rasterspacing$ between lines of the toolpath. The coils in the first printed layer form an orderly pattern that follows the predictions of VTI theory, but as coils land on one another, stochastic self-contact produces open-cell foams that can be treated as homogenized materials~\cite{Lipton2010-nd,Lipton2016-cr,Emery2021-xm}. Within each layer, the $\vhstar$ parameters can be varied to modulate the foam's material properties.
+% \emph{Viscous thread printing} (VTP) exploits VTI by extruding molten polymer from a moving nozzle so that rapidly solidifying coils stack into a three-dimensional foam structures. As in the more common fused deposition modeling, VTP deposits one layer of coils at a time. In this paper, we consider a simple back-and-forth rasterization toolpath, with spacing $\rasterspacing$ between lines of the toolpath. The coils in the first printed layer form an orderly pattern that follows the predictions of VTI theory, but as coils land on one another, stochastic self-contact produces open-cell foams that can be treated as homogenized materials~\cite{Lipton2010-nd,Lipton2016-cr,Emery2021-xm}. Within each layer, the $\vhstar$ parameters can be varied to modulate the foam's material properties.

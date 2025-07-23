@@ -5,13 +5,13 @@
 Metamaterials are artificially structured materials whose macroscopic properties arise primarily from their engineered microarchitecture rather than the intrinsic properties of their constituent materials~\cite{Greaves2011-je, Bertoldi2017-yx, Soukoulis2011-ww, Cummer2016-cj, Suresh-Kumar2021-nr, Kadic2019-pl}.  
 By designing the size, shape, and arrangement of unit elements at length scales below the relevant characteristic length of the physics targeted, metamaterials can exhibit responses---such as negative refractive index, negative Poisson’s ratio, or extreme stiffness contrasts---not observed in conventional materials.
 
-\subsection{Mechanical Metamaterials}
+\paragraph{Mechanical Metamaterials}
 Mechanical metamaterials apply this architectural paradigm to tailor quasi-static and dynamic mechanical behavior.  
 Through careful unit-cell design and topology control, one can achieve features such as auxetic behavior (negative Poisson’s ratio)~\cite{Bertoldi2017-yx, Grima2000-ln}, tunable stiffness~\cite{Zhai2018-xl, Yang2019-fc, Yang2022-zd}, bandgap engineering for vibration isolation~\cite{Kadic2019-pl, Norris2009-np, Chen2025-pj}, and handed-shearing auxetic behaviors~\cite{Lipton2018-um}.
 These systems leverage mechanisms including bistable elements, re-entrant geometries, and hierarchical lattices to realize responses beyond the capabilities of homogeneous solids.
 
 %-----------------------------------------------------------------------
-\section{Extremal Mechanical Metamaterials}  
+\paragraph{Extremal Mechanical Metamaterials}  
 Within the broader landscape of mechanical metamaterials lies a subclass termed \emph{extremal materials} whose effective responses coincide with the theoretical bounds of linear elasticity, as dictated by the eigenvalues and eigenvectors of the homogenized elasticity tensor \( C \)~\cite{Milton1995-rd}.  
 These bounds emerge from discrete, low–energy \emph{``zero'' modes} --- deformation patterns that cost vanishing elastic energy --- whose activation, coordination, or reconfiguration can, in principle, approximate any admissible linear-elastic behavior~\cite{Milton1995-rd}.  
 Extremal materials are conventionally classified by the number of compliant directions (near-zero eigenvalues) where a \emph{nullmode} is perfectly rigid, a \emph{unimode} has one compliant direction, a \emph{bimode} has two compliant directions and so on up to \emph{hexamodes} in 3D.
@@ -36,7 +36,7 @@ Addressing this gap remains critical for translating extremal mechanical metamat
 \section{Viscous Thread Printing (VTP)}
 \label{sec:bgnd-vtp}
 
-\subsection{Rheology and Material Prerequisites}
+\paragraph{Rheology and Material Prerequisites}
 Viscous Thread Printing (VTP) exploits the viscous-thread instability (VTI)—the coiling seen when honey drizzles onto toast—where a falling filament spontaneously loops instead of depositing linearly.  
 Extensive work has characterized VTI via experiments, theory, and simulation~\cite{Yuk2018-br, Ribe2006-vz, Ribe2022-dq, Brun2012-ii, Brun2015-qm, Morris2008-nk, Maleki2004-hx, Bergou2010-fj}, yet almost all studies treat one-dimensional coils in low-surface-tension fluids that interpenetrate.  
 Such assumptions exclude thermally driven polymer melts extruded during 3D printing, where successive coils sit on, rather than merge with, previous layers.  
@@ -48,22 +48,17 @@ Physically entangled networks underpin functions across scales, from protein fol
 While microscale entanglement can be programmed chemically~\cite{Sulkowska2020-qk, Dabrowski-Tumanski2017-yl}, macroscopic analogues—metallic-wire foams and non-woven fiber mats—lack spatial precision, limiting mechanical tunability~\cite{Zhang2013-wy, Tan2009-ce, Kuts2024-pn}.  
 By enabling voxel-scale placement of an entangled filament, VTP bridges this gap, allowing mechanical performance to be tuned through path design rather than material chemistry alone.
 
-\subsection{Printer Hardware and Process Parameters}
-The coiling behavior is parameterized via two dimensionless groups~\cite{Yuk2018-br}: the height ratio
+\paragraph{Printer Hardware and Process Parameters}
+The coiling behavior is parameterized via two dimensionless groups~\cite{Yuk2018-br}: the height and speed ratios
 \begin{equation}
-\hstar = \frac{H}{D_T},
-\label{eq:bgnd-hstar}
-\end{equation}
-and the speed ratio
-\begin{equation}
-\vstar = \frac{F}{U},
-\label{eq:bgnd-vstar}
+\hstar = \frac{H}{D_T}\;\quad\text{and}\quad\;\vstar = \frac{F}{U}
+\label{eq:vhstar}
 \end{equation}
 where $H$ is the nozzle height above the substrate, $D_T$ is the extruded filament diameter (including die swell effects), $F$ is the nozzle translation speed, and $U$ is the speed of the filament leaving the nozzle.
-By varying $H$ and $F$ (and thus $H^*$ and $V^*$), VTP can produce coils ranging from tight, high-density loops to loose, open structures, controlling local stiffness with minimal parameters.
+By fixing $D_T$ and $U$ and varying $H$ and $F$ (and thus $H^*$ and $V^*$), VTP can produce coils ranging from tight, high-density loops to loose, open structures, controlling local stiffness with minimal parameters.
 A detailed derivation of translating \vhstar{} into \gcode is given in \autoref{appx:vtp-gcode}.
 
-\subsection{Examples of VTP in Published Work}
+\paragraph{Examples of VTP in Published Work}
 Early VTP studies established the relationship between homogeneous \vhstar{} and bulk stiffness~\cite{Lipton2016-cr, Emery2021-xm}.  
 Subsequent work introduced spatial gradients in \vhstar{} to locally tailor stiffness and developed models to predict effective modulus and layer height as functions of \vhstar{}~\cite{Emery2023-jx, Emery2024-bb}.  
 These advances expose a broad, compatible design space for multi-phase VTP foams---achieving stiffness contrasts on the order of $10^2{:}1$---yet leave open the question of how best to pattern this space to realize prescribed mechanical responses.  
@@ -76,17 +71,18 @@ Moreover, these strategies underutilize VTP’s inherent ability to continuously
 
 Inverse Homogenization casts microstructure design as a PDE-constrained optimization on a periodic unit cell to match prescribed effective properties captured by an effective elasticity matrix of the metamaterial.  
 The typical formulation minimizes an objective
-\begin{align}
+\begin{align*}
 \min_{\rho(\mathbf{x})} \quad &f\bigl(C(\rho)\bigr)& \\
 \text{s.t.}\quad &\nabla\!\cdot\sigma = \mathbf{0}\; \\
 &\sigma = C(\rho)\,\varepsilon\; \\
 &\rho(\mathbf{x})\in[0,1] \\
 & g_i(\rho) \le 0
-\end{align}
+\end{align*}
 where $\mathbf{x}$ is the spatial coordinate, $\rho$ is the material density field, $C(\rho)$ the homogenized matrix, $f$ is some scalar function on $C(\rho)$, e.g., deviations from a target tensor $C^\text{target}$ or scalar properties such as Poisson's ratio $\nu$, and $g_i$ represent some number of additional constraints $0\leq i < N$ such as an explicit isotropy constraint or minimum bulk modulus~\cite{Sigmund1994-qf, Andreassen2014-en, Bendsoe1988-hx}.
 Key challenges include avoiding gray regions and checkerboard patterns, typically mitigated via density penalization, filtering, and projection schemes~\cite{Andreassen2014-tc, Wang2011-gy}.  
 High phase contrast designs approach theoretical bounds but exacerbate manufacturability issues---thin walls and disconnected features—necessitating further regularization~\cite{Hammond2021-ir, Bendsoe2002-im}.
 
+\paragraph{Extremal Materials via IH}
 To create extremal materials, researchers often optimize scalar proxies---such as Poisson’s ratio or the bulk-to-shear modulus ratio---while imposing additional constraints to guide the microstructure toward the boundaries of feasible extremal behavior~\cite{Andreassen2014-tc, Chen2018-hc}.  
 However, since extremal materials arise directly from the eigenstructure of the elasticity tensor $C$, it is conceptually more natural to design by targeting its eigenvalues and eigenvectors rather than derived scalar summaries.  
 Despite this, few studies leverage eigenanalysis of $C$ as the primary optimization driver. 
