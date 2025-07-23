@@ -12,14 +12,65 @@
 
 \titlepage
 
-\abstract{This is my abstract}
+\abstract{
+Modern digital design tools offer vast creative freedom, yet a persistent gap remains between conceptual designs and their physical realization, particularly for advanced materials and designs. 
+This challenge is acute for metamaterials, whose novel properties are derived from complex, fine-scale architecture that is often difficult to design for and manufacture. 
+This dissertation argues that design tools should directly translate a user's high-level intent into physical form by managing complexity on two fronts: abstracting complex material behavior into simple, programmable controls, and embedding the physics of the fabrication process directly into the design environment.
+This approach treats physical realization not as a downstream constraint but as an integral design parameter, enabling more expressive, accessible, and efficient workflows.
+
+To substantiate this claim, this thesis presents three interlocking contributions that integrate computational design with advanced manufacturing:
+
+First, to address the design complexity of metamaterials, I introduce a framework that abstracts complex mechanical behaviors into simple, programmable primitives. 
+This work uses compliant straight-line mechanisms (SLMs) as reconfigurable building blocks that explicitly encode zero-energy deformation modes. 
+By coordinating these SLMs with planar symmetries, I demonstrate the ability to deterministically program and smoothly interpolate between all 2D extremal classes (nullmode, unimode, bimode, and trimode), enabling in-situ, reversible tuning of emergent properties like Poisson’s ratio and chirality without costly re-computation.
+
+Second, I present Fabrication-Directed Entanglement (FDE), which combines the previous work on simplifying metamaterial design with topology optimization and viscous thread printing (VTP) to computationally design and fabricate monolithic foam metamaterials with spatially patterned entanglement. 
+By translating intended directions of compliance and rigidity into optimized density fields and controlled VTP coiling patterns, FDE produces single-filament structures exhibiting targeted anisotropy, extreme Poisson’s ratios, and significant chirality-driven normal-shear coupling---behaviors previously inaccessible in uniform or multi-material entangled foams.
+
+Third, to demonstrate the generality of this fabrication-aware approach beyond mechanics, I extend the VTP-based design methodology to the optical domain. 
+I present a computational pipeline for creating foam-based lithophanes where light transmission is controlled by spatially varying the foam's porosity. 
+This work leverages a calibrated physical simulation of the VTP process and a photorealistic rendering pipeline to automate the translation of digital images into manufacturable, uniform-thickness structures with programmed optical properties.
+
+Collectively, these projects demonstrate that abstracting low-level fabrication and material physics into process-aware computational tools expands the space of what can be designed and built. By algorithmically integrating the means of production into the act of creation, this work provides a pathway toward more powerful and intuitive design systems for complex physical objects.
+}
 
 \tableofcontents
 \listoffigures
 
-\acknowledgments{I would like to acknowledge...}
+\acknowledgments{
+First and foremost, I would like to express my deepest gratitude to my advisor, Professor Jeffrey Lipton. 
+His guidance, support, and mentorship were instrumental in shaping my return to academia. 
+I am particularly grateful for his willingness to give me the freedom to explore my ideas fully. 
+Navigating graduate school is a challenge, and it would have been immeasurably harder without his support.
 
-\dedication{This work is dedicated to...}
+I would also like to extend my sincere thanks to my reading committee members: Professor Gilbert Bernstein, Professor Lucas Meza, and Professor Adriana Schulz. 
+Their feedback and challenging questions have significantly improved the quality of this dissertation. 
+I am especially thankful to Professor Schulz for her guidance and enthusiasm for the work in \autoref{chpt:vtp-litho}; to Professor Meza for his instruction on the mechanics of materials and their characterization; and to Professor Bernstein for his sharp intuition, which found the gaps in my work and pushed me to make my arguments stronger.
+
+I am also deeply grateful to the mentors I have had throughout my professional and academic career. 
+A heartfelt thanks to Professor~Etienne Vouga, who spent countless hours with me; without his support, my numerical methods and C++ skills would be lacking. 
+To my team at the Texas Instruments Printed Electronics Research Lab: Dr.~Ben Cook, Dr.~Scott Summerfelt, and Sean Chang. 
+And finally, to my first research family at the Georgia Tech Research Institute's Advanced Concepts Lab: Drew Kerr, Jacob Houck, Brian Holman, Roger Hasse, Glenn Hopkins, and of course, Mr. James Skala, my first and most ardent supporter. 
+The impact Jim has had on me as a researcher and the ability to complete this PhD cannot be overstated. 
+
+This work also would not have been possible without the contributions of my collaborators. 
+I am particularly indebted to Dr.~Yuxuan Mei, my co-author on the work presented in \autoref{chpt:vtp-litho}. 
+Having started our PhDs in the same cohort, we began working together immediately, where her exceptional C++ experience and enthusiasm for fabrication were instrumental in getting our project started on the right foot and carrying it through to the end.
+I would also like to thank Professor Molly Carton for her clever intuition to implement the dovetail mechanism and her help with motion tracking for the work in \autoref{chpt:slm}, both of which were critical and without them the work on reconfigurable extremal materials would have been greatly diminished.
+
+I am also grateful to the undergraduate students whom I had the privilege to mentor. To Jyoti Lama: our work on converting \gcode to DER structures deepened my understanding of the model I was working with. To Tom Zimet, Aditya Patil, Sam Moorhouse, Jake Simeroth, Almond Lau, and Marco Santonil: your help with the design and implementation of the SLMs was invaluable. To Vivek Sarkar and Masa Fan-Nakura: leading two exceptional students to their own first-authored publication was a deeply rewarding experience. Our work developing the VTP slicer was groundbreaking and massively impactful for the lab. To Brett Emery, who started as my undergraduate mentee and is now I call a colleague: your enthusiasm, excellent questions, and knack for 3D printing accelerated the the lab's work substantially.
+
+This research also benefited immensely from the collegial and stimulating environment of the Transformative Robotics Lab. I want to thank my lab mates---Prof. Molly Carton, Dr. Sawyer Thomas, Dr. Ian Good, Jakub Kowalewski, Brett Emery, and Jacob Miske---for the countless discussions, shared frustrations, and collaborative problem-solving sessions.
+
+This research was generously supported by National Science Foundation Grant Nos. 2212049 and 2035717, a gift from the Ford Motor company, and by the Murdock Charitable Trust through Grant No. 201913596.
+
+Finally, on a personal note, I would like to thank my friends and family for their unwavering support. 
+To my parents, David and Sharon Revier, thank you for everything. 
+To my wife Carly, who quickly learned that ``just five more minutes'' could mean anything from ``I’ll be right down'' to ``see you tomorrow,'' and still stuck with me through it all. 
+And to my daughter Ridley, who always graciously reminded me that there is a world outside the lab.
+}
+
+\dedication{To my parents, my wife, and my daughter. Thank you for your steadfast belief in me.}
 
 % \section{Dedication}
 
