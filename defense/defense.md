@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: your-theme
+theme: gaia
 paginate: true
 ---
 
