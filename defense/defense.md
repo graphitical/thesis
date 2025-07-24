@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: gaia
+theme: your-theme
 paginate: true
 ---
 
@@ -13,6 +13,9 @@ August 1st, 2025
 
 Committee: 
 Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
+
+---
+
 
 ---
 
@@ -55,6 +58,25 @@ This treats physical realization as an integral design parameter, not an afterth
 * **Metamaterials**: Properties from structure, not just substance. 
 * **Extremal Materials**: A subclass that reaches the theoretical bounds of linear elasticity, defined by their zero-energy "soft" modes. 
 * **Viscous Thread Printing (VTP)**: A 3D printing method that uses coiling instability to create open-cell foam structures from a single filament. 
+
+---
+# Title
+## Title 2
+### Title 3
+_Italics_
+**Bold**
+~~Strike~~
+
+![bg right](./figures/slm/fig1-1.png)
+
+---
+## Background: Metamaterials
+
+---
+## Background: Extremal Materials
+
+---
+## Background: Viscous Thread Printing (VTP)
 
 ---
 
