@@ -3,18 +3,6 @@ marp: true
 theme: defense
 paginate: true
 math: katex
-header: |
-    **Intro**
-    **Background**
-    **Repr. 2D Metamtaerials**
-    **FDE**
-    **VTP Lithophanes**
-    **Synthesis**
-    **Conclusion**
-footer: |
-    **Test 1**
-    **Test 2**
-    **Test 3**
 ---
 <!-- _class: title -->
 # Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
@@ -26,6 +14,13 @@ footer: |
 > Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
 
 ---
+<!-- header: |
+        <span class="current">**Intro**</span>
+        **SLM**
+        **FDE**
+        **Litho**
+        **Conclusion**
+        -->
 
 # The Core Problem
 
@@ -55,7 +50,6 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 This treats physical realization as an integral design parameter, not something to be dealt with later.
 
 ---
-<!-- header: 'Roadmap' -->
 # 
 1. **Background**
 2. **Reprogrammable 2D Extremal Metamaterials**
@@ -66,7 +60,6 @@ This treats physical realization as an integral design parameter, not something 
 `Make this visual and put in the corner`
 
 ---
-<!-- header: 'Background' -->
 
 # Core Background Concepts
 
@@ -166,8 +159,14 @@ $$
 
 ---
 
-<!-- header: 'Reprogrammable 2D Extremal Metamaterials' -->
 <!-- _class: title -->
+<!-- header: |
+        **Intro**
+        <span class="current">**SLM**</span>
+        **FDE**
+        **Litho**
+        **Conclusion**
+        -->
 # Part I: Reprogrammable 2D Extremal Metamaterials
 
 ---
@@ -362,8 +361,14 @@ $$
 * **But...** these are still attached to rigid lattice construction and are not completely arbitrary.
 
 ---
-<!-- header: 'Fabrication-Directed Entanglement' -->
 <!-- _class: title -->
+<!-- header: |
+        **Intro**
+        **SLM**
+        <span class="current">**FDE**</span>
+        **Litho**
+        **Conclusion**
+        -->
 # Part II: Fabrication-Directed Entanglement
 
 ---
@@ -571,7 +576,14 @@ This offers a generalizable fabrication-aware design philosophy.
 
 ---
 <!-- _class: title -->
-<!-- header: 'VTP Lithophanes' -->
+<!-- header: |
+        **Intro**
+        **SLM**
+        **FDE**
+        <span class="current">Litho</span>
+        **Conclusion**
+        -->
+
 # Part III: Computational Design of Foam Lithophanes
 
 ---
@@ -761,14 +773,21 @@ They achieve comparable contrast with a much dimmer backlight.
 
 ---
 
+
 # Conclusion
 
 - We demonstrated a complete, fabrication-aware pipeline for exploiting the optical properties of VTP. 
 - The core philosophy is general: abstract complex physics (light transmission) into a simple control (grayscale value) and embed a process model (VTP sim) to achieve the goal. 
 
 ---
-<!-- header: 'Synthesis \& Conclusion' -->
 <!-- _class: title -->
+<!-- header: |
+        **Intro**
+        **SLM**
+        **FDE**
+        **Litho**
+        <span class="current">**Conclusion**</span>
+        -->
 
 # Synthesis & Conclusion
 
