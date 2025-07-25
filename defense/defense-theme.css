@@ -14,6 +14,62 @@ img {
     border-radius: 0;
 }
 
+/* ===== Header ===== */
+/* Hide timeline on title slide */
+section.title>header {
+    display: none;
+}
+
+section>header {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    display: flex;
+    height: var(--header-height);
+    font-size: var(--header-font-size, var(--font-size));
+    z-index: 1;
+}
+
+
+section>header>* {
+    position: relative;
+    --_bg-color: var(--bg-color, var(--darker-primary));
+    --radius: calc(var(--header-height) / 2);
+
+    flex: 1;
+    height: 100%;
+    line-height: calc(var(--header-height) / 2);
+    text-align: center;
+    font-weight: initial;
+    background-color: var(--_bg-color);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0 var(--text-padding);
+    z-index: 2;
+}
+
+/*
+section>header>*:nth-child(n+2) {
+    --radius-space: calc(.5 * var(--radius));
+    margin-left: calc(-2 * var(--radius-space));
+    padding-left: calc(var(--text-padding) + var(--radius-space));
+}
+
+section>header>*:nth-child(1) {
+    --_bg-color: var(--darkest-primary);
+    text-align: left;
+    z-index: 3;
+}
+
+section>header>*:last-child {
+    --_bg-color: var(--primary);
+    text-align: right;
+    border-radius: 0;
+    z-index: 1;
+} */
+
+/* ===== Two Columns ===== */
+
 /* Layout for two-column slides */
 section.two-cols {
     display: grid;

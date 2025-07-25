@@ -3,7 +3,18 @@ marp: true
 theme: defense
 paginate: true
 math: katex
-footer: ''
+header: |
+    **Intro**
+    **Background**
+    **Repr. 2D Metamtaerials**
+    **FDE**
+    **VTP Lithophanes**
+    **Synthesis**
+    **Conclusion**
+footer: |
+    **Test 1**
+    **Test 2**
+    **Test 3**
 ---
 <!-- _class: title -->
 # Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
@@ -15,7 +26,6 @@ footer: ''
 > Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
 
 ---
-<!-- header: 'Intro' -->
 
 # The Core Problem
 
@@ -27,6 +37,9 @@ This is especially true for **metamaterials**, whose properties come from comple
 # Thesis
 
 > Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability from the designer.
+>
+> Making it more accessible to people who lack SME
+> Reframe as accelerating not "offloading"
 
 ---
 # Thesis (in plain terms)
@@ -49,6 +62,8 @@ This treats physical realization as an integral design parameter, not something 
 3. **Fabrication-Directed Entanglement (FDE) for Designing Chiral and Anisotropic Metamaterial Foams**
 4. **Computational Design of 3D Printed Foam Lithophane Structures**
 5. **Conclusion**
+
+`Make this visual and put in the corner`
 
 ---
 <!-- header: 'Background' -->
@@ -92,6 +107,8 @@ $$
 
 ![alt text](./figures/misc/rubberband.png)
 
+`Drive home that the representation is a tensor and we analyze it under linear algebra. Put actual matrix form.`
+
 ---
 <!-- _class: two-cols -->
 
@@ -116,17 +133,27 @@ Extremal materials are defined by the number of relatively small eigenvalues:
 
 ---
 
+![alt text](image-3.png)
+
+Bring FDE paper Figure 1 Forward
+
+---
+
 <!-- _class: two-cols -->
 
 # Viscous Thread Printing (VTP)
 
+
 <div class="left">
+
+`Here's how I generate these metamaterials. Almost all metamaterials are constructed from lattices, but we use this stochastic process. VTP is a proces of introducing structure via a stochastic process`
 
 $$
 \Large
 \begin{aligned}
 V^* &= \frac{F}{U} \\
-H^* &= \frac{H}{D_T}
+H^* &= \frac{H}{D_T} \\
+\Delta s &\approx D_C
 \end{aligned}
 $$
 
@@ -135,6 +162,10 @@ $$
 ![](./figures/misc/VTP_nozzle.png)
 
 ---
+# Viscous Thread Simulation
+
+---
+
 <!-- header: 'Reprogrammable 2D Extremal Metamaterials' -->
 <!-- _class: title -->
 # Part I: Reprogrammable 2D Extremal Metamaterials
@@ -176,6 +207,8 @@ I constructed an SLM with rotational symmetry and a dovetail mechanical system t
 ![](./figures/slm/S-cad-array-1.png)
 
 ---
+<!-- _class: image-with-title -->
+# KI2: Reprogrammable Stiffness Measurements
 
 ![](./figures/slm/fig1(c-d).png)
 
@@ -189,7 +222,7 @@ I constructed an SLM with rotational symmetry and a dovetail mechanical system t
 ---
 <!-- _class: image-with-title --->
 
-# Square Tiling and Symmetry
+# KI3: Square Tiling and Symmetry
 
 ![](./figures/slm/S-tiling(b).png)
 
@@ -197,13 +230,15 @@ I constructed an SLM with rotational symmetry and a dovetail mechanical system t
 ---
 <!-- _class: image-with-title --->
 
-# Hexagonal Tiling and Symmetry
+# KI3: Hexagonal Tiling and Symmetry
 
 ![center](./figures/slm/S-tiling(c).png)
 
 ---
 <!-- _class: two-cols -->
 # Key Insight 4: An Analytical Model
+
+`Include F matrix instead of text`
 
 <div>
 
@@ -223,7 +258,7 @@ $$
 ---
 <!-- _class: two-cols -->
 
-# 2*22 Model
+# KI4: 2*22 Model
 
 $$
 \begin{aligned}
@@ -250,7 +285,7 @@ $$
 ---
 <!-- _class: two-cols -->
 
-# 442 Model
+# KI4: 442 Model
 
 $$
 \begin{aligned}
@@ -333,7 +368,7 @@ $$
 
 ---
 
-# Motivation: From Abstract Design to Physical Foam
+# Motivation: Applying Abstract Design Principals to Physical Form
 
 How can we take abstract, topology-optimized (TO) designs and turn them into monolithic foams with programmed mechanical behaviors?
 
@@ -349,7 +384,7 @@ How can we take abstract, topology-optimized (TO) designs and turn them into mon
 
 TO generates a density field; VTP prints coils with varying density to realize spatial stiffness patterns.
 
-This is Fabrication-Directed Entanglement.
+This is _Fabrication-Directed Entanglement_.
 
 </div>
 
@@ -400,7 +435,7 @@ This gives us a few nice properties:
 
 <!-- _class: two-cols -->
 
-# Inverse Homogenization Scheme
+# KI2: Inverse Homogenization Scheme
 
 $$
 \Large
@@ -433,18 +468,72 @@ $$
 
 <!-- _class: image-with-title -->
 
-# Target Eigenstructures $(V)$
+# KI2: Target Eigenstructures $(V)$
 
 ![](./figures/fde/bases.png)
 
+---
+
+
+<!-- _class: two-cols -->
+
+# Key Insight 3: Post-Fabrication Calibration Material
+
+<div class="left">
+
+- VTP is inherently limited by its coil size $R_C$ and must account for that error before or after modeling.
+- We peform a post-fabrication calibration factor 
+
+</div>
+
+<div class="right">
+
+$$
+\Large
+\min_{P \in \{E_{max}, E_{min}, \nu, \beta, \chi\}} \sum_{d \in D} \sum_{p \in \{E_1, E_2, \nu_{12}, \nu_{21}\}} w_p \left(\frac{p_{\text{sim}}(P) - p_{\text{measured}}}{p_{\text{measured}}}\right)^2
+$$
+where $D$ is the set of designs we printed and $w_p$ is a per property weighting factor.
+
+</div>
+
+<!-- notes:
+$w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{21}\}$
+-->
 
 ---
+<!-- _class: two-cols -->
+
+# KI3: Pre- and Post-Fabrication Calibration Material Properties
+
+<div class="left">
+
+  ![](./figures/fde/pre-post-fab-cal.png)
+
+</div>
+
+<div class="right">
+
+![](./figures/fde/S3-1.png)
+
+
+</div>
+
+---
+
 <!-- _class: image-with-title -->
 <!-- Add V matrices to this image -->
 
-# Result 1: Unique Topologies 
+# Result 1: Unique Topologies and Properties
 
 ![](./figures/fde/fig2-1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# R1: Material Property Values
+
+![](./figures/fde/mat-props.png)
+
 
 ---
 <!-- _class: image-with-title -->
@@ -453,12 +542,23 @@ $$
 
 ![](./figures/fde/fig4-1.png)
 
+`show individually and then toghet?`
+
 ---
+
+
 <!-- _class: image-with-title -->
 
 # Punchline: Programmed Chirality
 
 ![](./figures/fde/fig3-1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# Punchline: Programmed Chirality
+
+![](./figures/fde/chirality-zoomed.png)
 
 ---
 
@@ -475,70 +575,202 @@ This offers a generalizable fabrication-aware design philosophy.
 # Part III: Computational Design of Foam Lithophanes
 
 ---
+<!-- _class: two-cols -->
+# Motivation: Generalizing the Approach to Optics
 
-### Ch. 5 Motivation: Generalizing the Approach to Optics
+<div class="left">
 
-Can we create 3D printed lithophanes by varying **porosity** instead of thickness? 
-
-**Advantages:**
+**Advantages of VTP Lithophanes:**
 * Greater light transmission. 
 * Uniform thickness for structural integrity. 
 * Image is hidden when not backlit. 
 
-![bg right:40% fit](figures/litho_concept.png)
+</div>
+
+<div class="right">
+
+![](./figures/litho/teaser_v2-1.png)
+
+</div>
+
+---
+<!-- _class: two-cols -->
+# Key Insight 1: Porosity Encodes Brightness
+
+<div class="left">
+
+Varying the local porosity of VTP foams directly modulates light transmission, allowing us to program grayscale values while maintaining uniform thickness.
+
+</div>
+
+<div class="right">
+
+![](./figures/litho/photography_setup.png)
+
+</div>
 
 ---
 
-### Key Idea: Control Light via Porosity
+<!-- _class: two-cols -->
 
-We use VTP to create foams where light transmission is controlled by the local density of the filament coils. 
+# Key Insight 2: Structured Sweep Builds the LUT
 
-The challenge: the relationship between VTP print parameters ($V^*, H^*$) and perceived brightness is complex and non-linear. 
+<div class="left">
 
----
+A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, enabling direct lookup from desired grayscale to print settings.
 
-### Technique: A Calibrated Sim-to-Real Pipeline
+</div>
 
-We developed a pipeline that uses a fast, custom physics simulation of VTP and a photorealistic renderer to predict the brightness for a given set of print parameters. 
+<div class="right">
 
-This creates a Look-Up Table (LUT) that maps a desired grayscale value to the VTP parameters needed to produce it. 
+![](./figures/litho/layout.png)
 
-![w:1000px](figures/5.2.png)
-
----
-
-### Result: High-Fidelity Foam Lithophanes
-
-The system automatically translates digital images into manufacturable, uniform-thickness VTP toolpaths. 
-
-We fabricated a range of examples from quantized images with up to four distinct gray levels.
-
-![w:1000px](figures/5.1.png)
+</div>
 
 ---
 
-### Punchline: Higher Transmittance than Standard Lithophanes
+<!-- _class: two-cols -->
+# Key Insight 3: Sim‑to‑Real Calibration Ensures Fidelity
+
+<div class="left">
+
+Calibrating the photorealistic renderer against physical prints closes the sim‑to‑real gap, so predicted brightness matches the fabricated foam.
+
+</div>
+
+<div class="right">
+
+![](./figures/litho/render_calibration.png)
+
+---
+
+<!-- _class: two-cols -->
+
+# KI3: Quantifying Grayscale
+
+<div class="left">
+
+We care about dark pixel percentage (DPP) where 
+
+$$
+DPP = \frac{N_{dark}}{N_{dark} + N_{light}}
+$$
+and 
+$$
+\begin{aligned}
+N_{dark} &= \sum_{i} (p_i < 80) \\
+N_{light} &= \sum_{i} (p_i > 160) \\
+\end{aligned}
+$$
+
+</div>
+
+<div class="right">
+
+![](./figures/litho/compare_composite.png)
+
+</div>
+
+<!-- notes:
+- Because VTP is chaotic we cannot guarantee exact match between coiling structure.
+- That's OK! We really care about grayscale value so if we match grayscale histograms then we've hit our target
+-->
+
+---
+
+<!-- _class: image-with-title -->
+# KI3: DPP Error by $(V^*,H^*,\Delta s)$
+
+<div class="right">
+
+![](./figures/litho/compare_grayscale_black_white_ratio_percentage.png)
+
+</div>
+
+---
+
+<!-- _class: image-with-title -->
+
+# Key Insight 4: A Simplified Design Flow and Interface
+
+<div>
+
+![](./figures/litho/workflow_v1-1.png)
+
+</div>
+
+---
+
+<!-- _class: image-with-title -->
+# KI4: User Interface
+
+<div>
+
+![](./figures/litho/user_interface-1.png)
+
+</div>
+
+---
+
+<!-- _class: image-with-title -->
+# Result 1: VTP Grayscale Spread
+
+![](./figures/litho/most_different_combinations_ratio_5.png)
+
+---
+
+<!-- _class: image-with-title -->
+
+# R1: Post-Fabrication Calibration
+
+![](./figures/litho/recalibration_v3-1.png)
+
+---
+
+<!-- _class: two-cols -->
+
+# Result 2: High-Fidelity Foam Lithophanes
+
+<div class="left">
+
+![](./figures/litho/dark_evaluation_v3-1.png)
+
+</div>
+
+<div class="right">
+
+![alt text](image.png)
+
+</div>
+
+---
+<!-- _class: image-with-title -->
+# R2: Structural Similarity Index Measure
+
+![alt text](image-1.png)
+
+---
+<!-- _class: two-cols -->
+# Result 3: Higher Transmittance than Standard Lithophanes
 
 Our VTP lithophanes transmit significantly more light than standard, thickness-varying lithophanes made from the same material.
 
-* **VTP:** 12.9% (dark) to 44.8% (light) 
-* **Standard:** 0.9% (dark) to 17.5% (light) 
-
 They achieve comparable contrast with a much dimmer backlight. 
 
-![w:1000px](figures/5.11.png)
+![alt text](image-2.png)
 
 ---
 
-### Ch. 5 Conclusion
+# Conclusion
 
-* We demonstrated a complete, fabrication-aware pipeline for creating optical metamaterials. 
-* The core philosophy is general: abstract complex physics (light transmission) into a simple control (grayscale value) and embed a process model (VTP sim) to achieve the goal. 
+- We demonstrated a complete, fabrication-aware pipeline for exploiting the optical properties of VTP. 
+- The core philosophy is general: abstract complex physics (light transmission) into a simple control (grayscale value) and embed a process model (VTP sim) to achieve the goal. 
 
 ---
+<!-- header: 'Synthesis \& Conclusion' -->
+<!-- _class: title -->
 
-## Synthesis & Conclusion
-**(Chapter 6)**
+# Synthesis & Conclusion
 
 ---
 
@@ -546,11 +778,21 @@ They achieve comparable contrast with a much dimmer backlight.
 
 This work presents a coherent methodology for designing complex physical objects:
 
-1.  **Chapter 3: Abstract the Goal.** We created an intuitive language (SLMs) to express complex mechanical intent. 
-2.  **Chapter 4: Embed Fabrication Physics.** We used that language as input for a tool (FDE) that understands the nuances of VTP to create novel mechanical foams. 
-3.  **Chapter 5: Generalize the Philosophy.** We applied the same pattern—abstracting physics and embedding a process model—to a completely different domain (optics). 
+1.  **Part I: Abstract the Goal.** We created an intuitive language (SLMs) to express complex mechanical intent. 
+2.  **Part II: Embed Fabrication Physics.** We used that language as input for a tool (FDE) that understands the nuances of VTP to create novel mechanical foams. 
+3.  **Part III: Generalize the Philosophy.** We applied the same pattern—abstracting physics and embedding a process model—to a completely different domain (optics). 
 
-**Thesis Revisited:** By algorithmically integrating the means of production into the act of creation, we enable more expressive, accessible, and efficient design workflows. 
+**Thesis Revisited:** Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability from the designer.
+
+---
+# TODO
+
+1. Add slide on VTP simulation
+2. More videos, SLMs/VTP
+3. Who will be using this work? 
+4. Additional background per section
+5. SLMs can produce a chiral material
+6. 
 
 ---
 
@@ -580,11 +822,13 @@ This work presents a coherent methodology for designing complex physical objects
 
 **Funding:** NSF, Ford Motor Company, Murdock Charitable Trust 
 
-**Questions?**
+---
+<!-- _class: title -->
+
+# Questions?
 
 ---
----
-
+<!-- _class: title -->
 # Backup Slides
 
 ---
