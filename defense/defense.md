@@ -1,170 +1,275 @@
 ---
 marp: true
-theme: gaia
+theme: defense
 paginate: true
+math: katex
+footer: ''
 ---
+<!-- _class: title -->
+# Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
 
-## Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
+## Daniel Revier
 
-**Daniel Lee Revier**
-
-Dissertation Defense
-August 1st, 2025
-
-Committee: 
-Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
-
----
-
+> ### August 1st, 20225
+>Committee: 
+> Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
 
 ---
+<!-- header: 'Intro' -->
 
-## The Core Problem
+# The Core Problem
 
 There is a persistent gap between what we can design digitally and what we can realize physically.
 
 This is especially true for **metamaterials**, whose properties come from complex architectures that are hard to design and build. 
 
-![bg right:40% fit]()
+---
+# Thesis
+
+> Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability from the designer.
 
 ---
+# Thesis (in plain terms)
 
-## Thesis
+Design tools should _directly_ guide a user's intention into physical form by handling two kinds of difficult tasks:
 
-Design tools should directly translate a user's high-level intent into physical form by managing complexity on two fronts:
+1.  **Predicting the physics of the fabrication process** directly into the design tool. 
+   
+2.  **Simplifying complex behaviors** into simple, programmable controls. 
 
-1.  **Abstracting complex material behavior** into simple, programmable controls. 
-2.  **Embedding the physics of the fabrication process** directly into the design environment. 
+<br>
 
-This treats physical realization as an integral design parameter, not an afterthought. 
-
----
-
-## Roadmap: Three Contributions
-
-1.  **A New Design Abstraction**
-    A framework for programming metamaterial properties using reconfigurable Straight-Line Mechanisms (SLMs). 
-
-2.  **Fabrication-Aware Mechanics**
-    A method to design and 3D print entangled foams with targeted anisotropy and chirality. 
-
-3.  **Fabrication-Aware Optics**
-    A computational pipeline to create foam-based lithophanes by controlling porosity. 
+This treats physical realization as an integral design parameter, not something to be dealt with later.
 
 ---
+<!-- header: 'Roadmap' -->
+# 
+1. **Background**
+2. **Reprogrammable 2D Extremal Metamaterials**
+3. **Fabrication-Directed Entanglement (FDE) for Designing Chiral and Anisotropic Metamaterial Foams**
+4. **Computational Design of 3D Printed Foam Lithophane Structures**
+5. **Conclusion**
 
-## Background: Key Concepts
+---
+<!-- header: 'Background' -->
+
+# Core Background Concepts
 
 * **Metamaterials**: Properties from structure, not just substance. 
-* **Extremal Materials**: A subclass that reaches the theoretical bounds of linear elasticity, defined by their zero-energy "soft" modes. 
 * **Viscous Thread Printing (VTP)**: A 3D printing method that uses coiling instability to create open-cell foam structures from a single filament. 
 
 ---
-# Title
-## Title 2
-### Title 3
-_Italics_
-**Bold**
-~~Strike~~
 
-![bg right](./figures/slm/fig1-1.png)
+# Metamaterials
 
----
-## Background: Metamaterials
+![](./figures/misc/metamaterials.png)
 
----
-## Background: Extremal Materials
-
----
-## Background: Viscous Thread Printing (VTP)
 
 ---
 
-## Part I: Reprogrammable Materials via Straight-Line Mechanisms
-**(Chapter 3)**
+<!-- _class: two-cols -->
+
+# Viscous Thread Printing (VTP)
+
+
+$$
+\begin{aligned}
+V^* &= \frac{F}{U} \\
+H^* &= \frac{H}{D_T}
+\end{aligned}
+$$
+
+![](./figures/misc/VTP_nozzle.png)
+
+---
+<!-- header: 'Reprogrammable 2D Extremal Metamaterials' -->
+<!-- _class: title -->
+# Part I: Reprogrammable 2D Extremal Metamaterials
 
 ---
 
-### Ch. 3 Motivation: Designing for Extremality is Hard
+# Motivation: Designing Metamaterials is Difficult
 
-Designing microstructures to achieve specific extremal properties is a complex, non-intuitive inverse problem.  Each new target response often requires a new, bespoke design effort. 
+Designing microstructures to achieve specific properties is a complex, non-intuitive inverse problem.  Each new target response often requires a new, bespoke design effort. 
 
 **My question:** Can we simplify this? Can we create a single, intuitive building block to program all 2D extremal behaviors?
 
 ---
 
-### Key Idea: The Straight-Line Mechanism (SLM)
+<!-- _class: two-cols -->
 
-The SLM is a compliant mechanism with one, and only one, direction of easy motion (a zero mode). It is inherently a unimodal extremal material. 
+# Key Insight 1: Zero Energy Mode Deformation
 
-I designed a rotationally symmetric, reprogrammable SLM. By rotating it in place, you reprogram the zero mode. 
+<div class="left">
 
-![bg right:40% fit](figures/3.1_abcd.png)
+The straight line mechanism (SLM) has one direction of motion with low energy. _It is inherently an unimodal extremal material._
+
+</div>
+
+![](./figures/slm/fig1(a-b).png)
+
+
+---
+<!-- _class: two-cols -->
+
+# Key Insight 2: Design for Reprogrammability
+
+<div class="left">
+
+I constructed an SLM with rotational symmetry and a dovetail mechanical system to allow continuous rotation in situ.
+
+</div>
+
+![](./figures/slm/S-cad-array-1.png)
 
 ---
 
-### Technique: Composing Zero Modes with Symmetry
+![](./figures/slm/fig1(c-d).png)
 
-By embedding these SLMs into 2D lattices (square, hexagonal), we can coordinate their individual zero modes to produce a desired global extremal behavior. 
+---
+<!-- _class: image-with-title --->
 
-The overall lattice structure is preserved; only the internal SLMs rotate. 
+# Key Insight 3: Tiling, Parameterization, and Symmetry
 
-![bg right:40% fit](figures/3.1_efg.png)
+![](./figures/slm/S-tiling(a).png)
+
+---
+<!-- _class: image-with-title --->
+
+# Square Tiling and Symmetry
+
+![](./figures/slm/S-tiling(b).png)
+
+
+---
+<!-- _class: image-with-title --->
+
+# Hexagonal Tiling and Symmetry
+
+![center](./figures/slm/S-tiling(c).png)
+
+---
+<!-- _class: two-cols -->
+# Key Insight 4: An Analytical Model
+
+<div>
+
+We can express the Voigt strain 
+$\varepsilon=[\varepsilon_{xx}, \varepsilon_{yy}, \gamma_{xy}]^T$ parameterized by the degrees of freedom (DOFs) $q$ and then find an analytical model for the compliance matrix $S$ with spring constant matrix $K=\text{diag}(k_a,k_b)$ where $k_a$ and $k_b$ are the spring constants of the individual SLMs.
+
+</div>
+
+$$
+\begin{aligned}
+q &= [a,b]^T \\
+\varepsilon(\theta) &= B(\theta)q \\
+S(\theta) &= B(\theta)K^{-1}B(\theta)^T\\
+\end{aligned}
+$$
+
+---
+<!-- _class: two-cols -->
+
+# 2*22 Model
+
+$$
+\begin{aligned}
+    K &= \text{diag}(1,1) \\
+    B(\theta)_{2^*22}&=
+    \begin{bmatrix}
+        \cos(\theta) & 0 \\
+        0 & \cos(\theta) \\
+        \sin(\theta) & \sin(\theta)
+    \end{bmatrix} 
+    \\
+    S(\theta)_{2*22} &= 
+    \frac{1}{2}
+    \begin{bmatrix}
+        1+\sin(2\theta) & \cos(2\theta) & 0 \\
+        \cos(2\theta) & 1-\sin(2\theta) & 0 \\
+        0 & 0 & 2\cos(2\theta) + 2
+    \end{bmatrix}
+\end{aligned}
+$$
+
+![](./figures/slm/2star22_CAD.png)
+
+---
+<!-- _class: two-cols -->
+
+# 442 Model
+
+$$
+\begin{aligned}
+    K &= \text{diag}(1,1) \\
+    B(\theta)_{442} &= 
+    \begin{bmatrix}
+        \cos(\theta) & 0 \\
+        0 & \cos(\theta) \\
+        \sin(\theta) & -\sin(\theta)
+    \end{bmatrix} 
+\\
+    S(\theta)_{442} &= 
+    \frac{1}{2}
+    \begin{bmatrix}
+        1 & \cos(2\theta) & -\sin(2\theta) \\
+        \cos(2\theta) & 1 & \sin(2\theta) \\
+        -\sin(2\theta) & \sin(2\theta) & 2\cos(2\theta) + 2
+    \end{bmatrix}
+\end{aligned}
+$$
+
+![](./figures/slm/442_CAD.png)
 
 ---
 
-### Result 1: A Zoo of Materials from One Lattice
-
-A single square lattice can produce a variety of orthotropic materials by simply rotating the SLMs.
-
-![w:1000px](figures/3.1e.png)
+# Results
 
 ---
 
-### Result 2: Spanning the Isotropic Extremal Set
+# Result 1: A Zoo of Metamaterials
 
-Using two types of hexagonal tiling, we can numerically realize all four isotropic extremal classes: nullmode, unimode, bimode, and trimode. 
+![](./figures/slm/fig1(e-g).png)
 
-![w:1000px](figures/3.1_fg.png)
+<!-- notes:
+- Two distinct classes of materials that are easily parameterized.
+- Continuously span negative to positive Poisson's ratio for square materials.
+- Cover all 2D extremal types for isotropic materials, which has never been done before.
+-->
+
+---
+<!-- _class: image-with-title -->
+# Result 2: Continuously Interpolating Property Space
+
+
+![](./figures/slm/fig2-1.png)
+
+---
+<!-- _class: image-with-title -->
+# Punchline: Spanning the Extremal Gamut
+
+![](./figures/slm/fig3-1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# Demo: Spatially Programmable Composites
+
+![](./figures/slm/fig4-1.png)
 
 ---
 
-### Result 3: Continuously Interpolating Property Space
-
-Because the SLMs rotate continuously, the material properties vary smoothly. The same lattice can be dialed from negative to positive Poisson's ratio or from achiral to chiral. 
-
-![w:1000px](figures/3.7.png)
-
----
-
-### Punchline: Spanning the Extremal Gamut
-
-The normalized eigenvalue space shows how these materials transition smoothly from bimodal to unimodal, tracing the theoretical boundary of extremal behavior. 
-
-This framework can access the full range of possible 2D mechanical responses.
-
-![bg right:40% fit](figures/3.8a.png)
-
----
-
-### Demo: Spatially Programmable Composites
-
-By varying the SLM orientation ($\theta$) field across a single lattice, we can create programmable composites for applications like soft robotics. 
-
-![w:1000px](figures/3.9.png)
-
----
-
-### Ch. 3 Conclusion
+# Reprogrammable 2D Extremal Metamaterials Conclusion
 
 * SLMs provide a simple, geometric way to program zero modes. 
 * This framework enables continuous, reversible tuning of extremal properties in a single structure. 
-* **But...** these are abstract designs. How do we physically *manufacture* such complex structures?
+* I have shown that metamaterial design based on directions of compliance is a valid and robust method for metamaterial construction
+* **But...** these are still attached to rigid lattice construction and are not completely arbitrary.
 
 ---
-
-## Part II: Fabrication-Directed Entanglement
-**(Chapter 4)**
+<!-- header: 'Fabrication-Directed Entanglement' -->
+<!-- _class: title -->
+# Part II: Fabrication-Directed Entanglement
 
 ---
 
