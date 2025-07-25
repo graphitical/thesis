@@ -18,13 +18,21 @@ img {
 section.two-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: 0rem 1rem;
     align-items: center;
 }
 
-/* Title spans full width */
+/* Tighten the slide title bottom margin */
 section.two-cols>h1 {
     grid-column: span 2;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+/* Pull up all 2nd-level headers inside the two-col grid */
+section.two-cols h2 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
 }
 
 /* Optional image scaling if inside .left/.right divs */
@@ -34,12 +42,17 @@ section.two-cols img {
     max-height: 35vh;
 }
 
-/* Basic helpers for semantic left/right labeling */
+section.two-cols .left h2,
+section.two-cols .right h2 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
 .left,
 .right {
     display: flex;
     flex-direction: column;
-    justify-content: top;
+    justify-content: flex-start;
     height: 100%;
 }
 

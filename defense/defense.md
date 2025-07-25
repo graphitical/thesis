@@ -55,8 +55,8 @@ This treats physical realization as an integral design parameter, not something 
 
 # Core Background Concepts
 
-* **Metamaterials**: Properties from structure, not just substance. 
-* **Viscous Thread Printing (VTP)**: A 3D printing method that uses coiling instability to create open-cell foam structures from a single filament. 
+* **Metamaterials**: Properties from structure
+* **Viscous Thread Printing (VTP)**: Structure from flow
 
 ---
 
@@ -64,6 +64,55 @@ This treats physical realization as an integral design parameter, not something 
 
 ![](./figures/misc/metamaterials.png)
 
+---
+
+# Homogenization Techniques
+
+---
+<!-- _class: two-cols -->
+
+# Linear Elasticity
+
+<div class="left">
+
+$$
+\Huge
+\sigma = C \varepsilon \quad \text{or} \quad \varepsilon = S \sigma
+$$
+
+<br>
+<br>
+
+$$
+\huge
+C = S^{-1}
+$$
+
+</div>
+
+![alt text](./figures/misc/rubberband.png)
+
+---
+<!-- _class: two-cols -->
+
+# Extremal Mechanical Metamaterials
+
+<div class="left">
+
+Extremal materials are defined by the number of relatively small eigenvalues:
+
+- Nullmode: 0 small eigenvalues
+- Unimode: 1 small eigenvalue
+- Bimode: 2 small eigenvalues
+- Trimode: 3 small eigenvalues
+
+</div>
+
+<div class="right">
+
+`Some picture here?`
+
+</div>
 
 ---
 
@@ -71,13 +120,17 @@ This treats physical realization as an integral design parameter, not something 
 
 # Viscous Thread Printing (VTP)
 
+<div class="left">
 
 $$
+\Large
 \begin{aligned}
 V^* &= \frac{F}{U} \\
 H^* &= \frac{H}{D_T}
 \end{aligned}
 $$
+
+</div>
 
 ![](./figures/misc/VTP_nozzle.png)
 
@@ -223,10 +276,6 @@ $$
 
 ---
 
-# Results
-
----
-
 # Result 1: A Zoo of Metamaterials
 
 ![](./figures/slm/fig1(e-g).png)
@@ -238,11 +287,22 @@ $$
 -->
 
 ---
-<!-- _class: image-with-title -->
+<!-- _class: two-cols -->
 # Result 2: Continuously Interpolating Property Space
 
+<div class="left">
 
+## FEA Modeled and Fit
+![](./figures/slm/S-FEA_model_comparison-1.png)
+
+</div>
+
+<div class="right">
+
+## Fabricated, Tested, and Fit
 ![](./figures/slm/fig2-1.png)
+
+</div>
 
 ---
 <!-- _class: image-with-title -->
@@ -273,70 +333,146 @@ $$
 
 ---
 
-### Ch. 4 Motivation: From Abstract Design to Physical Foam
+# Motivation: From Abstract Design to Physical Foam
 
-How can we physically realize complex topologies, especially those with fine features or requiring high-contrast materials?
+How can we take abstract, topology-optimized (TO) designs and turn them into monolithic foams with programmed mechanical behaviors?
 
-**My idea:** Instead of fighting the stochastic nature of a fabrication process, let's leverage it. Can we use the controlled coiling of Viscous Thread Printing (VTP) to create foams with programmed entanglement? 
-
----
-
-### Key Idea: Fabrication-Directed Entanglement (FDE)
-
-FDE integrates computational design (Topology Optimization) with advanced manufacturing (VTP).
-
-The optimizer creates a density map. The VTP process realizes this map by spatially varying coiling patterns (dense vs. sparse) from a single, continuous filament. 
-
-![w:1000px](figures/4.1.png)
+**My question:** Can we harness the controlled coiling instability of Viscous Thread Printing (VTP) to embed directional stiffness and chirality directly into a single-material foam?
 
 ---
 
-### Technique: Targeting Eigenstructures
+<!-- _class: two-cols -->
 
-Instead of optimizing for scalar properties (like Poisson's ratio), we optimize for a target **eigenstructure** (principal directions and stiffnesses) inspired by Ch. 3. 
+# Key Insight 1: TO + VTP = FDE
 
-This allows us to directly specify desired anisotropy or coupled behaviors.
+<div class="left">
 
-![w:1000px](figures/4.4_modes.png)
+TO generates a density field; VTP prints coils with varying density to realize spatial stiffness patterns.
 
----
+This is Fabrication-Directed Entanglement.
 
-### Result 1: Targeted Anisotropy & Bulk Response
+</div>
 
-FDE successfully produced foams with programmed anisotropy ($E_1/E_2 \approx 1.87$) , low Poisson's ratio ($\nu \approx 0.06$) , and high Poisson's ratio ($\nu \approx 0.56$).
+<div class="right">
 
-![w:1000px](figures/4.4_abc_fabricated.png)
+![](./figures/fde/fig1-1.png)
 
----
-
-### Result 2: Programmed Chirality & Normal-Shear Coupling
-
-By targeting a coupled vertical-shear strain, the optimizer *discovered* a chiral topology. 
-
-This is the first demonstration of programmed chirality in a monolithic foam from a single filament. 
-
-![bg right:40% fit](figures/4.4d_fabricated.png)
+</div>
 
 ---
 
-### Punchline: Making it Real
+<!-- _class: two-cols -->
 
-The fabricated chiral foam exhibits significant normal-shear coupling ($\eta_{212} \approx 0.72$), matching the design intent.  Vertical compression produces a clear, coupled shear deformation.
+# Key Insight 2: Targeting Eigenstructures
 
-![w:1000px](figures/4.5.png)
+<div class="left">
+
+By specifying the desired eigenvalues and eigenvectors we can easily target any $C$ 
+(or $S$) matrix.
+
+1. $V$ sets the directions we care about
+2. $\Lambda$ sets the stiffness of those directions
+
+</div>
+
+<div class="right">
+
+$$
+\huge
+\begin{aligned}
+C &= V \Lambda V^T
+\end{aligned}
+$$
+
+</div>
+
+<!-- notes:
+REMEMBER! Extremal behavior is defined by the eigenstructure of the stiffness or compliance matrices ($C$ or $S$ respectively).
+
+C is a symmetric positive definite matrix.
+This gives us a few nice properties:
+1. V must be orthogonal
+2. All eigenvalues are real and non-negative
+-->
 
 ---
 
-### Ch. 4 Conclusion
 
-* FDE successfully translates high-level directional stiffness goals into manufacturable, monolithic foams. 
-* It unlocks complex behaviors like programmed chirality, previously inaccessible in these materials. 
-* **But...** is this fabrication-aware philosophy general? Can it apply beyond mechanics?
+<!-- _class: two-cols -->
+
+# Inverse Homogenization Scheme
+
+$$
+\Large
+\begin{aligned} \min_{\rho} \quad & {\lVert \hat{M} - T^* \rVert}_F^2 \ \\
+\text{s.t.} \quad & K(\rho)u = f \\
+\quad & g_n(\rho) \le 0
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\hat{M} &= 
+\begin{cases}
+\displaystyle C/{\lVert C\rVert}_2, & \text{for unimode}\\
+\displaystyle S/{\lVert S\rVert}_2, & \text{for bimode}
+\end{cases} \\
+\Lambda &= \text{diag}(a, 1, 1),~a\ll 1\\
+T^* &= V \Lambda V^T\\
+\end{aligned}
+$$
+
+<!-- notes:
+- I found I didn't need to do normal volume or minimum bulk to work within our bounds of 30:1
+- We normalize by the spectral norm (which for SPD C is the largest eigenvalue)
+- This means we can specify lambda easily with the largest eigenvalue of 1
+
+-->
 
 ---
 
-## Part III: Computational Design of Foam Lithophanes
-**(Chapter 5)**
+<!-- _class: image-with-title -->
+
+# Target Eigenstructures $(V)$
+
+![](./figures/fde/bases.png)
+
+
+---
+<!-- _class: image-with-title -->
+<!-- Add V matrices to this image -->
+
+# Result 1: Unique Topologies 
+
+![](./figures/fde/fig2-1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# Result 2: Efficient Exploration of the Material Space
+
+![](./figures/fde/fig4-1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# Punchline: Programmed Chirality
+
+![](./figures/fde/fig3-1.png)
+
+---
+
+# FDE Conclusion
+
+FDE embeds target eigenstructures into printed foams, enabling tuned anisotropy and programmed chirality.
+This offers a generalizable fabrication-aware design philosophy.
+
+*Next:* Apply this framework beyond mechanics.
+
+---
+<!-- _class: title -->
+<!-- header: 'VTP Lithophanes' -->
+# Part III: Computational Design of Foam Lithophanes
 
 ---
 
