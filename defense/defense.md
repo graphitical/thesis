@@ -3,6 +3,9 @@ marp: true
 theme: defense
 paginate: true
 math: katex
+footer: |
+    **Algorithmic Design-for-Manufacturing and Programmability of Metamaterials**
+    **August 1, 2025**
 ---
 <!-- _class: title -->
 # Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
@@ -10,7 +13,7 @@ math: katex
 ## Daniel Revier
 
 > ### August 1st, 20225
->Committee: 
+> Committee: 
 > Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
 
 ---
@@ -31,18 +34,13 @@ This is especially true for **metamaterials**, whose properties come from comple
 ---
 # Thesis
 
-> Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability from the designer.
->
-> Making it more accessible to people who lack SME
-> Reframe as accelerating not "offloading"
+> Algorithmically integrating fabrication constraints and material behavior into the design process accelerates exploration of the design space, enabling rapid reasoning about physical performance and manufacturability-even for designers without deep subject-matter expertise. 
 
 ---
 # Thesis (in plain terms)
 
 Design tools should _directly_ guide a user's intention into physical form by handling two kinds of difficult tasks:
-
 1.  **Predicting the physics of the fabrication process** directly into the design tool. 
-   
 2.  **Simplifying complex behaviors** into simple, programmable controls. 
 
 <br>
@@ -50,11 +48,11 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 This treats physical realization as an integral design parameter, not something to be dealt with later.
 
 ---
-# 
+
 1. **Background**
-2. **Reprogrammable 2D Extremal Metamaterials**
-3. **Fabrication-Directed Entanglement (FDE) for Designing Chiral and Anisotropic Metamaterial Foams**
-4. **Computational Design of 3D Printed Foam Lithophane Structures**
+1. **Reprogrammable 2D Extremal Metamaterials**
+2. **Fabrication-Directed Entanglement (FDE) for Designing Chiral and Anisotropic Metamaterial Foams**
+3. **Computational Design of 3D Printed Foam Lithophane Structures**
 5. **Conclusion**
 
 `Make this visual and put in the corner`
@@ -63,18 +61,65 @@ This treats physical realization as an integral design parameter, not something 
 
 # Core Background Concepts
 
-* **Metamaterials**: Properties from structure
-* **Viscous Thread Printing (VTP)**: Structure from flow
+* **Metamaterials**
+* **Homogenization Theory**
+* **Linear Elasticity**
+* **Extremal Metamaterials**
+* **Viscous Thread Printing (VTP)**
+* **Viscous Thread Simulation**
 
 ---
-
+<!-- _class: image-with-title -->
 # Metamaterials
 
 ![](./figures/misc/metamaterials.png)
 
 ---
+<!-- _class: three-cols -->
+# Difficulties
 
-# Homogenization Techniques
+<div class="left">
+
+#### Large Design Spaces
+![alt text](image-4.png)
+
+</div>
+
+<div class="center">
+
+#### Many Construction Methods
+![alt text](image-5.png)
+
+</div>
+
+<div class="right">
+
+#### Complicated Behaviors
+![alt text](image-6.png)
+
+</div>
+
+
+---
+<!-- _class: two-cols -->
+# Homogenization Theory
+
+<div class="left">
+
+$$
+\Large
+\begin{aligned}
+C_{ij}^H &= \frac{1}{|V|} \int_V \sigma_i(\mathbf{x}){:}\varepsilon_j(\mathbf{x})~dV \\
+\end{aligned}
+$$
+
+</div>
+
+<div class="right">
+
+`Picture here`
+
+</div>
 
 ---
 <!-- _class: two-cols -->
@@ -85,22 +130,27 @@ This treats physical realization as an integral design parameter, not something 
 
 $$
 \Huge
-\sigma = C \varepsilon \quad \text{or} \quad \varepsilon = S \sigma
-$$
-
-<br>
-<br>
-
-$$
-\huge
-C = S^{-1}
+\begin{bmatrix}
+\sigma_{xx} \\
+\sigma_{yy} \\
+\sigma_{xy}
+\end{bmatrix}
+=
+\begin{bmatrix}
+C_{11} & C_{12} & C_{13} \\
+C_{21} & C_{22} & C_{31} \\
+C_{31} & C_{32} & C_{33} \\
+\end{bmatrix}
+\begin{bmatrix}
+\varepsilon_{xx} \\
+\varepsilon_{yy} \\
+\gamma_{xy}
+\end{bmatrix}
 $$
 
 </div>
 
 ![alt text](./figures/misc/rubberband.png)
-
-`Drive home that the representation is a tensor and we analyze it under linear algebra. Put actual matrix form.`
 
 ---
 <!-- _class: two-cols -->
@@ -109,18 +159,13 @@ $$
 
 <div class="left">
 
-Extremal materials are defined by the number of relatively small eigenvalues:
-
-- Nullmode: 0 small eigenvalues
-- Unimode: 1 small eigenvalue
-- Bimode: 2 small eigenvalues
-- Trimode: 3 small eigenvalues
+> #### Extremal Materials 
+> Materials with the ability to deform easily, also known as "zero modes."
 
 </div>
 
 <div class="right">
 
-`Some picture here?`
 
 </div>
 
@@ -139,8 +184,6 @@ Bring FDE paper Figure 1 Forward
 
 <div class="left">
 
-`Here's how I generate these metamaterials. Almost all metamaterials are constructed from lattices, but we use this stochastic process. VTP is a proces of introducing structure via a stochastic process`
-
 $$
 \Large
 \begin{aligned}
@@ -153,6 +196,17 @@ $$
 </div>
 
 ![](./figures/misc/VTP_nozzle.png)
+
+<!-- notes:
+- Here's how I will generate these metamaterials. 
+- Almost all metamaterials are constructed from lattices, but we use this stochastic process. 
+- VTP is a proces of introducing structure via a stochastic process`
+-->
+
+---
+<!-- _class: gif -->
+
+![bg](./figures/misc/VTP_gif.gif)
 
 ---
 # Viscous Thread Simulation
@@ -237,9 +291,11 @@ I constructed an SLM with rotational symmetry and a dovetail mechanical system t
 <!-- _class: two-cols -->
 # Key Insight 4: An Analytical Model
 
-`Include F matrix instead of text`
 
 <div>
+
+`Include F matrix instead of text`
+
 
 We can express the Voigt strain 
 $\varepsilon=[\varepsilon_{xx}, \varepsilon_{yy}, \gamma_{xy}]^T$ parameterized by the degrees of freedom (DOFs) $q$ and then find an analytical model for the compliance matrix $S$ with spring constant matrix $K=\text{diag}(k_a,k_b)$ where $k_a$ and $k_b$ are the spring constants of the individual SLMs.
