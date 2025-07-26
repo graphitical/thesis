@@ -112,7 +112,7 @@ section.three-cols {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 0 1rem 1rem;
     align-items: start;
-    justify-content: start;
+    justify-content: center;
 }
 
 section.three-cols>h1 {
@@ -120,8 +120,11 @@ section.three-cols>h1 {
     margin: 0 0 0.25rem 0;
 }
 
-section.three-cols h2 {
+section.three-cols h2,
+section.three-cols h3,
+section.three-cols h4 {
     margin: 0.25rem 0;
+    text-align: center;
 }
 
 section.three-cols img {
@@ -129,13 +132,6 @@ section.three-cols img {
     height: auto;
     max-height: 35vh;
 }
-
-section.three-cols .left h2,
-section.three-cols .center h2,
-section.three-cols .right h2 {
-    margin: 0 0 0.25rem 0;
-}
-
 
 /******************* Image‑with‑title helper ***************/
 section.image-with-title {

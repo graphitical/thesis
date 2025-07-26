@@ -76,7 +76,7 @@ This treats physical realization as an integral design parameter, not something 
 
 ---
 <!-- _class: three-cols -->
-# Difficulties
+# Difficulties in Metamaterial Design
 
 <div class="left">
 
@@ -99,9 +99,8 @@ This treats physical realization as an integral design parameter, not something 
 
 </div>
 
-
 ---
-<!-- _class: two-cols -->
+<!-- _class: three-cols -->
 # Homogenization Theory
 
 <div class="left">
@@ -115,16 +114,24 @@ $$
 
 </div>
 
+<div class="center">
+
+</div>
+
 <div class="right">
 
 `Picture here`
 
 </div>
 
+<!-- notes:
+- Hom. theory a foundation for metamaterials
+-->
+
 ---
 <!-- _class: two-cols -->
 
-# Linear Elasticity
+# Elasticity
 
 <div class="left">
 
