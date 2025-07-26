@@ -1,13 +1,14 @@
 ---
 marp: true
 theme: defense
-paginate: true
 math: katex
+paginate: true
 footer: |
     **Algorithmic Design-for-Manufacturing and Programmability of Metamaterials**
     **August 1, 2025**
 ---
 <!-- _class: title -->
+<!-- _paginate: skip -->
 # Algorithmic Design-for-Manufacturing and Programmability of Metamaterials
 
 ## Daniel Revier
@@ -19,9 +20,9 @@ footer: |
 ---
 <!-- header: |
         <span class="current">**Intro**</span>
-        **SLMs**
-        **FDE**
-        **Lithophanes**
+        **Part I: SLMs**
+        **Part II: FDE**
+        **Part III: Lithophanes**
         **Conclusion**
         -->
 
@@ -73,7 +74,7 @@ This treats physical realization as an integral design parameter, not something 
 <div class="left">
 
 > #### Definition: Metamaterial
-> A material made of many tiny, repeated shapes so its overall behavior comes from that pattern rather than the base substance.
+> A material made of many small, repeating shapes so its overall behavior comes from the pattern rather than the base substance.
 
 </div>
 
@@ -83,6 +84,18 @@ This treats physical realization as an integral design parameter, not something 
 
 
 </div>
+
+---
+<!-- _class: image-with-title -->
+
+# The Most Common Metamaterial
+![blur](./figures/misc/Plain-Twill-Satin-Woven-Fabric-1024x262.jpeg)
+
+---
+<!-- _class: image-with-title -->
+
+# The Most Common Metamaterial
+![](./figures/misc/Plain-Twill-Satin-Woven-Fabric-1024x262.jpeg)
 
 ---
 <!-- _class: three-cols -->
@@ -144,7 +157,7 @@ $$
 
 ---
 <!-- _class: two-cols -->
-# Homogenization
+# Inverse Homogenization
 
 
 ---
@@ -252,13 +265,13 @@ $$
 <div class="left">
 
 > #### Definition: VTP
-> A 3D-printing process that drizzles a honey-like filament to self-coil into lightweight, foam-like structures.
+> A 3D-printing process that drizzles a soft, noodle-like filament to self-coil into lightweight, foam structures.
 
 </div>
 
 <div class="right">
 
-![](./figures/fde/fig1-1.png)
+`Image of foam`
 
 </div>
 
@@ -301,9 +314,9 @@ $$
 <!-- _class: title -->
 <!-- header: |
         **Intro**
-        <span class="current">**SLMs**</span>
-        **FDE**
-        **Lithophanes**
+        <span class="current">**Part I: SLMs**</span>
+        **Part II: FDE**
+        **Part III: Lithophanes**
         **Conclusion**
         -->
 # Part I: Reprogrammable 2D<br>Extremal Metamaterials
@@ -343,11 +356,21 @@ Designing a metamaterial is a complex, non-intuitive problem.  Each new target r
 
 <div class="left">
 
-The straight line mechanism (SLM) has one direction of motion with low energy. _It is inherently an extremal material with one zero mode (i.e., unimodal)._
+The straight line mechanism (SLM) has one direction of motion with low energy. 
+
+_It is inherently an extremal material with one zero energy mode (i.e., unimodal)._
 
 </div>
 
 ![](./figures/misc/Roberts_Linkage.gif)
+
+<!-- notes:
+- The SLM tip of the triangle traces out a straight line in the middle.
+- By design, the SLM is easily moved along this line, but not in any other direction
+- It is inherently an extremal material with 1 zero energy mode.
+- In other words it is UNIMODAL, as opposed to having 2 zero energy modes, which would be BIMODAL.
+-->
+
 
 ---
 <!-- _class: two-cols -->
@@ -378,12 +401,10 @@ $$
 </div>
 
 <!-- notes:
-- We take the strcture we saw on the previous slide and mirror it
-- Now we have two halves that slide against each other along the staight line
+- We take the structure we saw on the previous slide and mirror it and build it out of one continuous plastic part without joints.
+- Now we have two halves that slide against each other along the staight line and also try to snap back to the starting point like a rubber band.
 - We can mathematically describe this using the deformation gradient F and then the resultant linear strain tensor epsilon (important to remember for later)
 -->
-
-
 
 ---
 <!-- _class: image-with-title -->
@@ -414,6 +435,14 @@ $$
 # KI2: Reprogrammable Stiffness Measurements
 
 ![](./figures/slm/fig1(c-d).png)
+
+<!-- notes:
+- The rotation isn't simply aesthetic
+- When we pull on this SLM horizontally along the black bar we can get different stiffnesses.
+- As described earlier, the SLM has low stiffness (purple line) when the red arrow is aligned with the black bar (which is the direction of loading) at 0 and 180 degrees.
+- Whereas when the red arrow is perpendicular, the stiffness is very high (pink line).
+- PUNCHLINE!: The angle of the SLM relative to the black bar directly controls stiffness in the direction of the black bar. Meaning we can reprogram the stiffness along that direction with simple rotations.
+-->
 
 ---
 <!-- _class: image-with-title --->
@@ -490,7 +519,7 @@ $$
 
 ---
 <!-- _class: two-cols -->
-# KI4: The Strain-DOF Mapping $B(\theta)$
+# KI4: The Strain-DOF Map $B(\theta)$
 
 ![](./figures/slm/strain-dof-illustration.png)
 
@@ -629,32 +658,40 @@ $$
 <!-- _class: title -->
 <!-- header: |
         **Intro**
-        **SLM**
-        <span class="current">**FDE**</span>
-        **Litho**
+        **Part I: SLMs**
+        <span class="current">**Part II: FDE**</span>
+        **Part III: Lithophanes**
         **Conclusion**
         -->
 # Part II: Fabrication-Directed Entanglement
 
 ---
 <!-- _class: two-cols -->
-# Motivation: Applying Abstract Design Principals to Physical Form
+# Motivation: Applying Abstract Design Principles to Physical Form
 
+<div class="left">
 The geometric design of mechanical metamaterials holds well for SLMs; however, it still required 
 
 **My question:** Can we harness the controlled coiling instability of Viscous Thread Printing (VTP) to embed directional stiffness and chirality directly into a single-material foam, similar to the SLM work?
 
+</div>
+
 ---
 
-<!-- _class: two-cols -->
+> ## _The Key Insights_
+> 1. Topology Optimization for Viscous Thread Printing
+> 2. Targeting Eigenstructures
+> 3. Post-Fabrication Calibration
+
+---
+<!-- _class: definition -->
 
 # Key Insight 1: TO + VTP = FDE
 
 <div class="left">
 
-TO generates a density field; VTP prints coils with varying density to realize spatial stiffness patterns.
-
-This is _Fabrication-Directed Entanglement_.
+> #### Fabrication-Directed Entanglement
+> Using topology optimization (TO) to generate patterned macrostructures with an underlying entangled mesostructure produced via VTP
 
 </div>
 
@@ -685,10 +722,29 @@ $$
 
 ![](./figures/misc/VTP_nozzle.png)
 
+---
+<!-- _class: three-cols -->
+# Other Entangled Materials
+
+<div class="left">
+
+#### Previous VTP Work
+
+</div>
+
+<div class="right">
+
+`Image 2`
+
+</div>
+
+<div class="right">
+
+`Image 3`
+
+</div>
 
 ---
-
-
 
 <!-- _class: two-cols -->
 
@@ -696,11 +752,9 @@ $$
 
 <div class="left">
 
-By specifying the desired eigenvalues and eigenvectors we can easily target any $C$ 
-(or $S$) matrix.
+Before, stiffness directions were dictated by SLM alignment
 
-1. $V$ sets the directions we care about
-2. $\Lambda$ sets the stiffness of those directions
+Now, we prescribe target directions and _discover_ the topology that achieves them as $T^*$.
 
 </div>
 
@@ -709,19 +763,22 @@ By specifying the desired eigenvalues and eigenvectors we can easily target any 
 $$
 \huge
 \begin{aligned}
-C &= V \Lambda V^T
+T^* &= V \Lambda V^T
 \end{aligned}
 $$
+
+- $V$ sets the directions we care about
+- $\Lambda$ sets which of those are the "zero modes"
 
 </div>
 
 <!-- notes:
 REMEMBER! Extremal behavior is defined by the eigenstructure of the stiffness or compliance matrices ($C$ or $S$ respectively).
 
-C is a symmetric positive definite matrix.
+C is SPD.
 This gives us a few nice properties:
-1. V must be orthogonal
-2. All eigenvalues are real and non-negative
+1. V is orthogonal
+2. All eigenvalues of Lambda are real and positive
 -->
 
 ---
@@ -731,15 +788,21 @@ This gives us a few nice properties:
 
 # KI2: Inverse Homogenization Scheme
 
+<div>
+
+#### Mathematically 
+
 $$
-\Large
 \begin{aligned} \min_{\rho} \quad & {\lVert \hat{M} - T^* \rVert}_F^2 \ \\
 \text{s.t.} \quad & K(\rho)u = f \\
-\quad & g_n(\rho) \le 0
+\quad & g_n(\rho) \le 0 \\
 \end{aligned}
 $$
 
+<hr>
+
 $$
+\small
 \begin{aligned}
 \hat{M} &= 
 \begin{cases}
@@ -751,6 +814,17 @@ T^* &= V \Lambda V^T\\
 \end{aligned}
 $$
 
+</div>
+
+<div>
+
+#### In Plain Terms
+We want to find a metamaterial shape whose homogenized matrix ($C$ for unimodes, $S$ for bimodes) fits some eigenstructure $T^*$ that is set directly by the user.
+
+</div>
+
+
+
 <!-- notes:
 - I found I didn't need to do normal volume or minimum bulk to work within our bounds of 30:1
 - We normalize by the spectral norm (which for SPD C is the largest eigenvalue)
@@ -759,15 +833,6 @@ $$
 -->
 
 ---
-
-<!-- _class: image-with-title -->
-
-# KI2: Target Eigenstructures $(V)$
-
-![](./figures/fde/bases.png)
-
----
-
 
 <!-- _class: two-cols -->
 
@@ -867,9 +932,9 @@ This offers a generalizable fabrication-aware design philosophy.
 <!-- _class: title -->
 <!-- header: |
         **Intro**
-        **SLM**
-        **FDE**
-        <span class="current">Litho</span>
+        **Part I: SLMs**
+        **Part II: FDE**
+        <span class="current">Part III: Lithophanes</span>
         **Conclusion**
         -->
 
@@ -1072,9 +1137,9 @@ They achieve comparable contrast with a much dimmer backlight.
 <!-- _class: title -->
 <!-- header: |
         **Intro**
-        **SLM**
-        **FDE**
-        **Litho**
+        **Part I: SLMs**
+        **Part II: FDE**
+        **Part III: Lithophanes**
         <span class="current">**Conclusion**</span>
         -->
 
@@ -1137,6 +1202,8 @@ This work presents a coherent methodology for designing complex physical objects
 
 ---
 <!-- _class: title -->
+<!-- paginate: skip -->
+
 # Backup Slides
 
 ---
@@ -1242,3 +1309,13 @@ SSIM values are all ~$0.7$, indicating good structural similarity.
 | West Highland Terrier | 0.7487   |
 | Cameraman             | 0.7213   |
 | SCF Logo              | 0.6157   |
+
+---
+
+<!-- _class: image-with-title -->
+
+# KI2: Target Eigenstructures $(V)$
+
+![](./figures/fde/bases.png)
+
+---
