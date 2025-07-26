@@ -19,9 +19,9 @@ footer: |
 ---
 <!-- header: |
         <span class="current">**Intro**</span>
-        **SLM**
+        **SLMs**
         **FDE**
-        **Litho**
+        **Lithophanes**
         **Conclusion**
         -->
 
@@ -50,12 +50,10 @@ This treats physical realization as an integral design parameter, not something 
 ---
 
 1. **Background**
-1. **Reprogrammable 2D Extremal Metamaterials**
-2. **Fabrication-Directed Entanglement (FDE) for Designing Chiral and Anisotropic Metamaterial Foams**
+1. **Straight-line Mechansims (SLMs) for Reprogrammable 2D Extremal Metamaterials**
+2. **Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams**
 3. **Computational Design of 3D Printed Foam Lithophane Structures**
 5. **Conclusion**
-
-`Make this visual and put in the corner`
 
 ---
 
@@ -69,10 +67,22 @@ This treats physical realization as an integral design parameter, not something 
 * **Viscous Thread Simulation**
 
 ---
-<!-- _class: image-with-title -->
+<!-- _class: definition -->
 # Metamaterials
 
+<div class="left">
+
+> #### Definition: Metamaterial
+> A material made of many tiny, repeated shapes so its overall behavior comes from that pattern rather than the base substance.
+
+</div>
+
+<div class="right">
+
 ![](./figures/misc/metamaterials.png)
+
+
+</div>
 
 ---
 <!-- _class: three-cols -->
@@ -100,11 +110,25 @@ This treats physical realization as an integral design parameter, not something 
 </div>
 
 ---
-<!-- _class: three-cols -->
+<!-- _class: definition -->
 # Homogenization Theory
 
 <div class="left">
 
+> #### Definition: Homogenization
+> A way to "average out" a metamaterial's tiny repeating patterns so you can treat it like a simple uniform material to predict its behavior.
+
+</div>
+
+<div class="right">
+
+![](./figures/misc/metamaterial-homogenization.png)
+
+</div>
+
+
+<!-- <div class="right">
+LOOK HERE FOR THE HOMOGENIZATION EQUATION
 $$
 \Large
 \begin{aligned}
@@ -112,17 +136,7 @@ C_{ij}^H &= \frac{1}{|V|} \int_V \sigma_i(\mathbf{x}){:}\varepsilon_j(\mathbf{x}
 \end{aligned}
 $$
 
-</div>
-
-<div class="center">
-
-</div>
-
-<div class="right">
-
-`Picture here`
-
-</div>
+</div> -->
 
 <!-- notes:
 - Hom. theory a foundation for metamaterials
@@ -130,10 +144,43 @@ $$
 
 ---
 <!-- _class: two-cols -->
+# Homogenization
+
+
+---
+
+<!-- _class: definition -->
 
 # Elasticity
 
 <div class="left">
+
+> #### Definition: Elasticity
+> A material’s ability to stretch, bend, or compress under a force and then spring back to its original shape once the force is removed.
+
+</div>
+
+<div class="right">
+
+![alt text](./figures/misc/rubberband.png)
+
+</div>
+
+---
+<!-- _class: definition -->
+
+# Linear Elasticity
+
+<div class="left">
+
+$$
+\Huge
+\sigma=C\varepsilon
+$$
+
+</div>
+
+<div class="right">
 
 $$
 \Huge
@@ -157,52 +204,63 @@ $$
 
 </div>
 
-![alt text](./figures/misc/rubberband.png)
+
+<!-- notes:
+- The mathematics of elasticity takes many forms, but we focus on what is called linear elasticity
+- If you don't remember your linear algebra that is OK
+- The important part is that we have this matrix C that tells us how a material behaves when we stretch it.
+- So to get a material to behave how we want we need to focus on making C look a certain way.
+-->
 
 ---
-<!-- _class: two-cols -->
+<!-- _class: definition -->
 
-# Extremal Mechanical Metamaterials
+# Extremal Mechanical Materials
 
 <div class="left">
 
-> #### Extremal Materials 
-> Materials with the ability to deform easily, also known as "zero modes."
+> #### Definition: Extremal Mechanical Materials 
+> Materials with the ability to deform easily, also known as "zero modes." 
+> 
+> Usually metamaterials.
 
 </div>
 
 <div class="right">
 
+![alt text](image-7.png)
 
 </div>
 
 ---
+<!-- _class: image-with-title -->
+# Extremal Material Timeline
+![alt text](image-11.png)
 
-![alt text](image-3.png)
-
-Bring FDE paper Figure 1 Forward
+<!-- notes:
+- Extremal material have gone through massive development for the past 40 years
+- Starting in the proto-extremal era, people were interested in the exact construction of these kinds of structures without having named them yet
+- Then we develop the theory and computational techniques to discover and design them
+- There was a lull, because many of the structures are hard to manufacture, until 3D printing came around and there was a resurrgence of interest
+- Most recently, there has been an interest in programmable and reprogrammable extremal materials, which is where this work lies.
+-->
 
 ---
-
-<!-- _class: two-cols -->
-
+<!-- _class: definition -->
 # Viscous Thread Printing (VTP)
-
 
 <div class="left">
 
-$$
-\Large
-\begin{aligned}
-V^* &= \frac{F}{U} \\
-H^* &= \frac{H}{D_T} \\
-\Delta s &\approx D_C
-\end{aligned}
-$$
+> #### Definition: VTP
+> A 3D-printing process that drizzles a honey-like filament to self-coil into lightweight, foam-like structures.
 
 </div>
 
-![](./figures/misc/VTP_nozzle.png)
+<div class="right">
+
+![](./figures/fde/fig1-1.png)
+
+</div>
 
 <!-- notes:
 - Here's how I will generate these metamaterials. 
@@ -216,55 +274,140 @@ $$
 ![bg](./figures/misc/VTP_gif.gif)
 
 ---
-# Viscous Thread Simulation
+<!-- _class: two-cols -->
+# VTP Examples
+
+<div class="left">
+
+## Computational/Theoretical
+![alt text](image-9.png)
+
+</div>
+
+<div class="right">
+
+## Practical
+![alt text](image-10.png)
+
+</div>
+
+---
+
+# Where This Work Lives
+
 
 ---
 
 <!-- _class: title -->
 <!-- header: |
         **Intro**
-        <span class="current">**SLM**</span>
+        <span class="current">**SLMs**</span>
         **FDE**
-        **Litho**
+        **Lithophanes**
         **Conclusion**
         -->
-# Part I: Reprogrammable 2D Extremal Metamaterials
+# Part I: Reprogrammable 2D<br>Extremal Metamaterials
 
 ---
-
-# Motivation: Designing Metamaterials is Difficult
-
-Designing microstructures to achieve specific properties is a complex, non-intuitive inverse problem.  Each new target response often requires a new, bespoke design effort. 
-
-**My question:** Can we simplify this? Can we create a single, intuitive building block to program all 2D extremal behaviors?
-
----
-
 <!-- _class: two-cols -->
-
-# Key Insight 1: Zero Energy Mode Deformation
+# Motivation: Designing Metamaterials is Difficult
 
 <div class="left">
 
-The straight line mechanism (SLM) has one direction of motion with low energy. _It is inherently an unimodal extremal material._
+Designing a metamaterial is a complex, non-intuitive problem.  Each new target response often requires a new, bespoke design effort. 
+
+**Core question:** Can we simplify this? Can we create a single, intuitive building block to program all 2D extremal behaviors?
 
 </div>
 
-![](./figures/slm/fig1(a-b).png)
+<div class="right">
+
+![alt text](image-4.png)
+
+</div>
 
 
 ---
+
+> # _The Key Insights_
+> 1. SLMs Have Zero Energy Mode Deformation
+> 2. Design for Reprogrammability
+> 3. Tiling, Parameterization, and Symmetry
+> 4. Developing the Analytical Model
+
+---
+
 <!-- _class: two-cols -->
+
+# Key Insight 1: SLM Zero Energy Mode Deformation
+
+<div class="left">
+
+The straight line mechanism (SLM) has one direction of motion with low energy. _It is inherently an extremal material with one zero mode (i.e., unimodal)._
+
+</div>
+
+![](./figures/misc/Roberts_Linkage.gif)
+
+---
+<!-- _class: two-cols -->
+# KI1: My Compliant SLM
+
+![alt text](SLM_overlay.png)
+
+<div class="left">
+
+$$
+\begin{aligned}
+F(\theta)
+&=
+\begin{bmatrix}
+1 + a\cos\theta & 0 \\
+a\sin\theta & 1
+\end{bmatrix} \\
+\varepsilon(\theta)
+&=
+\frac{a}{2}
+\begin{bmatrix}
+2\cos\theta & \sin\theta \\
+\sin\theta & 0
+\end{bmatrix} \\
+\end{aligned}
+$$
+
+</div>
+
+<!-- notes:
+- We take the strcture we saw on the previous slide and mirror it
+- Now we have two halves that slide against each other along the staight line
+- We can mathematically describe this using the deformation gradient F and then the resultant linear strain tensor epsilon (important to remember for later)
+-->
+
+
+
+---
+<!-- _class: image-with-title -->
 
 # Key Insight 2: Design for Reprogrammability
 
-<div class="left">
-
-I constructed an SLM with rotational symmetry and a dovetail mechanical system to allow continuous rotation in situ.
-
-</div>
-
 ![](./figures/slm/S-cad-array-1.png)
+
+<!-- notes:
+- I constructed an SLM with rotational symmetry and a dovetail mechanical system to allow continuous rotation in situ.
+-->
+
+---
+
+![bg contain](./figures/misc/static_array.JPG)
+
+![bg contain](./figures/misc/array_adjust.gif)
+
+<!-- notes:
+- Here I demonstrate the reprogramming process
+- On the left you see the array in its original configuration
+- On the right is a 4x timelapse of me reprogramming the array in situ
+- Whereas the SLMs started horizontally oriented, they are now vertically oriented with simple effort.
+-->
 
 ---
 <!-- _class: image-with-title -->
@@ -279,43 +422,96 @@ I constructed an SLM with rotational symmetry and a dovetail mechanical system t
 
 ![](./figures/slm/S-tiling(a).png)
 
+<!-- notes:
+- We can create a generalized lattice construction along the lattice lines L1 and L2, parameterized by individual phi and theta
+- At this point we haven't really helped our case because now we still have a large design space to coordinate these DOFs across.
+- However as we'll see, by applying symmetry, we can significantly reduce the space and still achieve unique properties
+- PUNCHLINE!: With only two design degrees of freedom (theta and phi) we can achieve a broad spectrum of different extremal material designs!!!
+-->
 ---
 <!-- _class: image-with-title --->
 
-# KI3: Square Tiling and Symmetry
-
-![](./figures/slm/S-tiling(b).png)
-
-
----
-<!-- _class: image-with-title --->
-
-# KI3: Hexagonal Tiling and Symmetry
-
-![center](./figures/slm/S-tiling(c).png)
-
----
+# KI3: Symmetry
 <!-- _class: two-cols -->
-# Key Insight 4: An Analytical Model
 
+<div class="left">
 
-<div>
-
-`Include F matrix instead of text`
-
-
-We can express the Voigt strain 
-$\varepsilon=[\varepsilon_{xx}, \varepsilon_{yy}, \gamma_{xy}]^T$ parameterized by the degrees of freedom (DOFs) $q$ and then find an analytical model for the compliance matrix $S$ with spring constant matrix $K=\text{diag}(k_a,k_b)$ where $k_a$ and $k_b$ are the spring constants of the individual SLMs.
+## Square
+![](./figures/slm/S-tiling(b).png)
 
 </div>
 
+<div class="right">
+
+## Hexagonal
+![center](./figures/slm/S-tiling(c).png)
+
+</div>
+
+<!-- notes:
+- Here symmetry allows us to use one phi=pi/2 and sweep theta to get different material behaviors
+- Note the overlap in the Venn diagram here
+- What we see is that there are regimes where different symmetry patterns produce the same net effect
+- Here we use two different hexagonal lattice constructions (phi=pi/3 and phi=2pi/3)
+- With two different thetas (pi/2 and 0) we have 4 unique structures that 
+-->
+
+---
+<!-- _class: two-cols -->
+# Key Insight 4: Developing the Analytical Model
+
+
+<div class="left">
+
+![](./figures/slm/fig1(a-b).png)
+
+</div>
+
+<div class="right">
+
 $$
+\Large
+\varepsilon(\theta)
+=
+a
+\begin{bmatrix}
+\cos\theta \\
+0 \\
+\sin\theta
+\end{bmatrix}
+$$
+
+</div>
+
+<!-- notes:
+- Remember this slide?
+- We can express the strain in the more standard engineering notation (a vector instead of a matrix).
+-->
+
+---
+<!-- _class: two-cols -->
+# KI4: The Strain-DOF Mapping $B(\theta)$
+
+![](./figures/slm/strain-dof-illustration.png)
+
+$$
+\Large
 \begin{aligned}
 q &= [a,b]^T \\
 \varepsilon(\theta) &= B(\theta)q \\
 S(\theta) &= B(\theta)K^{-1}B(\theta)^T\\
+K&=\text{diag}(k_a,k_b) \\
+C&=S^{-1}
 \end{aligned}
 $$
+
+<!-- notes:
+- On the lattices we have more than one independent DOF
+- We can express this more complex behavior using the strain-DOF map B
+- Using B and the SLM stiffnesses in K we can derive the compliance matrix S
+- S is the inverse of the elasticity matrix C which is the one we have been caring about all along
+- PUNCHLINE!: We then have a way of taking our arbitrary lattice definitions, constraining it with symmetry, and analytically deriving the expected elastic behavior! 
+-->
 
 ---
 <!-- _class: two-cols -->
@@ -372,8 +568,14 @@ $$
 ![](./figures/slm/442_CAD.png)
 
 ---
+> # _The Results_
+> 1. A Zoo of Metamaterial Designs
+> 2. A Continuously Interpolating Property Space
+> 3. Materials that Span the Extremal Gamut
+> 4. Demonstration: Spatially Programmable Composites
+---
 
-# Result 1: A Zoo of Metamaterials
+# Result 1: A Zoo of Metamaterial Designs
 
 ![](./figures/slm/fig1(e-g).png)
 
@@ -385,7 +587,7 @@ $$
 
 ---
 <!-- _class: two-cols -->
-# Result 2: Continuously Interpolating Property Space
+# Result 2: A Continuously Interpolating Property Space
 
 <div class="left">
 
@@ -403,14 +605,14 @@ $$
 
 ---
 <!-- _class: image-with-title -->
-# Punchline: Spanning the Extremal Gamut
+# Result 3: Materials that Span the Extremal Gamut
 
 ![](./figures/slm/fig3-1.png)
 
 ---
 <!-- _class: image-with-title -->
 
-# Demo: Spatially Programmable Composites
+# Demonstration: Spatially Programmable Composites
 
 ![](./figures/slm/fig4-1.png)
 
@@ -418,7 +620,7 @@ $$
 
 # Reprogrammable 2D Extremal Metamaterials Conclusion
 
-* SLMs provide a simple, geometric way to program zero modes. 
+* SLMs and symmetry provide a simple, geometric way to program zero modes. 
 * This framework enables continuous, reversible tuning of extremal properties in a single structure. 
 * I have shown that metamaterial design based on directions of compliance is a valid and robust method for metamaterial construction
 * **But...** these are still attached to rigid lattice construction and are not completely arbitrary.
@@ -435,12 +637,12 @@ $$
 # Part II: Fabrication-Directed Entanglement
 
 ---
-
+<!-- _class: two-cols -->
 # Motivation: Applying Abstract Design Principals to Physical Form
 
-How can we take abstract, topology-optimized (TO) designs and turn them into monolithic foams with programmed mechanical behaviors?
+The geometric design of mechanical metamaterials holds well for SLMs; however, it still required 
 
-**My question:** Can we harness the controlled coiling instability of Viscous Thread Printing (VTP) to embed directional stiffness and chirality directly into a single-material foam?
+**My question:** Can we harness the controlled coiling instability of Viscous Thread Printing (VTP) to embed directional stiffness and chirality directly into a single-material foam, similar to the SLM work?
 
 ---
 
@@ -463,6 +665,30 @@ This is _Fabrication-Directed Entanglement_.
 </div>
 
 ---
+
+<!-- _class: two-cols -->
+
+# Viscous Thread Printing (VTP)
+
+<div class="left">
+
+$$
+\Large
+\begin{aligned}
+V^* &= \frac{F}{U} \\
+H^* &= \frac{H}{D_T} \\
+\Delta s &\approx D_C
+\end{aligned}
+$$
+
+</div>
+
+![](./figures/misc/VTP_nozzle.png)
+
+
+---
+
+
 
 <!-- _class: two-cols -->
 
