@@ -35,26 +35,29 @@ This is especially true for **metamaterials**, whose properties come from comple
 ---
 # Thesis
 
-> Algorithmically integrating fabrication constraints and material behavior into the design process accelerates exploration of the design space, enabling rapid reasoning about physical performance and manufacturability-even for designers without deep subject-matter expertise. 
+> Algorithmically integrating fabrication constraints and material behavior into the design process accelerates exploration of the design space, enabling rapid reasoning about physical performance and manufacturability$-$even for designers without deep subject-matter expertise. 
 
 ---
 # Thesis (in plain terms)
 
 Design tools should _directly_ guide a user's intention into physical form by handling two kinds of difficult tasks:
-1.  **Predicting the physics of the fabrication process** directly into the design tool. 
-2.  **Simplifying complex behaviors** into simple, programmable controls. 
+
+1.  **Baking in the intricacies of the fabrication process** directly into the design tool behind the scenes. 
+2.  **Enabling simple, programmable control knobs** that result in complex behavioirs. 
 
 <br>
 
-This treats physical realization as an integral design parameter, not something to be dealt with later.
+This treats physical realization as a key design consideration, not something to be dealt with later.
 
 ---
 
+# Today's Presentation
+
 1. **Background**
-1. **Straight-line Mechansims (SLMs) for Reprogrammable 2D Extremal Metamaterials**
-2. **Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams**
-3. **Computational Design of 3D Printed Foam Lithophane Structures**
-5. **Conclusion**
+2. **Part I: Straight-line Mechansims (SLMs) for Reprogrammable 2D Extremal Metamaterials**
+3. **Part II: Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams**
+3. **Part III: Computational Design of 3D Printed Foam Lithophane Structures**
+4. **Conclusion**
 
 ---
 
@@ -65,7 +68,6 @@ This treats physical realization as an integral design parameter, not something 
 * **Linear Elasticity**
 * **Extremal Metamaterials**
 * **Viscous Thread Printing (VTP)**
-* **Viscous Thread Simulation**
 
 ---
 <!-- _class: definition -->
@@ -73,7 +75,7 @@ This treats physical realization as an integral design parameter, not something 
 
 <div class="left">
 
-> #### Definition: Metamaterial
+> #### Metamaterial
 > A material made of many small, repeating shapes so its overall behavior comes from the pattern rather than the base substance.
 
 </div>
@@ -99,7 +101,7 @@ This treats physical realization as an integral design parameter, not something 
 
 ---
 <!-- _class: three-cols -->
-# Difficulties in Metamaterial Design
+# Key Difficulties in Metamaterial Design
 
 <div class="left">
 
@@ -128,7 +130,7 @@ This treats physical realization as an integral design parameter, not something 
 
 <div class="left">
 
-> #### Definition: Homogenization
+> #### Homogenization
 > A way to "average out" a metamaterial's tiny repeating patterns so you can treat it like a simple uniform material to predict its behavior.
 
 </div>
@@ -156,11 +158,6 @@ $$
 -->
 
 ---
-<!-- _class: two-cols -->
-# Inverse Homogenization
-
-
----
 
 <!-- _class: definition -->
 
@@ -168,7 +165,7 @@ $$
 
 <div class="left">
 
-> #### Definition: Elasticity
+> #### Elasticity
 > A material’s ability to stretch, bend, or compress under a force and then spring back to its original shape once the force is removed.
 
 </div>
@@ -182,7 +179,7 @@ $$
 ---
 <!-- _class: definition -->
 
-# Linear Elasticity
+# 2D Linear Elasticity (Plane Stress)
 
 <div class="left">
 
@@ -226,59 +223,27 @@ $$
 -->
 
 ---
-<!-- _class: definition -->
 
-# Extremal Mechanical Materials
-
-<div class="left">
-
-> #### Definition: Extremal Mechanical Materials 
-> Materials with the ability to deform easily, also known as "zero modes." 
-> 
-> Usually metamaterials.
-
-</div>
-
-<div class="right">
-
-![alt text](image-7.png)
-
-</div>
-
----
-<!-- _class: image-with-title -->
-# Extremal Material Timeline
-![alt text](image-11.png)
-
-<!-- notes:
-- Extremal material have gone through massive development for the past 40 years
-- Starting in the proto-extremal era, people were interested in the exact construction of these kinds of structures without having named them yet
-- Then we develop the theory and computational techniques to discover and design them
-- There was a lull, because many of the structures are hard to manufacture, until 3D printing came around and there was a resurrgence of interest
-- Most recently, there has been an interest in programmable and reprogrammable extremal materials, which is where this work lies.
--->
-
----
 <!-- _class: definition -->
 # Viscous Thread Printing (VTP)
 
 <div class="left">
 
-> #### Definition: VTP
+> #### VTP
 > A 3D-printing process that drizzles a soft, noodle-like filament to self-coil into lightweight, foam structures.
 
 </div>
 
 <div class="right">
 
-`Image of foam`
+![alt text](image-14.png)
 
 </div>
 
 <!-- notes:
 - Here's how I will generate these metamaterials. 
-- Almost all metamaterials are constructed from lattices, but we use this stochastic process. 
-- VTP is a proces of introducing structure via a stochastic process`
+- Almost all metamaterials are constructed from lattices, but we use this inherently stochastic, or random, process. 
+- TAKEAWAY!: VTP is a proces of introducing structure via a stochastic process.
 -->
 
 ---
@@ -305,12 +270,6 @@ $$
 </div>
 
 ---
-
-# Where This Work Lives
-
-
----
-
 <!-- _class: title -->
 <!-- header: |
         **Intro**
@@ -329,7 +288,7 @@ $$
 
 Designing a metamaterial is a complex, non-intuitive problem.  Each new target response often requires a new, bespoke design effort. 
 
-**Core question:** Can we simplify this? Can we create a single, intuitive building block to program all 2D extremal behaviors?
+**Core question:** Can we simplify this? Can we create a single, intuitive building block to easily program metamaterial behaviors?
 
 </div>
 
@@ -339,6 +298,49 @@ Designing a metamaterial is a complex, non-intuitive problem.  Each new target r
 
 </div>
 
+
+---
+<!-- _class: definition -->
+
+# Extremal Mechanical Materials
+
+<div class="left">
+
+> #### Extremal Mechanical Materials 
+> Materials with the ability to deform easily, also known as "zero modes." 
+> 
+> Usually metamaterials.
+
+</div>
+
+<div class="right">
+
+![alt text](image-7.png)
+
+</div>
+
+<!-- notes:
+- At the core of this idea is "extremal mechanical metamterials"
+- In the theory of linear elasticity extremal materials take things to, well, the extreme
+- These are materials with "zero modes", the ability to deform and squish incredibly easily
+- While they are usually metamaterials, I think it is helpful to also think of a sponge as an extremal material.
+- It is just a very trivial and very simple one.
+- It is very squishy in all directions
+- But if we want to create more custom extremal materials we have to also introduce stiffer materials into the design
+-->
+---
+<!-- _class: image-with-title -->
+# Extremal Material Timeline
+![alt text](image-11.png)
+
+<!-- notes:
+- The significant defining feature of extremal materials is that it is a composition of very stiff materials, filled in with very soft materials.
+- Extremal material have gone through massive development for the past 40 years
+- Starting in the proto-extremal era, people were interested in the exact construction of these kinds of structures without having named them yet
+- Then we develop the theory and computational techniques to discover and design them
+- There was a lull, because many of the structures are hard to manufacture, until 3D printing came around and there was a resurrgence of interest
+- Most recently, there has been an interest in programmable and reprogrammable extremal materials, which is where this work lies.
+-->
 
 ---
 
@@ -403,7 +405,8 @@ $$
 <!-- notes:
 - We take the structure we saw on the previous slide and mirror it and build it out of one continuous plastic part without joints.
 - Now we have two halves that slide against each other along the staight line and also try to snap back to the starting point like a rubber band.
-- We can mathematically describe this using the deformation gradient F and then the resultant linear strain tensor epsilon (important to remember for later)
+- RECALL!: An extremal material has a stiff material and a soft material. In this case the stiff material is the plastic and the soft material is the air, or void region.
+- PUNCHLINE!: We can mathematically describe the zero mode using the deformation gradient F and then the resultant linear strain tensor epsilon (important to remember for later).
 -->
 
 ---
@@ -454,8 +457,16 @@ $$
 <!-- notes:
 - We can create a generalized lattice construction along the lattice lines L1 and L2, parameterized by individual phi and theta
 - At this point we haven't really helped our case because now we still have a large design space to coordinate these DOFs across.
+-->
+---
+# Key Insight 3: Tiling, Parameterization, and Symmetry
+
+![](./figures/slm/Simplified-Tiling.png)
+
+<!-- notes: 
 - However as we'll see, by applying symmetry, we can significantly reduce the space and still achieve unique properties
-- PUNCHLINE!: With only two design degrees of freedom (theta and phi) we can achieve a broad spectrum of different extremal material designs!!!
+- TAKEAWAY!: With only two angles (theta and phi) we can achieve a very broad spectrum of different extremal material designs!!!
+- SIGNIFICANCE!: This is significant because it means we can construct the wide variety of different metamaterials we might want to.
 -->
 ---
 <!-- _class: image-with-title --->
@@ -482,7 +493,7 @@ $$
 - Note the overlap in the Venn diagram here
 - What we see is that there are regimes where different symmetry patterns produce the same net effect
 - Here we use two different hexagonal lattice constructions (phi=pi/3 and phi=2pi/3)
-- With two different thetas (pi/2 and 0) we have 4 unique structures that 
+- TAKEAWAY/SIGNFICANCE!: With two different thetas (pi/2 and 0) and three different phis (pi/3, pi/2, and 2pi/3) we have 6 unique structures that cover a wide range of extremal behaviors
 -->
 
 ---
@@ -545,7 +556,7 @@ $$
 ---
 <!-- _class: two-cols -->
 
-# KI4: 2*22 Model
+# KI4: 2*22 Characterisic Model
 
 $$
 \begin{aligned}
@@ -572,7 +583,7 @@ $$
 ---
 <!-- _class: two-cols -->
 
-# KI4: 442 Model
+# KI4: 442 Characteristic Model
 
 $$
 \begin{aligned}
@@ -663,41 +674,47 @@ $$
         **Part III: Lithophanes**
         **Conclusion**
         -->
-# Part II: Fabrication-Directed Entanglement
+# Part II: Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams
 
 ---
 <!-- _class: two-cols -->
 # Motivation: Applying Abstract Design Principles to Physical Form
 
 <div class="left">
-The geometric design of mechanical metamaterials holds well for SLMs; however, it still required 
+While the SLM framework elegantly reprograms zero modes through pivotable lattice elements, it lacks the capacity for arbitrary, spatially graded architectural control.
 
-**My question:** Can we harness the controlled coiling instability of Viscous Thread Printing (VTP) to embed directional stiffness and chirality directly into a single-material foam, similar to the SLM work?
+**My question:** Could 3D printing, guided by eigenstructure theory, achieve graded programming of local density and mechanical response?
 
 </div>
 
 ---
 
-> ## _The Key Insights_
-> 1. Topology Optimization for Viscous Thread Printing
-> 2. Targeting Eigenstructures
-> 3. Post-Fabrication Calibration
-
+> # Key Elements
+> 1. Inverse Homogenization
+> 2. VTP for Spatially Controlled Entanglement
+> 
 ---
 <!-- _class: definition -->
-
-# Key Insight 1: TO + VTP = FDE
+# Key Element 1: Inverse Homogenization
 
 <div class="left">
 
-> #### Fabrication-Directed Entanglement
-> Using topology optimization (TO) to generate patterned macrostructures with an underlying entangled mesostructure produced via VTP
+> #### Inverse Homogenization
+> Using topology optimization (TO) and homogenization theory to find the unit cell of a metamaterial that gives us the large-scale behavior we want
 
 </div>
 
 <div class="right">
 
-![](./figures/fde/fig1-1.png)
+![](./figures/misc/Bulk_modulus_maximization_using_inverse_homogenization.gif)
+
+</div>
+
+---
+<!-- _class: two-cols -->
+# KE1: Previous IH Work
+
+<div class="left">
 
 </div>
 
@@ -705,7 +722,7 @@ The geometric design of mechanical metamaterials holds well for SLMs; however, i
 
 <!-- _class: two-cols -->
 
-# Viscous Thread Printing (VTP)
+# Key Element 2: Viscous Thread Printing (VTP) for Spatially Controlled Entanglement
 
 <div class="left">
 
@@ -724,7 +741,7 @@ $$
 
 ---
 <!-- _class: three-cols -->
-# Other Entangled Materials
+# KE2: Other Entangled Materials
 
 <div class="left">
 
@@ -741,6 +758,31 @@ $$
 <div class="right">
 
 `Image 3`
+
+</div>
+
+---
+
+> ## _The Key Insights_
+> 1. Topology Optimization for Viscous Thread Printing
+> 2. Targeting Eigenstructures
+> 3. Post-Fabrication Calibration
+
+---
+<!-- _class: definition -->
+
+# Key Insight 1: IH + VTP = FDE
+
+<div class="left">
+
+> #### Fabrication-Directed Entanglement
+> Using inverse homogenization (IH) to generate patterned macrostructures with an underlying entangled mesostructure produced via VTP
+
+</div>
+
+<div class="right">
+
+![](./figures/fde/fig1-1.png)
 
 </div>
 
@@ -879,10 +921,16 @@ $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{2
 
 ---
 
+> # Results
+> 1. Unique Topologies and Their Properties
+> 2. Efficient Exploration of the Material Space
+> 3. Programmable Chirality
+---
+
 <!-- _class: image-with-title -->
 <!-- Add V matrices to this image -->
 
-# Result 1: Unique Topologies and Properties
+# Result 1: Unique Topologies and Their Properties
 
 ![](./figures/fde/fig2-1.png)
 
@@ -895,11 +943,15 @@ $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{2
 
 
 ---
-<!-- _class: image-with-title -->
+<!-- _class: two-cols -->
 
 # Result 2: Efficient Exploration of the Material Space
 
+<div class="left">
+
 ![](./figures/fde/fig4-1.png)
+
+</div>
 
 `show individually and then toghet?`
 
@@ -908,14 +960,14 @@ $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{2
 
 <!-- _class: image-with-title -->
 
-# Punchline: Programmed Chirality
+# Result 3: Programmed Chirality
 
 ![](./figures/fde/fig3-1.png)
 
 ---
 <!-- _class: image-with-title -->
 
-# Punchline: Programmed Chirality
+# R3: Programmed Chirality
 
 ![](./figures/fde/chirality-zoomed.png)
 
@@ -938,7 +990,7 @@ This offers a generalizable fabrication-aware design philosophy.
         **Conclusion**
         -->
 
-# Part III: Computational Design of Foam Lithophanes
+# Part III: Computational Design of 3D Printed Foam Lithophane Structures**
 
 ---
 <!-- _class: two-cols -->
