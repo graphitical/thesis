@@ -36,7 +36,7 @@ This is especially true for **metamaterials**, whose properties come from comple
 
 # Thesis
 
-> Algorithmically integrating fabrication constraints and material behavior into the design process accelerates exploration of the design space, enabling rapid reasoning about physical performance and manufacturability$-$even for designers without deep subject-matter expertise. 
+> <span class="thesis-stmt-placeholder">PLACE HOLDER</span>
 
 ---
 # Thesis (in plain terms)
@@ -1116,12 +1116,19 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 </div>
 
+<!-- notes:
+- Here we see a traditional lithophane as lit from the front (left) and back (right).
+- It creates its illusion of the grayscale image by having thicker material where it is darker and thinner where it is lighter.
+- You can see ridges and valleys on the LHS that map to darker and lighter areas on the RHS.
+- PUNCHLINE!: 
+-->
+
 ---
 
 > # Key Elements
 > 1. VTP Porosity Encodes Brightness
-> 2. The Simulation-Based Approach
-> 3. An Automated Pipeline
+> 2. Simulating the VTP Process
+> 3. An Automated Bitmap $\rightarrow$ G-Code Pipeline
 
 ---
 
@@ -1132,6 +1139,17 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 ![](./figures/litho/einstein_inset.png)
 
+<!-- notes:
+- While it may seem obvious, the key feature of VTP (its entangled structure) is what allows us to create lithophanes from it.
+- Here we once again spatially vary the VTP parameters, but instead of focusing on the mechanical properties, we focus on the visual brightness.
+- You can see on the left the input bitmap with 3 different colors.
+- On the right we have 3 distinct densities of coiling.
+- Low density: Red
+- Medium density: Blue
+- High Density: Green
+- PUNCHLINE!: By mapping VTP parameters to different brightnesses and darknesses then we can create an automated 
+-->
+
 ---
 <!-- _class: two-cols -->
 # Key Element 2: The Simulation-Based Approach
@@ -1140,34 +1158,56 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 ![](./figures/litho/print_sim_top.png)
 
-
+<!-- notes:
+- We model the thread as a visco-elastic extrusion, but able to maintain its overall shape.
+- Not like pouring honey, more like a ramen noodle.
+- We use a damped discrete elastic rod model to capture this behavior.
+- This allows us to us a very simple explicit time integrator at the cost of having to tune damping coefficients that are not tied explicitly to the rheology of the material.
+-->
 ---
 # KE2: Sim-Reality Fidelity
 
 ![](./figures/litho/render_calibration.png)
 
+<!-- notes:
+- What we see here is a physically printed sample on the LHS and the simulated and rendered sample on the RHS.
+- The actual printer and the simulated printer were both fed the exact same G-Code and the elastic and damping coefficient parameters were tuned to match the approximate coiling characteristics.
+- PUNCHLINE!: While there are some visual differences, for lithophanes, we actually care about perceived brightness and not the exact coiling pattern. So, as long as the coiling radius and density is approximately correct, the simulation is considered sufficient.
+-->
+
 ---
 <!-- _class: image-with-title -->
-# Key Element 3: An Automated Pipeline
+# Key Element 3: An Automated Bitmap $\rightarrow$ G-Code Pipeline
 
 ![](./figures/litho/workflow_v1-1.png)
 
-
+<!-- notes:
+- The final key element to this work is the development of our automated bitmap to G-Code pipeline.
+- This is made possible by the 
+-->
 ---
 
 > # Key Insights
-> 1. Physics-Informed Simulation Speed Up
+> 1. Physics-Informed Simulation Acceleration
 > 2. Approximating Transmission as the Dark Pixel Percentage
 > 3. Compositing Simulated VTP Layers
 
 ---
+<!-- _class: image-with-title -->
+# Key Insight 1: Physics-Informed Simulation Acceleration
 
-# Key Insight 1: Physics-Informed Simulation Speed Up
+![](./figures/litho/VTP_FREEZE.png)
 
+<!-- notes:
+- Besides using regular collision detection speed ups like AABB trees, we also take advantage of unique a property of VTP over other viscous threads.
+- Because the material solidifies after extrusion it will not interpenetrate like say honey
+- This means that ones the thread comes to rest we can "freeze" it and avoid any other visco-elastic physics calculations.
+- This gives us a 2-5x speed up over real-time printing!
+--->
 
 ---
 <!-- _class: two-cols -->
-# Key Insight 2: Approximating Transmission as the Dark Pixel Percentage
+# Key Insight 2: Approximating Brightness as the Dark Pixel Percentage
 
 <div class="left">
 
@@ -1201,94 +1241,68 @@ $$
 
 ---
 <!-- _class: image-with-title -->
+# KI2: Photo vs. Render DPP Error
+
+![](./figures/litho/compare_grayscale_black_white_ratio_percentage.png)
+
+<!-- notes:
+- Each large square represents a different line-line spacing (\Delta s)
+- Each small square represents a different V*/H* pair
+- Red means the simulated image is darker than what we measured
+- Blue means the simulated image is lighter than what we measured
+-->
+---
+<!-- _class: image-with-title -->
 # Key Insight 3: Compositing Simulated VTP Layers
 
 ![](./figures/litho/compare_composite.png)
 
 ---
-
-# VTP $\rightarrow$ Brightness is Not One-to-One
-
-VTP is a chaotic process. Thus we cannot expect consistent or predictable structures; however, 
-
----
-<!-- _class: two-cols -->
-
-# Key Insight 2: Structured Sweep Builds the look-up table (LUT)
-
-<div class="left">
-
-A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, enabling direct lookup from desired grayscale to print settings.
-
-</div>
-
-<div class="right">
+<!-- _class: image-with-title -->
+# KI3: Compositing Strategy
 
 ![](./figures/litho/layout.png)
 
-</div>
-
+<!-- notes:
+- This figure may look obtuse but it is substantial.
+- One the left we see one V*/H* grid for a set \Delta s that has 9 unique V*/H* combinations.
+- Because we use compositing, we only need to simulate these 9 single layer V*/H* combinations and then combine them in a smart way to get all 81, 2 layer V*/H* combinations.
+- Furthermore, because the transmission tends to be reciprocal we can actually capture all 81 points with only 9 simulations and 45 renderings instead of 45 simulations and 45 renderings.
+-->
 ---
 
+> # Key Results
+> 1. Efficient Parameter Discovery
+> 2. VTP Lithophanes are Brighter
+> 3. Bitmap Fidelity and Structural Similarity
 
+---
 <!-- _class: image-with-title -->
-# KI3: DPP Error by $(V^*,H^*,\Delta s)$
-
-<div class="right">
-
-![](./figures/litho/compare_grayscale_black_white_ratio_percentage.png)
-
-</div>
-
----
-
-<!-- _class: image-with-title -->
-
-# Key Insight 4: A Simplified Design Flow and Interface
-
-<div>
-
-![](./figures/litho/workflow_v1-1.png)
-
-</div>
-
----
-
-<!-- _class: image-with-title -->
-# KI4: User Interface
-
-<div>
-
-![](./figures/litho/user_interface-1.png)
-
-</div>
-
----
-
-> # Results
-> 1. VTP Grayscale Spread
-> 2. High-Fidelity Foam Lithophanes
-
----
-
-<!-- _class: image-with-title -->
-# Result 1: VTP Grayscale Spread
+# Key Result 1: Efficent Parameter Discovery
 
 ![](./figures/litho/most_different_combinations_ratio_5.png)
 
 ---
-
-<!-- _class: image-with-title -->
-
-# R1: Post-Fabrication Calibration
+<!-- _class: two-cols -->
+# KR1: Empirical Validation of the Parameters
 
 ![](./figures/litho/recalibration_v3-1.png)
+
+![alt text](image-22.png)
+
+---
+<!-- _class: two-cols -->
+# Key Result 2: VTP Lithophanes are Brighter
+
+![](./figures/litho/terrier_comp-1.png)
+
+![alt text](image-21.png)
 
 ---
 
 <!-- _class: two-cols -->
 
-# Result 2: High-Fidelity Foam Lithophanes
+# Result 3: High-Fidelity Foam Lithophanes
 
 <div class="left">
 
@@ -1304,7 +1318,7 @@ A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, ena
 
 ---
 <!-- _class: two-cols -->
-# R2: Structural Similarity Index Measure
+# R3: Structural Similarity Index Measure
 
 <div class="left">
 
@@ -1318,8 +1332,8 @@ A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, ena
 
 # Conclusion
 
-- We demonstrated a complete, fabrication-aware pipeline for exploiting the optical properties of VTP. 
-- The core philosophy is general: abstract complex physics (light transmission) into a simple control (grayscale value) and embed a process model (VTP sim) to achieve the goal. 
+- We demonstrated a complete, fabrication-aware pipeline for exploiting the optical transmission properties of VTP. 
+- The core philosophy is shown: abstract complex physics (light transmission) into a simple control (grayscale value), using an offline process model (VTP sim) to pre-compute the mapping.
 
 ---
 <!-- _class: title -->
@@ -1335,39 +1349,53 @@ A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, ena
 
 ---
 
-### Synthesis of Contributions
+# Thesis (Revisited)
 
-This work presents a coherent methodology for designing complex physical objects:
+> <span class="thesis-stmt-placeholder">PLACEHOLDER</span>
 
-1.  **Part I: Abstract the Goal.** We created an intuitive language (SLMs) to express complex mechanical intent. 
-2.  **Part II: Embed Fabrication Physics.** We used that language as input for a tool (FDE) that understands the nuances of VTP to create novel mechanical foams. 
-3.  **Part III: Generalize the Philosophy.** We applied the same pattern—abstracting physics and embedding a process model—to a completely different domain (optics). 
-
-**Thesis Revisited:** Algorithmically embedding fabrication and material behavior into the design process simplifies and expands the design space by offloading the burden of reasoning about physical behavior and manufacturability from the designer.
-
----
-# TODO
-
-3. Who will be using this work? 
-4. Additional background per section
-5. SLMs can produce a chiral material
-6. 
+<!-- notes:
+- So let's revisit the thesis statement from the beginning of this presentation
+- [READ THESIS STATEMENT]
+- I tackled this in 3 ways
+-->
 
 ---
 
-### Limitations
+# Synthesis of Contributions
+
+1.  **Part I: SLMs** _Simple Controls, Complex Results_ 
+I created an intuitive design language using (SLMs) to express complex mechanical intent including chirality, orthotropy, and isotropy. 
+2.  **Part II: FDE** _Fabrication-Aware Inverse Design_
+I used that language as input for a tool (FDE) that utlized the nuances of VTP to create novel mechanical metamaterial foams. 
+3.  **Part III: Lithophanes** _Generalize the Philosophy_
+ We applied the same pattern—abstracting physical phenomena and applying a VTP process model—to a completely different domain (light). 
+
+
+---
+
+# Limitations
 
 * **2D to 3D:** The SLM framework is 2D; extending to 3D is a significant next step. 
 * **VTP Constraints:** Process resolution (~1.2mm) and moderate stiffness contrast (~30:1) limit performance and fidelity. 
-* **Sim-to-Real Gap:** Current workflows rely on post-fabrication calibration; more predictive *a priori* models are needed. 
+* **Sim-to-Real Gap:** Current workflows rely on post-fabrication calibration; more predictive _a priori_ models are needed. 
+
+<!-- notes:
+- There are, however, real limitations to this work.
+- First...[LIST THE THINGS]
+-->
 
 ---
 
-### Future Directions
+# Future Directions
 
 * **New Physics & Processes:** Apply this framework to fluidics, thermal management, or electromagnetism using different manufacturing processes. 
 * **Higher-Level Abstractions:** Move towards goal-oriented, natural language design inputs. (e.g., "design a compliant gripper"). 
 * **Autonomous Discovery:** Couple these tools with ML/generative algorithms to autonomously discover novel structures with optimal properties. 
+
+<!-- notes:
+- I am excited, though, about interesting avenues that this line of thought could pursue.
+- [LIST THE THINGS]
+-->
 
 ---
 
@@ -1384,7 +1412,11 @@ This work presents a coherent methodology for designing complex physical objects
 ---
 <!-- _class: title -->
 
-# Questions?
+# Questions & Discussion
+
+<!-- notes:
+- Thank you and now I would like to open it up for questions and discussion.
+-->
 
 ---
 <!-- _class: title -->

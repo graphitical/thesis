@@ -12,6 +12,20 @@
      primary for the right‑most.
    ============================================================= */
 
+:root {
+    --thesis-stmt: "Unifying algorithmic design-for-manufacturing with programmable abstractions of complex physical phenomena translates high-level design intent directly into physical reality, enabling next-generation metamaterial design across multiple physical domains."
+}
+
+/* A cute little hack that lets me make sure my thesis statement is up to date at the beginning and the end of the presentation. */
+.thesis-stmt-placeholder {
+    visibility: hidden;
+}
+
+.thesis-stmt-placeholder::before {
+    content: var(--thesis-stmt);
+    visibility: visible;
+}
+
 /********************* Global image tweaks *****************/
 img {
     max-width: 80%;
