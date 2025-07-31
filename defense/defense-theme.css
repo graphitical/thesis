@@ -98,7 +98,7 @@ section.two-cols h2 {
 section.two-cols img {
     max-width: 100%;
     height: auto;
-    max-height: 35vh;
+    max-height: 30vh;
 }
 
 section.two-cols .left h2,

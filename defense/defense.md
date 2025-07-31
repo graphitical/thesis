@@ -28,11 +28,12 @@ footer: |
 
 # The Core Problem
 
-There is a persistent gap between what we can design digitally and what we can realize physically.
+There is a persistent gap between what we can image, what we can design, and what we can physically create.
 
 This is especially true for **metamaterials**, whose properties come from complex architectures that are hard to design and build. 
 
 ---
+
 # Thesis
 
 > Algorithmically integrating fabrication constraints and material behavior into the design process accelerates exploration of the design space, enabling rapid reasoning about physical performance and manufacturability$-$even for designers without deep subject-matter expertise. 
@@ -42,19 +43,82 @@ This is especially true for **metamaterials**, whose properties come from comple
 
 Design tools should _directly_ guide a user's intention into physical form by handling two kinds of difficult tasks:
 
-1.  **Baking in the intricacies of the fabrication process** directly into the design tool behind the scenes. 
-2.  **Enabling simple, programmable control knobs** that result in complex behavioirs. 
+1.  **Accounting for the manufacturing and assembly process** behind the scenes, and 
+2.  **Enabling simple, programmable control knobs** that still enable complex behaviors. 
 
-<br>
-
-This treats physical realization as a key design consideration, not something to be dealt with later.
+<!-- notes:
+- This elevates the production to the level of design as co-design targets 
+-->
 
 ---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_0.png)
+
+---
+<!-- _class: image-with-title -->
+<!-- paginate: hold -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_1.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_2.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_3.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_4.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_5.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_6.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_7.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_8.png)
+
+---
+<!-- _class: image-with-title -->
+
+# The Scope of Work
+![](./figures/misc/thesis_framing/thesis_framing_9.png)
+
+---
+<!-- paginate: true -->
+
 
 # Today's Presentation
 
 1. **Background**
-2. **Part I: Straight-line Mechansims (SLMs) for Reprogrammable 2D Extremal Metamaterials**
+2. **Part I: Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element**
 3. **Part II: Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams**
 3. **Part III: Computational Design of 3D Printed Foam Lithophane Structures**
 4. **Conclusion**
@@ -97,7 +161,7 @@ This treats physical realization as a key design consideration, not something to
 <!-- _class: image-with-title -->
 
 # The Most Common Metamaterial
-![](./figures/misc/Plain-Twill-Satin-Woven-Fabric-1024x262.jpeg)
+[![](./figures/misc/Plain-Twill-Satin-Woven-Fabric-1024x262.jpeg)](https://hoshima-int.com/what-is-woven-fabric-what-are-the-different-types-of-woven-fabric.html)
 
 ---
 <!-- _class: three-cols -->
@@ -251,23 +315,6 @@ $$
 
 ![bg](./figures/misc/VTP_gif.gif)
 
----
-<!-- _class: two-cols -->
-# VTP Examples
-
-<div class="left">
-
-## Computational/Theoretical
-![alt text](image-9.png)
-
-</div>
-
-<div class="right">
-
-## Practical
-![alt text](image-10.png)
-
-</div>
 
 ---
 <!-- _class: title -->
@@ -278,7 +325,7 @@ $$
         **Part III: Lithophanes**
         **Conclusion**
         -->
-# Part I: Reprogrammable 2D<br>Extremal Metamaterials
+# Part I: Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element
 
 ---
 <!-- _class: two-cols -->
@@ -459,6 +506,7 @@ $$
 - At this point we haven't really helped our case because now we still have a large design space to coordinate these DOFs across.
 -->
 ---
+<!-- paginate: hold -->
 # Key Insight 3: Tiling, Parameterization, and Symmetry
 
 ![](./figures/slm/Simplified-Tiling.png)
@@ -470,7 +518,7 @@ $$
 -->
 ---
 <!-- _class: image-with-title --->
-
+<!-- paginate: true -->
 # KI3: Symmetry
 <!-- _class: two-cols -->
 
@@ -660,10 +708,10 @@ $$
 
 # Reprogrammable 2D Extremal Metamaterials Conclusion
 
-* SLMs and symmetry provide a simple, geometric way to program zero modes. 
-* This framework enables continuous, reversible tuning of extremal properties in a single structure. 
-* I have shown that metamaterial design based on directions of compliance is a valid and robust method for metamaterial construction
-* **But...** these are still attached to rigid lattice construction and are not completely arbitrary.
+* SLMs and symmetry provide a simple, geometric way to program zero modes.
+* This results in chiral, orthotropic, and isotropic materials.
+* Additionally it enables continuous, reversible tuning of extremal properties.
+* **But...** these are still attached to rigid lattice construction.
 
 ---
 <!-- _class: title -->
@@ -681,9 +729,9 @@ $$
 # Motivation: Applying Abstract Design Principles to Physical Form
 
 <div class="left">
-While the SLM framework elegantly reprograms zero modes through pivotable lattice elements, it lacks the capacity for arbitrary, spatially graded architectural control.
+While the SLM framework elegantly reprograms zero modes through pivotable lattice elements, it lacks the capacity for more general control.
 
-**My question:** Could 3D printing, guided by eigenstructure theory, achieve graded programming of local density and mechanical response?
+**Core question:** Could VTP, guided by eigenstructure theory, achieve graded programming of local density and mechanical response in entangled foams?
 
 </div>
 
@@ -692,7 +740,7 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 > # Key Elements
 > 1. Inverse Homogenization
 > 2. VTP for Spatially Controlled Entanglement
-> 
+
 ---
 <!-- _class: definition -->
 # Key Element 1: Inverse Homogenization
@@ -700,13 +748,13 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 <div class="left">
 
 > #### Inverse Homogenization
-> Using topology optimization (TO) and homogenization theory to find the unit cell of a metamaterial that gives us the large-scale behavior we want
+> Using optimization and homogenization theory to find the unit cell of a metamaterial that gives us the large-scale behavior we want.
 
 </div>
 
 <div class="right">
 
-![](./figures/misc/Bulk_modulus_maximization_using_inverse_homogenization.gif)
+[![](./figures/misc/Bulk_modulus_maximization_using_inverse_homogenization.gif)](https://youtube.com/shorts/FMEIfVzT2CI?feature=shared)
 
 </div>
 
@@ -716,13 +764,68 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 
 <div class="left">
 
+## [Topology Optimization](https://www.sciencedirect.com/science/article/abs/pii/S0167663613002093?via%3Dihub)
+![alt text](image-15.png)
+
+</div>
+
+<div class="right">
+
+## [Discrete Elastic Rods](https://dl.acm.org/doi/10.1145/3197517.3201278)
+![alt text](image-16.png)
+
+</div>
+
+---
+<!-- _class: three-cols -->
+# Key Element 2: Entangled Materials
+
+<div class="left">
+
+#### [DNA](https://www.nature.com/scitable/topicpage/dna-is-a-structure-that-encodes-biological-6493050/)
+![alt text](image-19.png)
+
+</div>
+
+<div class="center">
+
+#### [Electrospun Mats](https://doi.org/10.1021/acs.chemrev.8b00593)
+![alt text](image-20.png)
+
+</div>
+
+<div class="right">
+
+#### [Entangled Wire Materials](https://doi.org/10.1038/nmat4429)
+![alt text](image-18.png)
+
+</div>
+
+
+---
+
+<!-- _class: two-cols -->
+# KE2: VTP as Entangled Foams
+
+<div class="left">
+
+## [Homogeneous VTP](https://repositories.lib.utexas.edu/items/7046f6e8-5bbb-4ebb-93ef-2a67df679fb3)
+![alt text](image-14.png)
+
+</div>
+
+<div class="right">
+
+## [Heterogeneous VTP](https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202408062)
+![alt text](image-17.png)
+
 </div>
 
 ---
 
 <!-- _class: two-cols -->
 
-# Key Element 2: Viscous Thread Printing (VTP) for Spatially Controlled Entanglement
+# KE2: VTP for Spatially Controlled Entanglement
 
 <div class="left">
 
@@ -738,28 +841,6 @@ $$
 </div>
 
 ![](./figures/misc/VTP_nozzle.png)
-
----
-<!-- _class: three-cols -->
-# KE2: Other Entangled Materials
-
-<div class="left">
-
-#### Previous VTP Work
-
-</div>
-
-<div class="right">
-
-`Image 2`
-
-</div>
-
-<div class="right">
-
-`Image 3`
-
-</div>
 
 ---
 
@@ -826,7 +907,7 @@ This gives us a few nice properties:
 ---
 
 
-<!-- _class: two-cols -->
+<!-- _class: definition -->
 
 # KI2: Inverse Homogenization Scheme
 
@@ -835,13 +916,13 @@ This gives us a few nice properties:
 #### Mathematically 
 
 $$
-\begin{aligned} \min_{\rho} \quad & {\lVert \hat{M} - T^* \rVert}_F^2 \ \\
+\begin{aligned} \min_{\rho} \quad & {\lVert \hat{M}(\rho) - T^* \rVert}_F^2 \ \\
 \text{s.t.} \quad & K(\rho)u = f \\
+\quad &0 \le \rho \le 1 \\
 \quad & g_n(\rho) \le 0 \\
 \end{aligned}
 $$
 
-<hr>
 
 $$
 \small
@@ -860,20 +941,16 @@ $$
 
 <div>
 
-#### In Plain Terms
-We want to find a metamaterial shape whose homogenized matrix ($C$ for unimodes, $S$ for bimodes) fits some eigenstructure $T^*$ that is set directly by the user.
+> #### In Plain Terms
+> We want to find a metamaterial shape whose homogenized matrix ($C$ for unimodes, $S$ for bimodes) fits some eigenstructure implicit to $T^*$ that is set directly by the user.
 
 </div>
-
-
 
 <!-- notes:
 - I found I didn't need to do normal volume or minimum bulk to work within our bounds of 30:1
 - We normalize by the spectral norm (which for SPD C is the largest eigenvalue)
 - This means we can specify lambda easily with the largest eigenvalue of 1
-
 -->
-
 ---
 
 <!-- _class: two-cols -->
@@ -893,14 +970,13 @@ $$
 \Large
 \min_{P \in \{E_{max}, E_{min}, \nu, \beta, \chi\}} \sum_{d \in D} \sum_{p \in \{E_1, E_2, \nu_{12}, \nu_{21}\}} w_p \left(\frac{p_{\text{sim}}(P) - p_{\text{measured}}}{p_{\text{measured}}}\right)^2
 $$
-where $D$ is the set of designs we printed and $w_p$ is a per property weighting factor.
 
 </div>
 
 <!-- notes:
-$w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{21}\}$
+- $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{21}\}$
+- where $D$ is the set of designs we printed and $w_p$ is a per property weighting factor.
 -->
-
 ---
 <!-- _class: two-cols -->
 
@@ -927,58 +1003,65 @@ $w_p = 1$ for $p \in \{E_1, E_2\}$ and $w_p = 0.1$ for $p \in \{\nu_{12}, \nu_{2
 > 3. Programmable Chirality
 ---
 
-<!-- _class: image-with-title -->
-<!-- Add V matrices to this image -->
+<!-- _class: two-cols -->
 
 # Result 1: Unique Topologies and Their Properties
 
 ![](./figures/fde/fig2-1.png)
 
----
-<!-- _class: image-with-title -->
-
-# R1: Material Property Values
 
 ![](./figures/fde/mat-props.png)
 
-
 ---
-<!-- _class: two-cols -->
+<!-- class: image-with-title -->
 
 # Result 2: Efficient Exploration of the Material Space
 
-<div class="left">
-
 ![](./figures/fde/fig4-1.png)
 
-</div>
+---
+# R2: Programmable Anisotropic Young's Moduli
 
-`show individually and then toghet?`
+![](./figures/fde/Sx_scatter_B.png)
+
+---
+# R2: Programmable Poisson's Ratio
+
+![](./figures/fde/Sx_scatter_C.png)
+
+---
+# R2: Programmable Chirality
+
+![](./figures/fde/Sx_scatter_D.png)
+
+---
+# R2: Extremal Comparisons
+
+![](./figures/fde/Sx_scatter_E.png)
 
 ---
 
+# Demo: Programmed Normal-Shear Coupling in Foams
 
-<!-- _class: image-with-title -->
+![](./figures/fde/1310_NSC_m1_compression_animation.gif)
 
-# Result 3: Programmed Chirality
+---
+<!-- _class: two-cols -->
+# Demo: Programmed Normal-Shear Coupling in Foams
+
+![](./figures/fde/1310_NSC_m1_compression_animation.gif)
 
 ![](./figures/fde/fig3-1.png)
 
 ---
-<!-- _class: image-with-title -->
-
-# R3: Programmed Chirality
-
-![](./figures/fde/chirality-zoomed.png)
-
----
+<!-- _class: section -->
 
 # FDE Conclusion
 
-FDE embeds target eigenstructures into printed foams, enabling tuned anisotropy and programmed chirality.
-This offers a generalizable fabrication-aware design philosophy.
+- FDE embeds target eigenstructures into printed foams, enabling tuned anisotropy and programmed chirality.
+- This offers a generalizable fabrication-aware design philosophy.
 
-*Next:* Apply this framework beyond mechanics.
+**But**...can this be applied beyond mechanics.
 
 ---
 <!-- _class: title -->
@@ -990,13 +1073,17 @@ This offers a generalizable fabrication-aware design philosophy.
         **Conclusion**
         -->
 
-# Part III: Computational Design of 3D Printed Foam Lithophane Structures**
+# Part III: Computational Design of 3D Printed Foam Lithophane Structures
 
 ---
 <!-- _class: two-cols -->
-# Motivation: Generalizing the Approach to Optics
+# Motivation: Generalizing the Approach to a Visual Medium
 
 <div class="left">
+
+From Parts I & II, I demonstrated the ability to abstract and realize extremal mechanical metamaterial design; however, that is a highly technical subject matter expertise.
+
+**Core question**: Can we generalize the approach of abstracting "control knobs" and integrating fabrication to other domains?
 
 **Advantages of VTP Lithophanes:**
 * Greater light transmission. 
@@ -1013,25 +1100,121 @@ This offers a generalizable fabrication-aware design philosophy.
 
 ---
 <!-- _class: two-cols -->
-# Key Insight 1: Porosity Encodes Brightness
+# [Lithophanes](https://en.wikipedia.org/wiki/Lithophane)
 
 <div class="left">
 
-Varying the local porosity of VTP foams directly modulates light transmission, allowing us to program grayscale values while maintaining uniform thickness.
+## Front lit
+![](./figures/litho/Lithophanie1_auflicht.jpg)
 
 </div>
 
 <div class="right">
 
-![](./figures/litho/photography_setup.png)
+## Backlit
+![](./figures/litho/Lithophanie1_durchlicht.jpg)
 
 </div>
 
 ---
 
+> # Key Elements
+> 1. VTP Porosity Encodes Brightness
+> 2. The Simulation-Based Approach
+> 3. An Automated Pipeline
+
+---
+
+<!-- _class: two-cols -->
+# Key Element 1: VTP Porosity Encodes Brightness
+
+![](./figures/litho/einstein.png)
+
+![](./figures/litho/einstein_inset.png)
+
+---
+<!-- _class: two-cols -->
+# Key Element 2: The Simulation-Based Approach
+
+![](./figures/litho/print_sim_anim.gif)
+
+![](./figures/litho/print_sim_top.png)
+
+
+---
+# KE2: Sim-Reality Fidelity
+
+![](./figures/litho/render_calibration.png)
+
+---
+<!-- _class: image-with-title -->
+# Key Element 3: An Automated Pipeline
+
+![](./figures/litho/workflow_v1-1.png)
+
+
+---
+
+> # Key Insights
+> 1. Physics-Informed Simulation Speed Up
+> 2. Approximating Transmission as the Dark Pixel Percentage
+> 3. Compositing Simulated VTP Layers
+
+---
+
+# Key Insight 1: Physics-Informed Simulation Speed Up
+
+
+---
+<!-- _class: two-cols -->
+# Key Insight 2: Approximating Transmission as the Dark Pixel Percentage
+
+<div class="left">
+
+We do not care about structure, we care about transmission/occlusion. We quantify this as a dark pixel percentage (DPP) over a region.
+
+This is a homogenization metric!
+
+</div>
+
+$$
+\begin{aligned}
+DPP &= \frac{N_{dark}}{N_{dark} + N_{light}} \\
+N_{dark} &= \sum_{i} (p_i < 80) \\
+N_{light} &= \sum_{i} (p_i > 160) \\
+\end{aligned}
+$$
+
+<!-- notes:
+- Because VTP is chaotic we cannot guarantee exact match between coiling structure.
+- That's OK! We really care about grayscale value so if we match grayscale histograms then we've hit our target
+-->
+
+---
+
+# KI2: Photo vs. Render Comparison
+<div class="right">
+
+![](./figures/litho/dL1.5_54_compare.png)
+
+</div>
+
+---
+<!-- _class: image-with-title -->
+# Key Insight 3: Compositing Simulated VTP Layers
+
+![](./figures/litho/compare_composite.png)
+
+---
+
+# VTP $\rightarrow$ Brightness is Not One-to-One
+
+VTP is a chaotic process. Thus we cannot expect consistent or predictable structures; however, 
+
+---
 <!-- _class: two-cols -->
 
-# Key Insight 2: Structured Sweep Builds the LUT
+# Key Insight 2: Structured Sweep Builds the look-up table (LUT)
 
 <div class="left">
 
@@ -1047,54 +1230,6 @@ A comprehensive two-layer $(V^*,H^*)$ parameter sweep generates a dense LUT, ena
 
 ---
 
-<!-- _class: two-cols -->
-# Key Insight 3: Sim‑to‑Real Calibration Ensures Fidelity
-
-<div class="left">
-
-Calibrating the photorealistic renderer against physical prints closes the sim‑to‑real gap, so predicted brightness matches the fabricated foam.
-
-</div>
-
-<div class="right">
-
-![](./figures/litho/render_calibration.png)
-
----
-
-<!-- _class: two-cols -->
-
-# KI3: Quantifying Grayscale
-
-<div class="left">
-
-We care about dark pixel percentage (DPP) where 
-
-$$
-DPP = \frac{N_{dark}}{N_{dark} + N_{light}}
-$$
-and 
-$$
-\begin{aligned}
-N_{dark} &= \sum_{i} (p_i < 80) \\
-N_{light} &= \sum_{i} (p_i > 160) \\
-\end{aligned}
-$$
-
-</div>
-
-<div class="right">
-
-![](./figures/litho/compare_composite.png)
-
-</div>
-
-<!-- notes:
-- Because VTP is chaotic we cannot guarantee exact match between coiling structure.
-- That's OK! We really care about grayscale value so if we match grayscale histograms then we've hit our target
--->
-
----
 
 <!-- _class: image-with-title -->
 # KI3: DPP Error by $(V^*,H^*,\Delta s)$
@@ -1130,6 +1265,12 @@ $$
 
 ---
 
+> # Results
+> 1. VTP Grayscale Spread
+> 2. High-Fidelity Foam Lithophanes
+
+---
+
 <!-- _class: image-with-title -->
 # Result 1: VTP Grayscale Spread
 
@@ -1162,23 +1303,18 @@ $$
 </div>
 
 ---
-<!-- _class: image-with-title -->
+<!-- _class: two-cols -->
 # R2: Structural Similarity Index Measure
+
+<div class="left">
+
+![](./figures/litho/dark_evaluation_v3-1.png)
+
+</div>
 
 ![alt text](image-1.png)
 
 ---
-<!-- _class: two-cols -->
-# Result 3: Higher Transmittance than Standard Lithophanes
-
-Our VTP lithophanes transmit significantly more light than standard, thickness-varying lithophanes made from the same material.
-
-They achieve comparable contrast with a much dimmer backlight. 
-
-![alt text](image-2.png)
-
----
-
 
 # Conclusion
 
@@ -1212,8 +1348,6 @@ This work presents a coherent methodology for designing complex physical objects
 ---
 # TODO
 
-1. Add slide on VTP simulation
-2. More videos, SLMs/VTP
 3. Who will be using this work? 
 4. Additional background per section
 5. SLMs can produce a chiral material
