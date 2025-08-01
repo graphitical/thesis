@@ -2,7 +2,6 @@
 marp: true
 theme: defense
 math: katex
-class: image-with-title
 paginate: true
 footer: "**Algorithmic Design-for-Manufacturing and Programmability of Metamaterials**
     **August 1, 2025**"
@@ -51,60 +50,67 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 -->
 
 ---
-
+<!-- _class: image-with-title -->
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_0.png)
 
 ---
 <!-- paginate: hold -->
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_1.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_2.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_3.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_4.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_5.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_6.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_7.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_8.png)
 
 ---
+<!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_9.png)
 
 ---
 <!-- paginate: true -->
-
-
 # Today's Presentation
 
 1.  **Part I: SLMs** _Simple Controls, Complex Results_ 
@@ -115,12 +121,8 @@ I use that language as input to an advanced 3D printing method to create novel m
 I apply the same pattern—intuitive design language plus advanced 3D printing—to a completely different domain (lithophanes).
 
 ---
-
-# Core Background Concepts
-
-* **Metamaterials**
-* **Homogenization Theory**
-* **Linear Elasticity**
+<!-- _class: title -->
+# Metamaterials
 
 
 ---
@@ -212,28 +214,77 @@ $$
 -->
 
 ---
+<!-- _class: title -->
+<!-- header: |
+        **Intro**
+        <span class="current">**Part I: SLMs**</span>
+        **Part II: FDE**
+        **Part III: Lithophanes**
+        **Conclusion**
+        -->
+# Part I: Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element
 
-<!-- _class: definition -->
-
-# Elasticity
+---
+<!-- _class: two-cols -->
+# Motivation: Designing Metamaterials is Difficult
 
 <div class="left">
 
-> #### Elasticity
-> A material’s ability to stretch, bend, or compress under a force and then spring back to its original shape once the force is removed.
+Designing a metamaterial is a complex, non-intuitive problem.  Each new target response often requires a new, bespoke design effort. 
+
+**Core question:** Can we simplify this? Can we create a single, intuitive building block to easily program metamaterial behaviors?
 
 </div>
 
 <div class="right">
 
-![alt text](./figures/misc/rubberband.png)
+![](./figures/misc/thesis_framing/thesis_framing_7.png)
 
 </div>
 
 ---
+
+> # _The Key Elements_
+> 1. Extremal Mechanical Metamaterials
+> 1. Straight-Line Mechanism Zero Energy Mode Deformation
+> 2. Symmetric Reprogrammable Design
+
+---
 <!-- _class: definition -->
 
-# 2D Linear Elasticity
+# Element 1: Extremal Mechanical Materials
+
+<div class="left">
+
+> #### Extremal Mechanical Materials 
+> Materials with the ability to deform easily, also known as "zero energy modes." 
+> 
+> Usually metamaterials.
+
+</div>
+
+<div class="right">
+
+![alt text](image-7.png)
+
+</div>
+
+<!-- notes:
+- At the core of this idea is "extremal mechanical metamterials"
+- In the theory of linear elasticity extremal materials take things to, well, the extreme
+- These are materials with "zero modes", the ability to deform and squish incredibly easily
+- While they are usually metamaterials, I think it is helpful to also think of a sponge as an extremal material.
+- It is very squishy in all directions
+- But I don't want to design a sponge, I want to design something cool
+- So we have to introduce stiffer materials as well.
+- IMPORTANT!: The most important takeaway from this slide is that if we can create extremal materials, then we can create any metamaterial we want.
+-->
+
+
+---
+<!-- _class: definition -->
+
+# E1: 2D Linear Elasticity
 
 <div class="left">
 
@@ -278,72 +329,6 @@ $$
 
 
 
----
-<!-- _class: title -->
-<!-- header: |
-        **Intro**
-        <span class="current">**Part I: SLMs**</span>
-        **Part II: FDE**
-        **Part III: Lithophanes**
-        **Conclusion**
-        -->
-# Part I: Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element
-
----
-<!-- _class: two-cols -->
-# Motivation: Designing Metamaterials is Difficult
-
-<div class="left">
-
-Designing a metamaterial is a complex, non-intuitive problem.  Each new target response often requires a new, bespoke design effort. 
-
-**Core question:** Can we simplify this? Can we create a single, intuitive building block to easily program metamaterial behaviors?
-
-</div>
-
-<div class="right">
-
-![alt text](image-4.png)
-
-</div>
-
----
-
-> # _The Key Elements_
-> 1. Extremal Mechanical Metamaterials
-> 1. Straight-Line Mechanism Zero Energy Mode Deformation
-> 2. Symmetric Reprogrammable Design
-
----
-<!-- _class: definition -->
-
-# Element 1: Extremal Mechanical Materials
-
-<div class="left">
-
-> #### Extremal Mechanical Materials 
-> Materials with the ability to deform easily, also known as "zero energy modes." 
-> 
-> Usually metamaterials.
-
-</div>
-
-<div class="right">
-
-![alt text](image-7.png)
-
-</div>
-
-<!-- notes:
-- At the core of this idea is "extremal mechanical metamterials"
-- In the theory of linear elasticity extremal materials take things to, well, the extreme
-- These are materials with "zero modes", the ability to deform and squish incredibly easily
-- While they are usually metamaterials, I think it is helpful to also think of a sponge as an extremal material.
-- It is very squishy in all directions
-- But I don't want to design a sponge, I want to design something cool
-- So we have to introduce stiffer materials as well.
-- IMPORTANT!: The most important takeaway from this slide is that if we can create extremal materials, then we can create any metamaterial we want.
--->
 ---
 
 <!-- _class: two-cols -->
@@ -671,43 +656,18 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 
 </div>
 
+![](./figures/misc/thesis_framing/thesis_framing_8.png)
+
 ---
 
 > # _The Key Elements_
-> 1. Entangled Materials
 > 1. Viscous Thread Printing (VTP)
 > 1. VTP + IH = FDE
 
 ---
-<!-- _class: three-cols -->
-# Element 1: Entangled Materials
-
-<div class="left">
-
-#### [DNA](https://www.nature.com/scitable/topicpage/dna-is-a-structure-that-encodes-biological-6493050/)
-![alt text](image-19.png)
-
-</div>
-
-<div class="center">
-
-#### [Electrospun Mats](https://doi.org/10.1021/acs.chemrev.8b00593)
-![alt text](image-20.png)
-
-</div>
-
-<div class="right">
-
-#### [Entangled Wire Materials](https://doi.org/10.1038/nmat4429)
-![alt text](image-18.png)
-
-</div>
-
-
----
 
 <!-- _class: definition -->
-# Element 2: Viscous Thread Printing (VTP)
+# Element 1: Viscous Thread Printing (VTP)
 
 <div class="left">
 
@@ -738,7 +698,7 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 
 <!-- _class: two-cols -->
 
-# E3: Controlling VTP
+# E1: Controlling VTP
 
 <div class="left">
 
@@ -760,12 +720,11 @@ $$
 <!-- _class: image-with-title -->
 # E2: A Quasi-Two-Phase Foam System
 
-![](image-17.png)
+![](./figures/fde/rotating_squares_with_insets.png)
 
 <!-- notes:
 - Because we can program VTP density spatially we can create a quasi-two-phase foam system
 - This means we can create a foam that has a soft phases and stiff phases
-- Here we see clever work done by my colleague, Brett Emery, where he patterned softer material at the joints to allow for preferential bending of the fingers. 
 - PUNCHLINE!: We can create a foam that has a soft phase and a stiff phase from a single filament, which is the basis of FDE.
 -->
 ---
@@ -908,11 +867,6 @@ $$
 ![](./figures/fde/fig2-1.png)
 
 ---
-<!-- _class: gif -->
-<!-- paginate: hold -->
-![bg fit](./figures/fde/fig2-1.png)
-
----
 <!-- class: image-with-title -->
 
 # Result 2: Efficient Exploration of the Material Space
@@ -956,14 +910,6 @@ $$
 ![](./figures/fde/1310_NSC_m1_compression_animation.gif)
 
 ---
-<!-- _class: two-cols -->
-# Result 3: Programmed Normal-Shear Coupling in Foams
-
-![](./figures/fde/1310_NSC_m1_compression_animation.gif)
-
-![](./figures/fde/fig3-1.png)
-
----
 <!-- _class: section -->
 # Conclusion
 
@@ -1000,7 +946,7 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 <div class="right">
 
-![](./figures/litho/teaser_v2-1.png)
+![](./figures/misc/thesis_framing/thesis_framing_9.png)
 
 </div>
 
@@ -1170,7 +1116,7 @@ $$
 ---
 <!-- _class: two-cols -->
 
-# R1: Non-Bijective Space
+# R1: Not a One-to-One Mapping
 
 ![](./figures/litho/sampling_test.jpg)
 
@@ -1235,7 +1181,7 @@ The VTP lithophane pipeline validates the thesis statement:
 
 ---
 
-# Thesis (Revisited)
+# Thesis (Re-revisited)
 
 > <span class="thesis-stmt-placeholder">PLACEHOLDER</span>
 
@@ -1284,16 +1230,36 @@ I used that language as input for a tool (FDE) that utlized the nuances of VTP t
 -->
 
 ---
-
+<!-- _class: two-cols -->
 # Thank You
+
+<div>
 
 **Committee:**
 * Jeffrey I. Lipton (Chair)
 * Gilbert L. Bernstein
 * Lucas R. Meza
 * Adriana Schulz
+  
+</div>
 
-**Funding:** NSF, Ford Motor Company, Murdock Charitable Trust 
+<div>
+
+**Funding:** 
+- NSF 
+- Ford Motor Company
+- Murdock Charitable Trust 
+
+</div>
+
+---
+<!-- _class: two-cols -->
+# Thank you
+
+![](./figures/misc/carly_and_ridley%20(Large).jpg)
+
+![](./figures/misc/my_family.jpg)
+
 
 ---
 <!-- _class: title -->
@@ -1312,7 +1278,37 @@ I used that language as input for a tool (FDE) that utlized the nuances of VTP t
 
 ---
 
-### Backup: Ch 3 - Analytical Model for SLM Compliance
+<!-- _class: title -->
+
+# SLMs
+
+---
+<!-- _class: image-with-title -->
+# Extremal Material Timeline
+![alt text](image-11.png)
+
+---
+
+<!-- _class: definition -->
+
+# Elasticity
+
+<div class="left">
+
+> #### Elasticity
+> A material’s ability to stretch, bend, or compress under a force and then spring back to its original shape once the force is removed.
+
+</div>
+
+<div class="right">
+
+![alt text](./figures/misc/rubberband.png)
+
+</div>
+
+---
+
+# Analytical Model for SLM Compliance
 
 We can derive an analytical model for the effective compliance matrix $S(\theta)$ of the SLM lattices. 
 
@@ -1326,7 +1322,7 @@ The model fits both FEA data and experimental data well, capturing the character
 
 ---
 
-### Backup: Ch 3 - Array Construction and Testing
+# Array Construction and Testing
 
 * A $4\times18$ square lattice array was fabricated from UMA-90 on a Carbon 3D M1. 
 * Modular design uses snap-fits and a rotational dovetail for reconfigurability. 
@@ -1336,95 +1332,57 @@ The model fits both FEA data and experimental data well, capturing the character
 ![w:1000px](figures/3.4_and_3.5.png)
 
 ---
+<!-- _class: title -->
 
-### Backup: Ch 4 - FDE Optimization Formulation
+# FDE
 
-The optimization seeks to match the eigenstructure of the homogenized material matrix $\hat{M}$ to a target matrix $T^*$. 
+---
+<!-- _class: three-cols -->
+# Entangled Materials
 
--   $M = C$ (stiffness) for unimodes. 
--   $M = S$ (compliance) for bimodes. 
--   $T^* = V \Lambda V^T$ where $V$ defines target principal directions and $\Lambda$ defines relative stiffnesses. 
+<div class="left">
 
-**Objective:**
-$$min_{\rho} ||\hat{M} - T^*||^2_F$$ 
+#### [DNA](https://www.nature.com/scitable/topicpage/dna-is-a-structure-that-encodes-biological-6493050/)
+![alt text](image-19.png)
 
-This approach is more fundamental than optimizing for scalar summaries like Poisson's ratio. 
+</div>
+
+<div class="center">
+
+#### [Electrospun Mats](https://doi.org/10.1021/acs.chemrev.8b00593)
+![alt text](image-20.png)
+
+</div>
+
+<div class="right">
+
+#### [Entangled Wire Materials](https://doi.org/10.1038/nmat4429)
+![alt text](image-18.png)
+
+</div>
+
 
 ---
 
-### Backup: Ch 4 - Post-Fabrication Calibration
+<!-- _class: two-cols -->
+# VTP as Entangled Foams
 
-Initial simulations didn't perfectly match experiments due to VTP resolution limits causing feature thickening. 
+<div class="left">
 
-A calibration was performed by optimizing the TO **projection dilation factor ($\chi$)** to minimize error between simulated and measured properties ($E_1, E_2, \nu_{12}, \nu_{21}$). 
+## [Homogeneous VTP](https://repositories.lib.utexas.edu/items/7046f6e8-5bbb-4ebb-93ef-2a67df679fb3)
+![alt text](image-14.png)
 
-The optimal value was $\chi=0.15$ (down from 0.5), which significantly improved agreement. All reported sims use this calibrated value. 
+</div>
 
-![w:900px](figures/4.6.png)
+<div class="right">
 
----
+## [Heterogeneous VTP](https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202408062)
+![alt text](image-17.png)
 
-### Backup: Ch 4 - Expanded Property Space (Simulated)
-
-Simulations show FDE-patterned foams (markers) occupy a much richer property space than simple blends of the base materials (line). 
-
-* **b) Anisotropy:** Designs can be targeted to be on or off the $E_1=E_2$ diagonal.
-* **c) Poisson's Ratio:** Achieves a wide range of $\nu_{21}$ values.
-* **d) Chirality:** Explicitly creates materials with positive or negative normal-shear coupling $\eta_{212}$.
-
-![w:900px](figures/4.7.png)
-
----
-
-### Backup: Ch 5 - VTP Simulation Details
-
-* Based on Discrete Elastic Rods (DER) with time-parallel transport. 
-* **Freezing Mechanism:** To improve performance, rod segments are "frozen" (removed from physics updates) upon self-contact. This makes simulation 2x-5x faster than real-world printing. 
-* **G-Code Input:** The simulator ingests raw G-Code to create a "digital twin" of the print process. 
-* **Calibration:** Simulation and rendering parameters were tuned to match photos of physical calibration prints, using "Dark Pixel Percentage" (DPP) as the metric. 
-
-![w:900px](figures/5.5.png)
-
----
-
-### Backup: Ch 5 - Print Parameter Discovery
-
-A bilevel optimization finds the best parameters:
-1.  **Outer Loop:** Sweep raster spacing values ($\Delta s$) for each of the two layers. Found that $(\Delta s_1, \Delta s_2) = (1.5mm, 4.5mm)$ gave the best range of transmission. 
-2.  **Inner Loop:** For the fixed $\Delta s$ pair, sweep VTP parameters ($V^*, H^*$) and render all 1,296 combinations to find the set that produces the most distinct grayscale values. 
-
-This process populates the final Look-Up Table (LUT). 
-
-![w:900px](figures/5.8.png)
-
----
-
-### Backup: Ch 5 - Quantitative Validation (SSIM)
-
-Structural Similarity Index Measure (SSIM) confirms the perceptual match between the expected DPP map and the measured DPP map from the fabricated lithophanes. 
-
-SSIM values are all ~$0.7$, indicating good structural similarity. 
-
-| Example               | DPP SSIM |
-| :-------------------- | :------- |
-| Mona Lisa             | 0.6916   |
-| Sky and Water I       | 0.6951   |
-| Albert Einstein       | 0.6743   |
-| West Highland Terrier | 0.7487   |
-| Cameraman             | 0.7213   |
-| SCF Logo              | 0.6157   |
-
----
-
-<!-- _class: image-with-title -->
-
-# I2: Target Eigenstructures $(V)$
-
-![](./figures/fde/bases.png)
-
+</div>
 ---
 <!-- _class: two-cols -->
-# I2: Previous IH Work
+# Previous IH Work
 
 <div class="left">
 
@@ -1441,14 +1399,48 @@ SSIM values are all ~$0.7$, indicating good structural similarity.
 </div>
 
 ---
+
 <!-- _class: image-with-title -->
-# Extremal Material Timeline
-![alt text](image-11.png)
+
+# Target Eigenstructures $(V)$
+
+![](./figures/fde/bases.png)
+
+---
+
+<!-- _class: definition -->
+# Targeted Anisotropy and Bulk/Shear Response
+
+![](./figures/fde/fig2-1.png)
+
+<div class="right">
+
+## Measured and (Simulated) Properties
+![](./figures/fde/mat-props.png)
+
+</div>
+
+<!-- notes:
+- Tested under compression.
+- The resulting properties are now the result of the FDE process, not the target.
+- We can target anisotropic Young's moduli, Poisson's ratio, and chirality.
+-->
+
+---
+# Post-Fabrication Calibration
+
+Initial simulations didn't perfectly match experiments due to VTP resolution limits causing feature thickening. 
+
+A calibration was performed by optimizing the TO **projection dilation factor ($\chi$)** to minimize error between simulated and measured properties ($E_1, E_2, \nu_{12}, \nu_{21}$). 
+
+The optimal value was $\chi=0.15$ (down from 0.5), which significantly improved agreement. All reported sims use this calibrated value. 
+
+![w:900px](figures/4.6.png)
 
 ---
 <!-- _class: definition -->
 
-# R1: Post-Fabrication Calibration Material
+# Post-Fabrication Calibration
 
 <div class="left">
 
@@ -1473,7 +1465,7 @@ $$
 ---
 <!-- _class: definition -->
 
-# R1: Fabrication Calibration Material Properties
+# Fabrication Calibration Material Properties
 
 <div class="left">
 
@@ -1491,62 +1483,38 @@ $$
 ---
 
 <!-- _class: two-cols -->
-# E2: VTP as Entangled Foams
+# Result 3: Programmed Normal-Shear Coupling in Foams
 
-<div class="left">
+![](./figures/fde/1310_NSC_m1_compression_animation.gif)
 
-## [Homogeneous VTP](https://repositories.lib.utexas.edu/items/7046f6e8-5bbb-4ebb-93ef-2a67df679fb3)
-![alt text](image-14.png)
-
-</div>
-
-<div class="right">
-
-## [Heterogeneous VTP](https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202408062)
-![alt text](image-17.png)
-
-</div>
----
-<!-- _class: definition -->
-# E3: Inverse Homogenization
-
-<div class="left">
-
-> #### Inverse Homogenization
-> Using optimization and homogenization theory to find the unit cell of a metamaterial that gives us the large-scale behavior we want.
-
-</div>
-
-<div class="right">
-
-![](./figures/misc/metamaterial-homogenization.png)
-
-</div>
-
+![](./figures/fde/fig3-1.png)
 
 ---
-<!-- _class: definition -->
-<!-- paginate: true -->
-# R1: Targeted Anisotropy and Bulk/Shear Response
 
-![](./figures/fde/fig2-1.png)
+<!-- _class: title -->
+# Lithophanes
 
-<div class="right">
+---
+# VTP Simulation Details
 
-## Measured and (Simulated) Properties
-![](./figures/fde/mat-props.png)
+* Based on Discrete Elastic Rods (DER) with time-parallel transport. 
+* **Freezing Mechanism:** To improve performance, rod segments are "frozen" (removed from physics updates) upon self-contact. This makes simulation 2x-5x faster than real-world printing. 
+* **G-Code Input:** The simulator ingests raw G-Code to create a "digital twin" of the print process. 
+* **Calibration:** Simulation and rendering parameters were tuned to match photos of physical calibration prints, using "Dark Pixel Percentage" (DPP) as the metric. 
 
-</div>
+---
 
-<!-- notes:
-- Tested under compression.
-- The resulting properties are now the result of the FDE process, not the target.
-- We can target anisotropic Young's moduli, Poisson's ratio, and chirality.
--->
+# Print Parameter Discovery
+
+A bilevel optimization finds the best parameters:
+1.  **Outer Loop:** Sweep raster spacing values ($\Delta s$) for each of the two layers. Found that $(\Delta s_1, \Delta s_2) = (1.5mm, 4.5mm)$ gave the best range of transmission. 
+2.  **Inner Loop:** For the fixed $\Delta s$ pair, sweep VTP parameters ($V^*, H^*$) and render all 1,296 combinations to find the set that produces the most distinct grayscale values. 
+
+This process populates the final Look-Up Table (LUT). 
 
 ---
 <!-- _class: image-with-title -->
-# I2: Photo vs. Render DPP Error
+# Photo vs. Render DPP Error
 
 ![](./figures/litho/compare_grayscale_black_white_ratio_percentage.png)
 
@@ -1559,7 +1527,7 @@ $$
 ---
 
 <!-- _class: image-with-title -->
-# I3: Compositing Strategy
+# Compositing Strategy
 
 ![](./figures/litho/layout.png)
 
@@ -1571,8 +1539,9 @@ $$
 -->
 ---
 <!-- _class: two-cols -->
-# R1: Empirical Validation of the Parameters
+# Empirical Validation of the Parameters
 
 ![](./figures/litho/recalibration_v3-1.png)
 
 ![alt text](image-22.png)
+
