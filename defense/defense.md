@@ -12,7 +12,7 @@ footer: "**Algorithmic Design-for-Manufacturing and Programmability of Metamater
 
 ## Daniel Revier
 
-> ### August 1st, 20225
+> ### August 1st, 2025
 > Committee: 
 > Jeffrey Lipton (chair), Gilbert Berstein, Lucas Meza, Adrianna Schulz
 
@@ -27,7 +27,7 @@ footer: "**Algorithmic Design-for-Manufacturing and Programmability of Metamater
 
 # The Core Problem
 
-There is a persistent gap between what we can imagine, what we can design, and what we can physically create.
+A gap persists between what we can imagine, what we can design, and what we can physically create.
 
 This is especially true for **metamaterials**, whose properties come from complex architectures that are hard to design and build. 
 
@@ -42,7 +42,7 @@ This is especially true for **metamaterials**, whose properties come from comple
 
 Design tools should _directly_ guide a user's intention into physical form by handling two kinds of difficult tasks:
 
-1.  **Accounting for the manufacturing and assembly process** behind the scenes, and 
+1.  **Accounting for the manufacturing and assembly process** behind the scenes.
 2.  **Enabling simple, programmable control knobs** that still enable complex behaviors. 
 
 <!-- notes:
@@ -54,6 +54,11 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_0.png)
 
+<!-- notes:
+- So where does this thesis fit into the broader scope of work?
+- I'll break the space down along two axes: production complexity, encompassing both fabrication and assembly, and design methodology.
+-->
+
 ---
 <!-- paginate: hold -->
 <!-- _class: image-with-title -->
@@ -61,11 +66,19 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_1.png)
 
+<!-- notes:
+- Over here in the top left...
+-->
+
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_2.png)
+
+<!-- notes:
+- As we move right we start to fabricate things and by necessity must account for fabrication, but this is still primarily based on heursitics and intuition.
+-->
 
 ---
 <!-- _class: image-with-title -->
@@ -73,56 +86,81 @@ Design tools should _directly_ guide a user's intention into physical form by ha
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_3.png)
 
+<!-- notes:
+- In the top-right we have metamaterials that are very intricate, including things like reprogrammable metamaterials; however, are still very manually designed and implemented.
+-->
+
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_4.png)
 
+<!-- notes:
+- As we move down we start to introduce computational power into the mix.
+- In some cases, this means using computers to search large databases and predict properties, but not necessarily design or create new things.
+-->
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_5.png)
 
+<!-- notes:
+- All the way down in the bottom-left we have full computational design.
+- This is where we let the computer run wild without care for how we'll make the object.
+-->
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_6.png)
 
+<!-- notes: 
+- Again as we move over we start to introduce fabrication by necessity to realize the structures; however, they can often still be heuristic based and not nessarily fabrication-aware.
+- -->
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_7.png)
 
+<!-- notes:
+- This finally brings us to my work which will sit here in the right side of the chart.
+- In the first part I will show how to create elaborate mechanical metamaterials using simple controls and analytical models.
+-->
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_8.png)
 
+<!-- notes:
+- Then I will increase the computational power and allow the computer to dictate mechanical metamaterial designs based on high-level controls.
+-->
 ---
 <!-- _class: image-with-title -->
 
 # The Scope of Work
 ![](./figures/misc/thesis_framing/thesis_framing_9.png)
 
+<!-- notes:
+Finally, I will demonstrate the same philosophy (abstracting phyical phenomena and implementing a fabrication aware design tool) and apply it to a different domain, light transmission.
+-->
+
 ---
 <!-- paginate: true -->
 # Today's Presentation
 
 1.  **Part I: SLMs** _Simple Controls, Complex Results_ 
-I create an intuitive design language to express and realize complex mechanical metamaterials. 
-1.  **Part II: FDE** _Fabrication-Aware Inverse Design_
-I use that language as input to an advanced 3D printing method to create novel mechanical metamaterial foams.
-1.  **Part III: Lithophanes** _Generalize the Philosophy_
-I apply the same pattern—intuitive design language plus advanced 3D printing—to a completely different domain (lithophanes).
+
+2.  **Part II: FDE** _Fabrication-Aware Inverse Design_
+
+3.  **Part III: Lithophanes** _Generalize the Philosophy_
 
 ---
 <!-- _class: title -->
-# Metamaterials
+# Metamaterials Primer
 
 
 ---
@@ -142,6 +180,10 @@ I apply the same pattern—intuitive design language plus advanced 3D printing�
 
 
 </div>
+
+<!-- notes:
+TAKEAWAY: The unit cell is the building block of the metamaterial.
+-->
 
 ---
 <!-- _class: image-with-title -->
@@ -198,19 +240,10 @@ I apply the same pattern—intuitive design language plus advanced 3D printing�
 </div>
 
 
-<!-- <div class="right">
-LOOK HERE FOR THE HOMOGENIZATION EQUATION
-$$
-\Large
-\begin{aligned}
-C_{ij}^H &= \frac{1}{|V|} \int_V \sigma_i(\mathbf{x}){:}\varepsilon_j(\mathbf{x})~dV \\
-\end{aligned}
-$$
-
-</div> -->
 
 <!-- notes:
-- Hom. theory a foundation for metamaterials
+- You might ask "How do we know that a metamaterial will behave this way given a unit cell".
+- This is where homogenization theory comes into play.
 -->
 
 ---
@@ -242,6 +275,11 @@ Designing a metamaterial is a complex, non-intuitive problem.  Each new target r
 
 </div>
 
+<!-- notes: 
+- Designing metamaterials is difficult, but can we find a way to simplify it down to even simpler building blocks than before?
+- It turns out yes, and there are a few key elements 
+-->
+
 ---
 
 > # _The Key Elements_
@@ -270,13 +308,9 @@ Designing a metamaterial is a complex, non-intuitive problem.  Each new target r
 </div>
 
 <!-- notes:
-- At the core of this idea is "extremal mechanical metamterials"
-- In the theory of linear elasticity extremal materials take things to, well, the extreme
+- At the core of this idea is "extremal mechanical metamaterials"
 - These are materials with "zero modes", the ability to deform and squish incredibly easily
-- While they are usually metamaterials, I think it is helpful to also think of a sponge as an extremal material.
-- It is very squishy in all directions
-- But I don't want to design a sponge, I want to design something cool
-- So we have to introduce stiffer materials as well.
+- [Reference Sponge]
 - IMPORTANT!: The most important takeaway from this slide is that if we can create extremal materials, then we can create any metamaterial we want.
 -->
 
@@ -321,13 +355,10 @@ $$
 
 
 <!-- notes:
-- The mathematics of elasticity takes many forms, but we focus on what is called linear elasticity
-- If you don't remember your linear algebra that is OK
-- The important part is that we have this matrix C that tells us how a material behaves when we stretch it.
-- So to get a material to behave how we want we need to focus on making C look a certain way.
+- We discuss extremal materials in the context of linear elasticity, specifically 2D linear elasticity for this work.
+- If this slide looks complicated, that's alright, but the key takeaway is this.
+- TAKEAWAY: We describe a material based on its C-values or C matrix. If we can tailor the C matrix, then we can make any linear elastic metamaterial.
 -->
-
-
 
 ---
 
@@ -357,16 +388,12 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 
 ![alt text](SLM_overlay.png)
 
-<!-- <div class="left">
-
-
 </div> -->
 
 <!-- notes:
 - We take the structure we saw on the previous slide and mirror it and build it out of one continuous plastic part without joints.
 - Now we have two halves that slide against each other along the staight line and also try to snap back to the starting point like a rubber band.
-- This is pretty neat!
-- PUNCHLINE!: We can mathematically describe the zero mode using the deformation gradient F and then the resultant linear strain tensor epsilon (important to remember for later).
+- We now have our unit cell, or building block.
 -->
 
 ---
@@ -377,8 +404,9 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 ![](./figures/slm/S-cad-array-1.png)
 
 <!-- notes:
-- I constructed an SLM with rotational symmetry and a dovetail mechanical system to allow continuous rotation in situ.
-- REMEMBER!: An extremal material has a stiff material and a soft material. In this case the stiff material is the plastic and the soft material is the air, or void region.
+- To expand the capabilties of my metamaterial I constructed an SLM with rotational symmetry and a dovetail mechanical system to allow continuous rotation in situ.
+- This gives us continuous tunability of the SLMs independent of each other.
+- PUNCHLINE: This means we can arbitrarily program the zero modes of each SLM.
 -->
 
 ---
@@ -388,7 +416,7 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 ![](./figures/slm/fig1(c-d).png)
 
 <!-- notes:
-- Why would you want to do this?
+- We can characterize the reprogrammability of the SLM by measuring its stiffness.
 - Here we seee the stiffness measurements of the SLM in the top plot. 
 - A steeper line indicates higher stiffness.
 - Down below we see the SLM with the red arrow indicating the direction of loading.
@@ -415,6 +443,7 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 > # _The Key Insights_
 > 1. Tiling, Parameterization, and Symmetry
 > 1. Model-Based Design from a Single Element
+
 ---
 <!-- _class: image-with-title --->
 
@@ -423,8 +452,9 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 ![](./figures/slm/S-tiling(a).png)
 
 <!-- notes:
-- We can create a generalized lattice construction along the lattice lines L1 and L2, parameterized by individual phi and theta
-- At this point we haven't really helped our case because now we still have a large design space to coordinate these DOFs across.
+- We can create a generalized lattice construction along the lattice lines L1 and L2, parameterized by phi and individual thetas for each SLM in the unit cell.
+- But at this point it might seem like I've worked backwards.
+- The goal is to build a simple design system, not one with infinite configurations.
 -->
 ---
 <!-- _class: image-with-title -->
@@ -459,11 +489,10 @@ The straight line mechanism (SLM) _is inherently an extremal material with one z
 </div>
 
 <!-- notes:
-- Here symmetry allows us to use one phi=pi/2 and sweep theta to get different material behaviors
-- Note the overlap in the Venn diagram here
-- What we see is that there are regimes where different symmetry patterns produce the same net effect
-- Here we use two different hexagonal lattice constructions (phi=pi/3 and phi=2pi/3)
-- TAKEAWAY/SIGNFICANCE!: With two different thetas (pi/2 and 0) and three different phis (pi/3, pi/2, and 2pi/3) we have 6 unique structures that cover a wide range of extremal behaviors
+- Here we see 3 different lattice tilings, one square and two hexagonal.
+- However, we can implement multiple different symmetry patterns within a square lattice as seen on the left, with mirror symmetry on the far left and rotational symmetry on the right. 
+- Conversely, we can also implement multiple different lattice tilings for a single hexagonal symmetry pattern as shown on the right.
+- TAKEAWAY: The key takeway is that we can take that highly open design space I've created and constrain via symmetry it to a tractable design space while maintaining the ability to generate extremal materials. 
 -->
 
 ---
@@ -501,8 +530,8 @@ $$
 </div>
 
 <!-- notes:
-- Remember this slide?
-- We can express the strain in the more standard engineering notation (a vector instead of a matrix).
+- I also developed an analytical model.
+- Based on the key insight that the SLMs zero mode can be expressed geometrically, we can express the SLM deformation kinematically.
 -->
 
 ---
@@ -523,67 +552,10 @@ C&=S^{-1}
 $$
 
 <!-- notes:
-- On the lattices we have more than one independent DOF
-- We can express this more complex behavior using the strain-DOF map B
-- Using B and the SLM stiffnesses in K we can derive the compliance matrix S
-- S is the inverse of the elasticity matrix C which is the one we have been caring about all along
-- PUNCHLINE!: We then have a way of taking our arbitrary lattice definitions, constraining it with symmetry, and analytically deriving the expected elastic behavior! 
+- This means that as we construct larger lattices we can express the kinematics of the system and apply a simple spring model to fully derive the anticipated C matrix.
+- Remember, it is the C matrix we're after!
+- TAKEAWAY: And so we now have a way of taking our arbitrary lattice definitions, constraining it with symmetry, and analytically deriving the expected elastic behavior! 
 -->
----
-<!-- _class: two-cols -->
-
-# I2: 2*22 Characterisic Model
-
-$$
-\begin{aligned}
-    K &= \text{diag}(1,1) \\
-    B(\theta)_{2^*22}&=
-    \begin{bmatrix}
-        \cos(\theta) & 0 \\
-        0 & \cos(\theta) \\
-        \sin(\theta) & \sin(\theta)
-    \end{bmatrix} 
-    \\
-    S(\theta)_{2*22} &= 
-    \frac{1}{2}
-    \begin{bmatrix}
-        1+\sin(2\theta) & \cos(2\theta) & 0 \\
-        \cos(2\theta) & 1-\sin(2\theta) & 0 \\
-        0 & 0 & 2\cos(2\theta) + 2
-    \end{bmatrix}
-\end{aligned}
-$$
-
-![](./figures/slm/2star22_CAD.png)
-
----
-<!-- _class: two-cols -->
-
-# I2: 442 Characteristic Model
-
-$$
-\begin{aligned}
-    K &= \text{diag}(1,1) \\
-    B(\theta)_{442} &= 
-    \begin{bmatrix}
-        \cos(\theta) & 0 \\
-        0 & \cos(\theta) \\
-        \sin(\theta) & -\sin(\theta)
-    \end{bmatrix} 
-\\
-    S(\theta)_{442} &= 
-    \frac{1}{2}
-    \begin{bmatrix}
-        1 & \cos(2\theta) & -\sin(2\theta) \\
-        \cos(2\theta) & 1 & \sin(2\theta) \\
-        -\sin(2\theta) & \sin(2\theta) & 2\cos(2\theta) + 2
-    \end{bmatrix}
-\end{aligned}
-$$
-
-![](./figures/slm/442_CAD.png)
-
-
 ---
 
 > # _The Key Results_
@@ -599,9 +571,9 @@ $$
 ![](./figures/slm/fig1(e-g).png)
 
 <!-- notes:
-- Two distinct classes of materials that are easily parameterized.
-- Continuously span negative to positive Poisson's ratio for square materials.
-- Cover all 2D extremal types for isotropic materials, which has never been done before.
+- This creates distinct classes of materials that are easily parameterized.
+- With square materials we can continuously span negative to positive Poisson's ratio for square materials.
+- With hexagonal materials we can cover all 2D extremal types for isotropic materials, which has never been done before.
 -->
 
 ---
@@ -610,6 +582,12 @@ $$
 
 ![](./figures/slm/fig2-1.png)
 
+<!-- notes:
+- Another key result is that we have a property space that we can intrpolate across.
+- Here I show the measured and modeled data for these two different square symmetry materials. 
+- After testing, we fit the coefficients of the analytical model to the measured data and saw good agreement.
+- TAKEAWAY: This validates the analytical model and also indicates that this space can be continuously interpolated between.
+-->
 
 ---
 <!-- _class: image-with-title -->
@@ -617,12 +595,25 @@ $$
 
 ![](./figures/slm/fig3-1.png)
 
+<!-- notes:
+- These materials not only span a wide range of material behaviors, but also a wide range of extremal modes.
+- Recall, that the whole justification for designing extremal materials is that they can form the basis for all other metamaterial design.
+- In this normalized eigenvalue space, which we call the extremal gamut, all extremal materials must lie near this far left vertical line. 
+- All our simulated properties do lie on or near that line. 
+- The purple and pink arrow trajectories show the modeled data for the square materials.
+- We can see that these lines track the left boundary well, indicating that these material are good approximations of an extremal material throughout the entire theta sweep.
+- -->
 ---
 <!-- _class: image-with-title -->
 
 # Result 4: Spatially Programmable Composites
 
 ![](./figures/slm/fig4-1.png)
+
+<!-- notes:
+- We finally conclude by taking a step away from symmetry and demonstrating the intuitive approach that programmable zero modes gives us.
+- ...
+-->
 
 ---
 # Conclusion
@@ -652,7 +643,7 @@ The reprogrammable extremal SLM materials validate the thesis statement:
 <div class="left">
 While the SLM framework elegantly reprograms zero modes through pivotable lattice elements, it lacks the capacity for more general control.
 
-**Core question:** Could VTP, guided by eigenstructure theory, achieve graded programming of local density and mechanical response in entangled foams?
+**Core question:** Can we apply the zero mode concepts from before using computational design and advanced manufacturing?
 
 </div>
 
@@ -662,7 +653,8 @@ While the SLM framework elegantly reprograms zero modes through pivotable lattic
 
 > # _The Key Elements_
 > 1. Viscous Thread Printing (VTP)
-> 1. VTP + IH = FDE
+> 1. Quasi-Two-Phase Foam System
+> 1. Inverse Homogenization
 
 ---
 
@@ -715,35 +707,47 @@ $$
 
 ![](./figures/misc/VTP_nozzle.png)
 
+<!-- notes:
+- Despite its complexity, VTP is deceptively simple to control.
+- We rely predominently rely on 3 parameters
+- ...
+- -->
+
 
 ---
 <!-- _class: image-with-title -->
-# E2: A Quasi-Two-Phase Foam System
+# Element 2: A Quasi-Two-Phase Foam System
 
 ![](./figures/fde/rotating_squares_with_insets.png)
 
 <!-- notes:
 - Because we can program VTP density spatially we can create a quasi-two-phase foam system
-- This means we can create a foam that has a soft phases and stiff phases
+- This means we can create a foam that has stiff phases and soft phases
+- IN THIS CASE with a 30:1 stiff-to-soft ratio.
 - PUNCHLINE!: We can create a foam that has a soft phase and a stiff phase from a single filament, which is the basis of FDE.
 -->
 ---
 <!-- _class: definition -->
 
-# Element 3: TO + VTP = FDE
+# Element 3: Inverse Homogenization
 
 <div class="left">
 
-> #### Fabrication-Directed Entanglement
-> Using topology optimization (TO) to generate patterned macrostructures with an underlying entangled mesostructure produced via VTP
+> #### Inverse Homogenization
+> Using topology optimization (TO) to computationally design a metamaterial that achieves a desired homogenized stiffness or compliance matrix.
 
 </div>
 
 <div class="right">
 
-![](./figures/fde/fig1-1.png)
+![](./figures/misc/Bulk_modulus_maximization_using_inverse_homogenization.gif)
 
 </div>
+
+<!-- note:
+- The final element we'll use is the idea of inverse homogenization.
+- This is what allows the compute to work backwards and "decide" what the correct shape is for our given goals.
+- -->
 
 ---
 
@@ -772,26 +776,21 @@ $$
 
 
 - $V$ sets the directions we care about
-- $\Lambda$ sets which of those are the "zero modes"
+- $\Lambda$ sets which of those directions are the "zero modes"
 
 </div>
 
 <!-- notes:
-- Before, stiffness directions were dictated by lattices and symmetry.
-REMEMBER! Extremal behavior is defined by the eigenstructure of the stiffness or compliance matrices ($C$ or $S$ respectively).
-
-C is SPD.
-This gives us a few nice properties:
-1. V is orthogonal
-2. All eigenvalues of Lambda are real and positive
-
-
-Now, we prescribe target directions and _discover_ the topology that achieves them as $T^*$.
+- With the SLMs, stiffness directions were dictated by lattices and symmetry.
+- Now, we prescribe target directions and _discover_ the topology that achieves them as $T^*$.
+- We're giving the computer a blue print. 
+- Like saying "Hey computer, if I want my zero modes to point in these V directions, what is the right shape to make that happen?"
+- 
+- An important distinction between this work and previous work is that we do not need to constrain for material symmetries such as isotropy or orthotropy.
+- This is because the eigenstructure carries that material symmetry information inherently.
 -->
 
 ---
-
-
 <!-- _class: definition -->
 
 # I2: Topology Optimization Scheme
@@ -827,14 +826,15 @@ $$
 <div>
 
 > #### In Plain Terms
-> We want to find a metamaterial shape whose homogenized matrix ($C$ for unimodes, $S$ for bimodes) fits some eigenstructure implicit to $T^*$ that is set directly by the user.
+> We want to find a metamaterial shape whose homogenized matrix fits some eigenstructure implicit to $T^*$ that is set directly by the user.
 
 </div>
 
 <!-- notes:
-- I found I didn't need to do normal volume or minimum bulk to work within our bounds of 30:1
-- We normalize by the spectral norm (which for SPD C is the largest eigenvalue)
-- This means we can specify lambda easily with the largest eigenvalue of 1
+- We can formally specify this as an optimization problem.
+- Here we want to minimize the difference between our target T*, and the homogenized material matrix M subject to the regular constraints of topology optimization.
+- However, with some clever normalizations and T* structuring we can actually us the elasticity matrix C for materials with one zero mode and its inverse, the compliance matrix S, for materials with two zero modes.
+- IN PLAIN TERMS...
 -->
 
 ---
@@ -853,18 +853,45 @@ $$
 
 </div>
 
+<!-- note:
+- The other key element of this process is simply to embrace the chaos.
+- By using VTP as the fabrication process, the topology optimization no longer becomes and explicit programming for the material. 
+- Instead it becomes a map for the stochastic nature of VTP.
+- THAT IS TO SAY: we are using VTP to create heirarchical structure: chaotic and random at the low level, ordered and strucutred at the high-level.
+- This is what is meant by fabrication-directed entanglement. 
+- The entanglement is encoded by the fabrication directly.
+-->
+
 ---
 
 > # _The Key Results_
 > 1. Emergent Topologies from Fundamental Modes
-> 2. Efficient Exploration of the Material Space
-> 3. Programmable Chirality
+> 1. Efficient Exploration of the Material Space
+> 1. Programmable Normal-Shear Coupling 
 
 ---
 <!-- _class: image-with-title -->
 # Result 1: Emergent Topologies from Fundamental Modes
 
 ![](./figures/fde/fig2-1.png)
+
+<!-- notes:
+- The first key result is that the process works! We can arrive at unique topologies given different eigenstructures.
+- To illustrate this we'll look at these few examples.
+- 
+- The first row was given an eigenstructure that had vertical zero mode and horizontal and shear stiffnesses.
+- You can see this in the leading and supporting directions where blue indicates compliance and red indicates stiffness.
+- This results in the topology with the accordian-like cross-hatching structure.
+- 
+- Moving down, the eigen structure is seeking an expanding compliance (auxetic) and total sher stiffness.
+- This results in a well-known auxetic strucutre, the rotating squares.
+- 
+- For the third row we flip the problem on its head and ask for the opposite, something that doesn't have an expanding compliance.
+- This results in a hexagonal honeycomb like structure that will be stiff to bulk strain.
+- 
+- Finally, we apply an eigenstructure that has simultaneous shear and normal compliance, a property not commonly found in nature.
+- The optimizer is able to find a topology that is remniscent of a 4-bar linkage and similar to other handed-shearing materials we have seen before.
+- -->
 
 ---
 <!-- class: image-with-title -->
@@ -875,12 +902,12 @@ $$
 
 <!-- notes:
 - Here we will look at the spread of metamaterials we can created with FDE.
-- All of these values account for the fabrication calibration.
+- To populate the space we ran approximately 270 iterations, randomly sampling the starting density and eigenstructure.
+-
 - The black dashed line capped by hexagons represents the simulated material properties.
-- The colored dots represent the measured material properties.
-- The colors represent the different target eigenstructures.
+- The colored dots represent the measured material properties and the colors represent the different target eigenstructures.
 - Representative topologies for each color are shown on the LHS.
-- PUNCHLINE!: We can create a wide variety of metamaterials with different target eigenstructures that are outside the line that connects the quasi-two-phase homogeneous simulated properties (black hexagons).
+- The takeaway for each graph will be that we can create a wide variety of metamaterials with different target eigenstructures that are outside the line that connects the quasi-two-phase homogeneous simulated properties (black hexagons).
 -->
 
 ---
@@ -888,20 +915,42 @@ $$
 
 ![](./figures/fde/Sx_scatter_B.png)
 
+<!-- notes:
+- Here we look at the difference in the horizontal and vertical Young's moduli
+- While most materials lie near or on the diagonal, the key eigenstructures that specifically targeted different vertical and horizontal compliance stand out: the pink and yellow circles and squares.
+- The rest of the spread can be accounted for the optimizer finding slightly askew topologies because material symmetry was not constrained.
+- -->
+
 ---
 # R2: Programmable Poisson's Ratio
 
 ![](./figures/fde/Sx_scatter_C.png)
 
+<!-- notes:
+- Here we look at the Poisson's ratio.
+- We see a large spread, substantially outside the range of the base line black hexagon materials.-->
+
 ---
-# R2: Programmable Chirality
+# R2: Programmable Normal-Shear Coupling
 
 ![](./figures/fde/Sx_scatter_D.png)
+
+<!-- notes:
+- Here we look at the normal-shear coupling of the materials.
+- This is the unique property I highlighted earlier.
+- In this case, the two eigenstructures that encoded for this property stand out substaintally. (yellow circles and squares)
+- The rest of the materials lie on the zero-value line or slightly off of it due to the topology not havng mirror symmetry.
+- -->
 
 ---
 # R2: Extremal Comparisons
 
 ![](./figures/fde/Sx_scatter_E.png)
+
+<!-- note:
+- Finally we look at the extremal gamut again
+- Because of material limitations our results are not as extremal as the SLM materials; however, by targeting extremal eigenstructures we have mapped out the space achievable by this underlying material set. 
+-->
 
 ---
 
@@ -909,6 +958,11 @@ $$
 
 ![](./figures/fde/1310_NSC_m1_compression_animation.gif)
 
+<!-- notes:
+Finally we look at the normal-shear coupled foam in action.
+Here we see digital image correlation mapping of the shear strain as the material is compressed.
+As expected we see the mirrored structure shear out to the right side under compression.
+-->
 ---
 <!-- _class: section -->
 # Conclusion
@@ -932,6 +986,8 @@ FDE validates the thesis statement:
 
 # Part III: Computational Design of 3D Printed Foam Lithophane Structures
 
+
+> ###### **A Quick Note on Authorship**: This work was done in collaboration with Dr. Yuxuan Mei
 ---
 <!-- _class: two-cols -->
 # Motivation: Generalizing the Approach to a Visual Medium
@@ -978,12 +1034,10 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 <!-- notes:
 - Here we see a traditional lithophane as lit from the front (left) and back (right).
-- It creates its illusion of the grayscale image by having thicker material where it is darker and thinner where it is lighter.
 - You can see ridges and valleys on the LHS that map to darker and lighter areas on the RHS.
-- PUNCHLINE!: 
+- PUNCHLINE: This is done to create the illusion of the grayscale image by having thicker material to block more light and thinner to let more light through.
 -->
 ---
-
 <!-- _class: two-cols -->
 # E1: VTP Entanglement Encodes Brightness
 
@@ -992,7 +1046,7 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 ![](./figures/litho/einstein_inset.png)
 
 <!-- notes:
-- While it may seem obvious, the key feature of VTP (its entangled structure) is what allows us to create lithophanes from it.
+- The key feature of VTP (its entangled structure) is what allows us to create lithophanes from it.
 - Here we once again spatially vary the VTP parameters, but instead of focusing on the mechanical properties, we focus on the visual brightness.
 - You can see on the left the input bitmap with 3 different colors.
 - On the right we have 3 distinct densities of coiling.
@@ -1014,17 +1068,7 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 - We model the thread as a visco-elastic extrusion, but able to maintain its overall shape.
 - Not like pouring honey, more like a ramen noodle.
 - We use a damped discrete elastic rod model to capture this behavior.
-- This allows us to us a very simple explicit time integrator at the cost of having to tune damping coefficients that are not tied explicitly to the rheology of the material.
--->
----
-# E2: Sim-Reality Fidelity
-
-![](./figures/litho/render_calibration.png)
-
-<!-- notes:
-- What we see here is a physically printed sample on the LHS and the simulated and rendered sample on the RHS.
-- The actual printer and the simulated printer were both fed the exact same G-Code and the elastic and damping coefficient parameters were tuned to match the approximate coiling characteristics.
-- PUNCHLINE!: While there are some visual differences, for lithophanes, we actually care about perceived brightness and not the exact coiling pattern. So, as long as the coiling radius and density is approximately correct, the simulation is considered sufficient.
+- CUT FOR TIME: This allows us to us a very simple explicit time integrator at the cost of having to tune damping coefficients that are not tied explicitly to the rheology of the material.
 -->
 
 ---
@@ -1035,7 +1079,8 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 
 <!-- notes:
 - The final key element to this work is the development of our automated bitmap to G-Code pipeline.
-- This is made possible by the 
+- Informed by the computational work we will discuss, this simple tool allows a user to load in a gray scale image and will generate the VTP GCode needed to resolve that image without any significant lift on the user's side.
+- PUNCHLINE: Here we are turning the simple control of grayscale value into a fabrication-aware process map to encode the brightness.
 -->
 ---
 
@@ -1053,9 +1098,11 @@ From Parts I & II, I demonstrated the ability to abstract and realize extremal m
 ![](./figures/litho/coil_stack.png)
 
 <!-- notes:
-- Besides using regular collision detection speed ups like AABB trees, we also take advantage of unique a property of VTP over other viscous threads.
+- We take advantage of unique a property of VTP over other viscous threads.
 - Because the material solidifies after extrusion it will not interpenetrate like say honey
 - This means that ones the thread comes to rest we can "freeze" it and avoid any other visco-elastic physics calculations.
+- On the left we can see the extruding nozzle in yellow and the simulated thread.
+- We only need to model the physics for the colored sections and can effectively ignore the entire black length of the thread!
 - This gives us a 2-5x speed up over real-time printing!
 --->
 
@@ -1082,7 +1129,10 @@ $$
 
 <!-- notes:
 - Because VTP is chaotic we cannot guarantee exact match between coiling structure.
-- That's OK! We really care about grayscale value so if we match grayscale histograms then we've hit our target
+- That's OK! We really care about grayscale value so if we match grayscale histograms then we've hit our target.
+- We quantify this in our thresholding metric of DPP where we average out the dark and light pixels in an area.
+- This is a homogenization metric! 
+- Now we're literally treating the repeating stochastic structure of VTP as an light transmission metamaterial!
 -->
 
 ---
@@ -1094,46 +1144,46 @@ $$
 
 </div>
 
+<!-- notes:
+- On the LHS we see a photograph of a lithophane swatch and the digital twin.
+- Our goal is to tune the simulation process to match the histograms seen on the right.
+- -->
+
 ---
 <!-- _class: image-with-title -->
 # Insight 3: Compositing Simulated VTP Layers
 
 ![](./figures/litho/compare_composite.png)
 
+<!-- notes:
+- One of the most significant insights was the ability to do composited images.
+- Instead of simulating every V*/H*/\Delta s combination for two layers, instead we can simulate a series of single layer prints and composite their structures on top of each other. 
+- This is born out in the matching histograms on the right.
+- PUNCHLINE: This takes the number of simulations from potentially thousands down to tens! -->
+
 ---
 
 > # _The Key Results_
 > 1. Efficient Parameter Discovery
-> 2. VTP Lithophanes are Brighter
-> 3. Bitmap Fidelity and Structural Similarity
+> 1. Bitmap Fidelity and Structural Similarity
 
 ---
 <!-- _class: image-with-title -->
-# Result 1: Efficent Parameter Discovery
+# Result 1: Efficient Parameter Discovery
 
 ![](./figures/litho/most_different_combinations_ratio_5.png)
 
----
-<!-- _class: two-cols -->
-
-# R1: Not a One-to-One Mapping
-
-![](./figures/litho/sampling_test.jpg)
-
-![](./figures/litho/regional_sampling_ratio.png)
-
----
-<!-- _class: two-cols -->
-# Result 2: VTP Lithophanes are Brighter
-
-![](./figures/litho/terrier_comp-1.png)
-
-![alt text](image-21.png)
+<!-- notes:
+- Through all the computational speed ups we have we are able to efficiently compute and search the vast design space of VTP parameters.
+- Particularly searching for a set of values that will give us the highest variance in DPP.
+- Here we see the 5 parameter sets that we selected to map to grayscale values.
+- PUNCHLINE: The VTP values are not necessarily close in value and thus it is a non-intuitive design space to work in.
+- -->
 
 ---
 <!-- _class: two-cols -->
 
-# Result 3: High-Fidelity Foam Lithophanes
+# Result 2: High-Fidelity Foam Lithophanes
 
 <div class="left">
 
@@ -1149,7 +1199,7 @@ $$
 
 ---
 <!-- _class: two-cols -->
-# R3: Structural Similarity Index Measure
+# R2: Structural Similarity Index Measure
 
 <div class="left">
 
@@ -1246,15 +1296,14 @@ I used that language as input for a tool (FDE) that utlized the nuances of VTP t
 <div>
 
 **Funding:** 
-- NSF 
-- Ford Motor Company
-- Murdock Charitable Trust 
+
+![left](image-23.png)
 
 </div>
 
 ---
 <!-- _class: two-cols -->
-# Thank you
+# Thank You
 
 ![](./figures/misc/carly_and_ridley%20(Large).jpg)
 
@@ -1317,6 +1366,61 @@ $$S(\theta) = B(\theta)K^{-1}B(\theta)^T$$
 The model fits both FEA data and experimental data well, capturing the characteristic behaviors of the materials. 
 
 ![w:1000px](figures/3.6.png)
+
+---
+<!-- _class: two-cols -->
+
+# I2: 2*22 Characterisic Model
+
+$$
+\begin{aligned}
+    K &= \text{diag}(1,1) \\
+    B(\theta)_{2^*22}&=
+    \begin{bmatrix}
+        \cos(\theta) & 0 \\
+        0 & \cos(\theta) \\
+        \sin(\theta) & \sin(\theta)
+    \end{bmatrix} 
+    \\
+    S(\theta)_{2*22} &= 
+    \frac{1}{2}
+    \begin{bmatrix}
+        1+\sin(2\theta) & \cos(2\theta) & 0 \\
+        \cos(2\theta) & 1-\sin(2\theta) & 0 \\
+        0 & 0 & 2\cos(2\theta) + 2
+    \end{bmatrix}
+\end{aligned}
+$$
+
+![](./figures/slm/2star22_CAD.png)
+
+---
+<!-- _class: two-cols -->
+
+# I2: 442 Characteristic Model
+
+$$
+\begin{aligned}
+    K &= \text{diag}(1,1) \\
+    B(\theta)_{442} &= 
+    \begin{bmatrix}
+        \cos(\theta) & 0 \\
+        0 & \cos(\theta) \\
+        \sin(\theta) & -\sin(\theta)
+    \end{bmatrix} 
+\\
+    S(\theta)_{442} &= 
+    \frac{1}{2}
+    \begin{bmatrix}
+        1 & \cos(2\theta) & -\sin(2\theta) \\
+        \cos(2\theta) & 1 & \sin(2\theta) \\
+        -\sin(2\theta) & \sin(2\theta) & 2\cos(2\theta) + 2
+    \end{bmatrix}
+\end{aligned}
+$$
+
+![](./figures/slm/442_CAD.png)
+
 
 ---
 
@@ -1543,3 +1647,31 @@ This process populates the final Look-Up Table (LUT).
 
 ![alt text](image-22.png)
 
+
+---
+# Sim-Reality Fidelity
+
+![](./figures/litho/render_calibration.png)
+
+<!-- notes:
+- What we see here is a physically printed sample on the LHS and the simulated and rendered sample on the RHS.
+- The actual printer and the simulated printer were both fed the exact same G-Code.
+- PUNCHLINE!: While there are some visual differences, for lithophanes, we actually care about perceived brightness and not the exact coiling pattern. 
+- So, as long as occlusion is similar we are satisfied.
+-->
+---
+
+<!-- _class: two-cols -->
+
+# Not a One-to-One Mapping
+
+![](./figures/litho/sampling_test.jpg)
+
+![](./figures/litho/regional_sampling_ratio.png)
+---
+<!-- _class: two-cols -->
+# VTP Lithophanes are Brighter
+
+![](./figures/litho/terrier_comp-1.png)
+
+![alt text](image-21.png)
