@@ -1236,10 +1236,10 @@ I used that language as input for a tool (FDE) that utlized the nuances of VTP t
 <div>
 
 **Committee:**
-* Jeffrey I. Lipton (Chair)
-* Gilbert L. Bernstein
-* Lucas R. Meza
-* Adriana Schulz
+- Jeffrey I. Lipton (Chair)
+- Gilbert L. Bernstein
+- Lucas R. Meza
+- Adriana Schulz
   
 </div>
 
@@ -1260,10 +1260,8 @@ I used that language as input for a tool (FDE) that utlized the nuances of VTP t
 
 ![](./figures/misc/my_family.jpg)
 
-
 ---
 <!-- _class: title -->
-
 # Questions & Discussion
 
 <!-- notes:

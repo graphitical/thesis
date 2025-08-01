@@ -162,7 +162,8 @@ section.image-with-title>h1 {
 section.image-with-title img {
     max-width: 100%;
     height: auto;
-    max-height: calc(100vh - var(--header-height) - var(--footer-height) - 33rem);
+    max-height: 45vh;
+    /* max-height: calc(100vh - var(--header-height) - var(--footer-height) - 33rem); */
     /* Adjust for padding/margins */
 }
 
