@@ -19,10 +19,10 @@ footer: "**Algorithmic Design-for-Manufacturing and Programmability of Metamater
 ---
 <!-- header: |
         <span class="current">**Intro**</span>
-        **Part I: SLMs**
-        **Part II: FDE**
-        **Part III: Lithophanes**
-        **Conclusion**
+        <span>**Part I: SLMs**</span>
+        <span>**Part II: FDE**</span>
+        <span>**Part III: Lithophanes**</span>
+        <span>**Conclusion**</span>
         -->
 
 # The Core Problem
@@ -249,11 +249,11 @@ TAKEAWAY: The unit cell is the building block of the metamaterial.
 ---
 <!-- _class: title -->
 <!-- header: |
-        **Intro**
+        <span>**Intro**</span>
         <span class="current">**Part I: SLMs**</span>
-        **Part II: FDE**
-        **Part III: Lithophanes**
-        **Conclusion**
+        <span>**Part II: FDE**</span>
+        <span>**Part III: Lithophanes**</span>
+        <span>**Conclusion**</span>
         -->
 # Part I: Design and Reprogrammability of Zero Modes in 2D Materials from a Single Element
 
@@ -628,11 +628,11 @@ The reprogrammable extremal SLM materials validate the thesis statement:
 ---
 <!-- _class: title -->
 <!-- header: |
-        **Intro**
-        **Part I: SLMs**
+        <span>**Intro**</span>
+        <span>**Part I: SLMs**</span>
         <span class="current">**Part II: FDE**</span>
-        **Part III: Lithophanes**
-        **Conclusion**
+        <span>**Part III: Lithophanes**</span>
+        <span>**Conclusion**</span>
         -->
 # Part II: Fabrication-Directed Entanglement (FDE) for Designing Anisotropic Metamaterial Foams
 
@@ -977,11 +977,11 @@ FDE validates the thesis statement:
 ---
 <!-- _class: title -->
 <!-- header: |
-        **Intro**
-        **Part I: SLMs**
-        **Part II: FDE**
-        <span class="current">Part III: Lithophanes</span>
-        **Conclusion**
+        <span>**Intro**</span>
+        <span>**Part I: SLMs**</span>
+        <span>**Part II: FDE**</span>
+        <span class="current">**Part III: Lithophanes**</span>
+        <span>**Conclusion**</span>
         -->
 
 # Part III: Computational Design of 3D Printed Foam Lithophane Structures
@@ -1220,10 +1220,10 @@ The VTP lithophane pipeline validates the thesis statement:
 ---
 <!-- _class: title -->
 <!-- header: |
-        **Intro**
-        **Part I: SLMs**
-        **Part II: FDE**
-        **Part III: Lithophanes**
+        <span>**Intro**</span>
+        <span>**Part I: SLMs**</span>
+        <span>**Part II: FDE**</span>
+        <span>**Part III: Lithophanes**</span>
         <span class="current">**Conclusion**</span>
         -->
 

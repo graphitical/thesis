@@ -36,3 +36,5 @@
 *.tikz
 thesis.pdf
 defense/defense.pdf
+.vscode/*
+CLAUDE.md
