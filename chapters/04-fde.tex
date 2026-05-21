@@ -1,6 +1,10 @@
 \chapter{Fabrication-Directed Entanglement for Designing Chiral and Anisotropic Metamaterial Foams}
 \label{chpt:fde}
 
+\begin{quote}
+    \textbf{Note on Publication} \\
+    Portions of this chapter are based on work currently under review for \emph{Advanced Engineering Materials} and available as a preprint on \emph{arXiv} (\href{https://arxiv.org/abs/2505.03064}{arXiv:2505.03064}).
+\end{quote}
 % \section{Abstract}
 % Entangled networks are fundamental in various systems, from biological structures to engineered materials. 
 % Current techniques for programming entanglement often rely on intricate chemistry or result in statistically homogeneous networks, limiting the ability to create spatially patterned structures with precisely engineered functions. 
@@ -65,12 +69,12 @@ Whereas conventional TO often uses a solid-void material set for the density fie
 While this stiffness ratio is substantially lower than conventional TO work, restricting the available property space, it is nevertheless comparable to those found in traditional composites~\cite{Jones2018-yl}, indicating that an engineered response is achievable.
 Furthermore, since FDE translates the density map into variations along a single, continuous filament path via VTP, the resulting structure is inherently continuous and well-connected---directly realizing the domain continuity in the TO FEM formulation---and is thus free from the disconnected features or ill-defined interfaces that can plague conventional TO.
 
-Second, to target complex material behaviors I develop a generalized framework based on principal deformation modes (eigenstructure) ($V,~\Lambda$), where $T^*=V\Lambda V^T$.
+Second, to target complex material behaviors I develop a generalized framework based on principal deformation modes (eigenstructure) ($V,~\Lambda$), where $T^*=V\Lambda V^{\mathsf T}$.
 This approach, inspired by extremal materials theory~\cite{Milton1995-rd}, allows designers to directly specify desired principal directions ($V$) and their relative stiffnesses ($\Lambda$) rather than deriving them from bulk properties. 
 This direct specification greatly facilitates the exploration of diverse anisotropic and coupled behaviors; for instance, the chiral designs herein emerged unexpectedly when targeting specific normal-shear coupled strains using this method. 
 
-Here $V\in\mathbb{R}^{3\times3}$ where $V^TV=I$ contains the desired principal directions (a design input) while the matrix $\Lambda=\text{diag}(a, 1, 1)$ for $a \ll 1$ defines the target eigenvalues. 
-Throughout this work, the eigenvector strains of $V$ are expressed using as $v_i=[\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}]^T$ and the specific library of $V$ matrices used in this work is provided in \autoref{tab:fde-V_list}. 
+Here $V\in\mathbb{R}^{3\times3}$ where $V^{\mathsf T}V=I$ contains the desired principal directions (a design input) while the matrix $\Lambda=\text{diag}(a, 1, 1)$ for $a \ll 1$ defines the target eigenvalues. 
+Throughout this work, the eigenvector strains of $V$ are expressed using as $v_i=[\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}]^{\mathsf T}$ and the specific library of $V$ matrices used in this work is provided in \autoref{tab:fde-V_list}. 
 Thus by design, $T^*$ possesses one relatively small eigenvalue corresponding to the first column vector of $V$, which I term the ``leading direction,'' $\mathbf{v}_{lead}$, with remaining columns corresponding to larger eigenvalues and span the orthonormal ``supporting directions.'' 
 Importantly, the eigenstructure also implicitly encodes material symmetry, biasing the optimizer for certain topological symmetries, but not explicitly enforcing them.
  
@@ -205,7 +209,7 @@ The target eigenstructure $(V,\Lambda)$ is user-defined: $V$ provides the orthon
 
 \begin{table}[tbp]
     \centering
-    \caption{The list of orthonormal $V$ matrices used in this work to construct the optimization target $T^*=V \Lambda V^T$.}
+    \caption{The list of orthonormal $V$ matrices used in this work to construct the optimization target $T^*=V \Lambda V^{\mathsf T}$.}
     \label{tab:fde-V_list}
     \begin{tabular}{lccccc}
         \toprule
@@ -248,7 +252,7 @@ While standard TO constraints (e.g., volume fraction) can be included ($g_n(\rho
 
 The target eigenstructures carry implicit material symmetries. 
 For example, a 2D plane stress isotropic material will have the eigenvectors $V_{bulk}$ (see \autoref{tab:fde-V_list}) corresponding with the eigenvalues $\Lambda_{iso}=\text{diag}(2K, 2G, 2G)$ where $K$ is the plane stress bulk modulus~\cite{Milton1995-rd}.
-This means that $T^*=V_{bulk} \Lambda V_{bulk}^T$ with the eigenvalue matrix of $\Lambda=\text{diag}(a, b, b)$ will loosely constrain the topology to produce isotropy.
+This means that $T^*=V_{bulk} \Lambda V_{bulk}^{\mathsf T}$ with the eigenvalue matrix of $\Lambda=\text{diag}(a, b, b)$ will loosely constrain the topology to produce isotropy.
 Likewise additional $V$ carry their own symmetry.
 
 \section{Results \& Discussion}
